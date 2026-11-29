@@ -37,10 +37,13 @@
    preliminary design review flagged bare wire leads with no mechanical
    keying as a real risk of a reversed/wrong adapter. See PCB Design Plan.md.
 
-   RF codes below were captured via RF_Sniffer against the paired outlet
-   remote's top-row ON/OFF buttons -- verified against the physical outlet
-   the tree lights are plugged into (2026-08-03). Confirmed repeatable
-   across multiple presses each, not a rolling code.
+   RF codes below are the remote's ALL row (switched from the top-row/
+   outlet-#1-only code 2026-11-29, now that a second ornament/outlet is in
+   play) -- captured via RF_Sniffer against the same paired 3-outlet remote
+   pack (2026-08-03). Every tap now fires every outlet together, not just
+   one -- deliberate: per-outlet pairing isn't worth maintaining across
+   multiple ornaments. Confirmed repeatable across multiple presses each,
+   not a rolling code.
 
    -- Animation sequence, as of 2026-10-13, timing fixed 2026-10-18,
    animation replaced 2026-10-25, hold-override/transition fixed 2026-10-25 --
@@ -92,8 +95,8 @@ MFRC522 mfrc522(SS_PIN, RST_PIN);
 const uint8_t RF_PIN = 8;
 RCSwitch rfSwitch = RCSwitch();
 
-const unsigned long RF_CODE_ON   = 0x885A8F00;
-const unsigned long RF_CODE_OFF  = 0x845A8F00;
+const unsigned long RF_CODE_ON   = 0x935A8F00;  // ALL row (was 0x885A8F00, top row/outlet #1 only)
+const unsigned long RF_CODE_OFF  = 0x985A8F00;  // ALL row (was 0x845A8F00, top row/outlet #1 only)
 const unsigned int  RF_BITS      = 32;
 const unsigned int  RF_PROTOCOL  = 2;
 const unsigned int  RF_PULSE_LEN = 613;  // confirmed against the real outlet 2026-08-15 (RF_PulseSweep bench tool) --
