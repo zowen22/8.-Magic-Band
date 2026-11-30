@@ -246,18 +246,30 @@ void spinAnimationOuter() {
   }
 }
 
+// Rainbow-only brightness ceiling, independent of the strip-wide setBrightness()
+// used everywhere else (production's half-ring spin included) -- the rainbow
+// reads visually brighter than its numeric level at full saturation (every
+// pixel lit, no dark half, and saturated hues popping more than white at the
+// same value), so it gets its own, lower ceiling instead of touching the
+// shared one.
+const uint8_t RAINBOW_SCALE_PERCENT = 50;  // 50% dimmer than the raw wheel values below
+
 uint32_t wheelOuter(uint8_t pos) {
   pos = 255 - pos;
-  if (pos < 85)  return ledsOuter.Color(255 - pos * 3, 0, pos * 3);
-  if (pos < 170) { pos -= 85; return ledsOuter.Color(0, pos * 3, 255 - pos * 3); }
-  pos -= 170;    return ledsOuter.Color(pos * 3, 255 - pos * 3, 0);
+  uint8_t r, g, b;
+  if (pos < 85)  { r = 255 - pos * 3; g = 0;           b = pos * 3; }
+  else if (pos < 170) { pos -= 85; r = 0;           g = pos * 3; b = 255 - pos * 3; }
+  else           { pos -= 170;    r = pos * 3;      g = 255 - pos * 3; b = 0; }
+  return ledsOuter.Color((r * RAINBOW_SCALE_PERCENT) / 100, (g * RAINBOW_SCALE_PERCENT) / 100, (b * RAINBOW_SCALE_PERCENT) / 100);
 }
 
 uint32_t wheelInner(uint8_t pos) {
   pos = 255 - pos;
-  if (pos < 85)  return ledsInner.Color(255 - pos * 3, 0, pos * 3);
-  if (pos < 170) { pos -= 85; return ledsInner.Color(0, pos * 3, 255 - pos * 3); }
-  pos -= 170;    return ledsInner.Color(pos * 3, 255 - pos * 3, 0);
+  uint8_t r, g, b;
+  if (pos < 85)  { r = 255 - pos * 3; g = 0;           b = pos * 3; }
+  else if (pos < 170) { pos -= 85; r = 0;           g = pos * 3; b = 255 - pos * 3; }
+  else           { pos -= 170;    r = pos * 3;      g = 255 - pos * 3; b = 0; }
+  return ledsInner.Color((r * RAINBOW_SCALE_PERCENT) / 100, (g * RAINBOW_SCALE_PERCENT) / 100, (b * RAINBOW_SCALE_PERCENT) / 100);
 }
 
 // Draws one rainbow frame at the current rainbowJ phase on both rings --
