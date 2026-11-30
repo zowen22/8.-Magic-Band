@@ -146,10 +146,15 @@ const uint8_t        RF_REPEAT   = 5;  // 433MHz is fire-and-forget, no ACK -- r
 // Compile-time only -- flip this and reflash, not a runtime toggle.
 #define THERMAL_TEST_MODE 0
 
-// Rainbow-hold duration depends on which direction this tap just switched the
+// Hold duration depends on which direction this tap just switched the
 // relay: a long hold while the outlet is ON, a short hold confirming OFF.
 const unsigned long HOLD_MS_ON  = 7200000UL;  // 2 hours -- hold after switching the relay ON
 const unsigned long HOLD_MS_OFF = 3500UL;     // 3.5 seconds -- hold after switching the relay OFF
+
+// Which hold style THIS build/order uses -- varies per customer order, confirm
+// before flashing. true = rainbow glisten, false = solid green (classic).
+// Order #4 (Jamin Jones), 2026-11-29: green.
+const bool HOLD_RAINBOW = false;
 
 // -- Rainbow-glisten hold (ported from MagicBand_BarrelJack_ThermalTest's
 // rainbowComplementary(), 2026-11-29) -- both rings cycle the color wheel
@@ -223,6 +228,7 @@ void spinAnimationOuter() {
   for (uint16_t f = 0; f < arcLen; f++) {
     for (uint16_t i = 0; i < n; i++) {
       uint8_t level = (i <= f) ? litArcBrightness(i, arcLen) : 0;
+      level = level / 2;  // matched to the hold's brightness, 2026-11-29 -- hardcoded for now, not a shared variable
       ledsOuter.setPixelColor(i, ledsOuter.Color(level, level, level));
     }
     ledsOuter.show();
@@ -239,6 +245,7 @@ void spinAnimationOuter() {
       for (uint16_t i = 0; i < n; i++) {
         uint16_t rel = (i + n - shift) % n;
         uint8_t level = (rel < arcLen) ? litArcBrightness(rel, arcLen) : 0;
+        level = level / 2;  // matched to the hold's brightness, 2026-11-29 -- hardcoded for now, not a shared variable
         ledsOuter.setPixelColor(i, ledsOuter.Color(level, level, level));
       }
       ledsOuter.show();
@@ -287,11 +294,25 @@ void drawRainbowFrame() {
   ledsInner.show();
 }
 
+void holdGreenBoth() {
+  ledsOuter.fill(ledsOuter.Color(0, 255, 0));
+  ledsOuter.show();
+  ledsInner.fill(ledsInner.Color(0, 255, 0));
+  ledsInner.show();
+}
+
 // Starts the rainbow hold fresh at phase 0, called once right as the hold begins.
 void startRainbowHold() {
   rainbowJ = 0;
   rainbowLastStepAt = millis();
   drawRainbowFrame();
+}
+
+// Starts the hold -- rainbow or green depending on HOLD_RAINBOW -- called
+// once right as the hold begins.
+void startHold() {
+  if (HOLD_RAINBOW) startRainbowHold();
+  else holdGreenBoth();
 }
 
 // Advances the rainbow by however many RAINBOW_STEP_MS intervals have
@@ -336,7 +357,7 @@ bool pollCardOnce() {
 
     spinAnimationOuter();  // outer ring only, white, half-ring build-up + accel laps
 
-    // Go straight to the rainbow hold the instant the spin ends, same as the
+    // Go straight to the hold the instant the spin ends, same as the
     // AnimationComparison sketch's animation -> hold transition -- no gap.
     // The MFRC522 halt/power-down + RF fire below take real time; with the
     // old blank-ending spin that gap was invisible, but this animation ends
@@ -344,7 +365,7 @@ bool pollCardOnce() {
     // before the hold appeared. LEDs and MFRC522/RF are independent
     // peripherals, so there's no ordering requirement forcing this hold
     // after RF.
-    startRainbowHold();  // both strips, rainbow glisten -- stepped forward in loop()
+    startHold();  // both strips -- rainbow or green depending on HOLD_RAINBOW
 
     // Power the MFRC522 all the way down BEFORE firing RF, not after (fixed
     // 2026-10-18). Both modules share the 3.3V regulator rail, and the RF
@@ -363,13 +384,13 @@ bool pollCardOnce() {
     fireRfCode(treeOn ? RF_CODE_ON : RF_CODE_OFF);
 
 #if THERMAL_TEST_MODE
-    // Deliberate dead-end: thermal soak test holds the rainbow glisten
-    // indefinitely (still animating -- same sustained per-pixel current draw
-    // as a solid fill, just multi-colored) to check LED/driver temperatures
-    // under sustained load. Never returns, so card polling stops here too --
+    // Deliberate dead-end: thermal soak test holds the chosen style (rainbow
+    // or green per HOLD_RAINBOW) indefinitely -- same sustained per-pixel
+    // current draw either way -- to check LED/driver temperatures under
+    // sustained load. Never returns, so card polling stops here too --
     // power-cycle to reset. Flip THERMAL_TEST_MODE to 0 and reflash for
     // production.
-    while (true) { stepRainbowHoldIfDue(); delay(5); }
+    while (true) { if (HOLD_RAINBOW) stepRainbowHoldIfDue(); delay(5); }
 #else
     // Card-scanning reopens just 1s after RF fires (fixed 2026-10-18) --
     // decoupled from how long the LEDs stay lit. The green hold itself
@@ -419,7 +440,7 @@ void loop() {
     holdActive = false;
   }
 
-  if (holdActive) stepRainbowHoldIfDue();
+  if (holdActive && HOLD_RAINBOW) stepRainbowHoldIfDue();
 
   pollCardOnce();
   delay(50);  // small idle margin between soft-power-up/down cycles -- MFRC522 wasn't
