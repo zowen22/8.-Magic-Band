@@ -37,34 +37,62 @@
    preliminary design review flagged bare wire leads with no mechanical
    keying as a real risk of a reversed/wrong adapter. See PCB Design Plan.md.
 
-   RF codes below are the remote's ALL row (switched from the top-row/
-   outlet-#1-only code 2026-11-29, now that a second ornament/outlet is in
-   play) -- captured via RF_Sniffer against the same paired 3-outlet remote
-   pack (2026-08-03). Every tap now fires every outlet together, not just
-   one -- deliberate: per-outlet pairing isn't worth maintaining across
-   multiple ornaments. Confirmed repeatable across multiple presses each,
-   not a rolling code.
+   RF codes -- INDIVIDUAL PER-OUTLET ADDRESSING, decided 2026-11-29. The
+   "ALL" row (fire every outlet together) was tried first but didn't
+   reliably trip outlets 2/3 even after fixing the DATA-line floating-pin
+   jamming issue below -- individual per-outlet codes test clean, so
+   that's the model going forward: each ornament's firmware gets flashed
+   with its OWN outlet's code before shipping, not a shared universal one.
+   All 4 rows captured via RF_Sniffer against the same paired 3-outlet
+   remote pack (2026-08-03), confirmed repeatable, not a rolling code:
+     Top    (outlet #1, sold)  -- ON 0x885A8F00 / OFF 0x845A8F00
+     Mid    (outlet #2)        -- ON 0xA05A8F00 / OFF 0xA85A8F00  <- ACTIVE BELOW
+     Bottom (outlet #3)        -- ON 0x905A8F00 / OFF 0x985A8F00
+     All    (every outlet)     -- ON 0x935A8F00 / OFF 0x985A8F00 (didn't work reliably)
+   Pick the row matching the outlet THIS specific board/ornament pairs
+   with, before flashing -- don't assume the row below is right for a
+   different unit.
+
+   **Real hardware finding, open investigation as of 2026-11-29**: the RF
+   TX module's DATA line (J3/D8) has no pull-down resistor anywhere in
+   this design -- confirmed directly against the schematic netlist, not
+   assumed. When the MCU isn't actively driving it (reset held, or the
+   brief window before setup() calls enableTransmit()), it floats, and
+   the TX module's RF oscillator can key on a floating/undefined input --
+   broadcasting a disruptive carrier. Adding a 10k pull-down (TX DATA pin
+   to GND) on the breadboard test rig measurably improved the *remote's
+   own* range/reliability, confirming the floating-pin mechanism is real
+   -- but outlets 2/3 were still reluctant to fire even with the pull-down
+   in place, so this is NOT a confirmed complete fix, just a partial lead
+   that needs more study. Not yet applied to this board or documented in
+   Build Instructions/BOM.
 
    -- Animation sequence, as of 2026-10-13, timing fixed 2026-10-18,
-   animation replaced 2026-10-25, hold-override/transition fixed 2026-10-25 --
+   animation replaced 2026-10-25, hold-override/transition fixed 2026-10-25,
+   hold replaced with rainbow glisten 2026-11-29 --
    On card tap: any hold still showing is cleared immediately (a new tap
    always overrides) -- outer ring then shows a half-ring arc that builds up
    pixel-by-pixel and rotates through 8 accelerating laps (HALFRINGACCEL,
    ported from the AnimationComparison sketch's video-reference-tuned
    version -- see that sketch's header for the real-footage timestamps this
-   was built from). Both strips go straight to the solid-green hold the
-   instant the spin ends -- no gap -- same as the comparison sketch's own
-   animation -> hold transition. The MFRC522 is then fully powered down
-   BEFORE the RF outlet toggle fires (fixed 2026-10-18 -- firing RF while the
-   reader was still powered, sharing the same 3.3V rail, was the leading
-   explanation for RF not reliably triggering the outlet in production
-   despite a standalone TX-only test sketch working fine on the same board).
-   Same alternating on/off RF logic as always. The green hold lasts
-   HOLD_MS_ON (2 hours) if this tap just switched the relay on, or
-   HOLD_MS_OFF (3.5s) if it just switched it off -- but card-scanning
-   reopens just 1 second after RF fires, not after the
-   full hold (fixed 2026-10-18, see scanLockoutUntil/holdActive). THERMAL_TEST_MODE below
-   controls how long that hold lasts -- see its comment before flashing.
+   was built from). Both strips go straight into the rainbow-glisten hold
+   the instant the spin ends -- no gap -- same as the comparison sketch's
+   own animation -> hold transition. The rainbow (ported from
+   MagicBand_BarrelJack_ThermalTest's tested rainbowComplementary(): both
+   rings cycle the color wheel together, inner ring 128 steps/half-wheel
+   ahead of outer, so the two rings are always complementary hues) steps
+   forward non-blockingly in loop() rather than one-shot, so card-scanning
+   during the hold still works exactly as before. The MFRC522 is then fully
+   powered down BEFORE the RF outlet toggle fires (fixed 2026-10-18 --
+   firing RF while the reader was still powered, sharing the same 3.3V
+   rail, was the leading explanation for RF not reliably triggering the
+   outlet in production despite a standalone TX-only test sketch working
+   fine on the same board). Same alternating on/off RF logic as always. The
+   rainbow hold lasts HOLD_MS_ON (2 hours) if this tap just switched the
+   relay on, or HOLD_MS_OFF (3.5s) if it just switched it off -- but
+   card-scanning reopens just 1 second after RF fires, not after the full
+   hold (fixed 2026-10-18, see scanLockoutUntil/holdActive). THERMAL_TEST_MODE
+   below controls how long that hold lasts -- see its comment before flashing.
 */
 
 #include <SPI.h>
@@ -95,8 +123,11 @@ MFRC522 mfrc522(SS_PIN, RST_PIN);
 const uint8_t RF_PIN = 8;
 RCSwitch rfSwitch = RCSwitch();
 
-const unsigned long RF_CODE_ON   = 0x935A8F00;  // ALL row (was 0x885A8F00, top row/outlet #1 only)
-const unsigned long RF_CODE_OFF  = 0x985A8F00;  // ALL row (was 0x845A8F00, top row/outlet #1 only)
+// CONFIRM these match the specific outlet THIS board/ornament pairs with
+// before flashing -- see the full per-outlet code table in the header
+// comment above.
+const unsigned long RF_CODE_ON   = 0xA05A8F00;  // Mid row (outlet #2)
+const unsigned long RF_CODE_OFF  = 0xA85A8F00;  // Mid row (outlet #2)
 const unsigned int  RF_BITS      = 32;
 const unsigned int  RF_PROTOCOL  = 2;
 const unsigned int  RF_PULSE_LEN = 613;  // confirmed against the real outlet 2026-08-15 (RF_PulseSweep bench tool) --
@@ -105,19 +136,24 @@ const unsigned int  RF_PULSE_LEN = 613;  // confirmed against the real outlet 20
 const uint8_t        RF_REPEAT   = 5;  // 433MHz is fire-and-forget, no ACK -- resend
 
 // -- Thermal test mode ---------------------------------------------------------
-// 1 = hold the solid-green state indefinitely (thermal soak test, to check LED/
-//     driver temperatures under sustained load) -- deliberately halts here and
-//     never returns, so card polling stops too. Power-cycle to reset.
-// 0 = normal production behavior: hold green for HOLD_MS_ON/HOLD_MS_OFF
+// 1 = hold the rainbow-glisten state indefinitely (thermal soak test, to check
+//     LED/driver temperatures under sustained load) -- deliberately halts here
+//     and never returns, so card polling stops too. Power-cycle to reset.
+// 0 = normal production behavior: hold the rainbow for HOLD_MS_ON/HOLD_MS_OFF
 //     (whichever this tap just switched the relay to), then off, then
 //     resume polling for the next tap.
 // Compile-time only -- flip this and reflash, not a runtime toggle.
 #define THERMAL_TEST_MODE 0
 
-// Green hold duration depends on which direction this tap just switched the
+// Rainbow-hold duration depends on which direction this tap just switched the
 // relay: a long hold while the outlet is ON, a short hold confirming OFF.
 const unsigned long HOLD_MS_ON  = 7200000UL;  // 2 hours -- hold after switching the relay ON
 const unsigned long HOLD_MS_OFF = 3500UL;     // 3.5 seconds -- hold after switching the relay OFF
+
+// -- Rainbow-glisten hold (ported from MagicBand_BarrelJack_ThermalTest's
+// rainbowComplementary(), 2026-11-29) -- both rings cycle the color wheel
+// together, inner ring half a wheel (128/256) ahead of outer.
+const uint16_t RAINBOW_STEP_MS = 20;  // real-world ms per wheel step -- a full 256-step cycle takes ~5.1s
 
 // -- Animation (HALFRINGACCEL, ported from AnimationComparison 2026-10-25) -----
 // Whole animation's duration, INCLUDING the initial build-up -- change this
@@ -131,13 +167,13 @@ const float   HALFRING_ACCEL_RATIO         = 2.5;  // first rotation takes this 
 const uint8_t HALFRING_TAPER_PIXELS = 4;   // how many pixels at each edge of the lit half fade
 const uint8_t HALFRING_TAPER_MIN    = 60;  // brightness (0-255) at the very edge pixel
 
-const uint8_t  R_HOLD = 0, G_HOLD = 255, B_HOLD = 0;  // green
-
 // -- State -----------------------------------------------------------------------
 bool treeOn = false;
 bool holdActive = false;
 unsigned long holdEndAt = 0;
 unsigned long scanLockoutUntil = 0;  // RFID polling is skipped entirely until this time
+uint8_t rainbowJ = 0;                // current wheel phase, 0-255, wraps naturally
+unsigned long rainbowLastStepAt = 0;
 
 //*******************************************************************************//
 
@@ -210,11 +246,52 @@ void spinAnimationOuter() {
   }
 }
 
-void holdGreenBoth() {
-  ledsOuter.fill(ledsOuter.Color(R_HOLD, G_HOLD, B_HOLD));
+uint32_t wheelOuter(uint8_t pos) {
+  pos = 255 - pos;
+  if (pos < 85)  return ledsOuter.Color(255 - pos * 3, 0, pos * 3);
+  if (pos < 170) { pos -= 85; return ledsOuter.Color(0, pos * 3, 255 - pos * 3); }
+  pos -= 170;    return ledsOuter.Color(pos * 3, 255 - pos * 3, 0);
+}
+
+uint32_t wheelInner(uint8_t pos) {
+  pos = 255 - pos;
+  if (pos < 85)  return ledsInner.Color(255 - pos * 3, 0, pos * 3);
+  if (pos < 170) { pos -= 85; return ledsInner.Color(0, pos * 3, 255 - pos * 3); }
+  pos -= 170;    return ledsInner.Color(pos * 3, 255 - pos * 3, 0);
+}
+
+// Draws one rainbow frame at the current rainbowJ phase on both rings --
+// inner ring offset 128 steps (half the wheel) ahead of outer, so the two
+// rings are always complementary hues.
+void drawRainbowFrame() {
+  for (uint16_t i = 0; i < ledsOuter.numPixels(); i++) {
+    ledsOuter.setPixelColor(i, wheelOuter((i * 256 / ledsOuter.numPixels() + rainbowJ) & 255));
+  }
+  for (uint16_t i = 0; i < ledsInner.numPixels(); i++) {
+    ledsInner.setPixelColor(i, wheelInner((i * 256 / ledsInner.numPixels() + rainbowJ + 128) & 255));
+  }
   ledsOuter.show();
-  ledsInner.fill(ledsInner.Color(R_HOLD, G_HOLD, B_HOLD));
   ledsInner.show();
+}
+
+// Starts the rainbow hold fresh at phase 0, called once right as the hold begins.
+void startRainbowHold() {
+  rainbowJ = 0;
+  rainbowLastStepAt = millis();
+  drawRainbowFrame();
+}
+
+// Advances the rainbow by however many RAINBOW_STEP_MS intervals have
+// actually elapsed (not just one step per call) so the animation's real
+// speed stays correct regardless of how often loop() happens to call this --
+// called every loop() iteration while holdActive, non-blocking.
+void stepRainbowHoldIfDue() {
+  unsigned long elapsed = millis() - rainbowLastStepAt;
+  if (elapsed < RAINBOW_STEP_MS) return;
+  uint16_t steps = elapsed / RAINBOW_STEP_MS;
+  rainbowLastStepAt += (unsigned long)steps * RAINBOW_STEP_MS;
+  rainbowJ += (uint8_t)steps;  // wraps naturally at 256
+  drawRainbowFrame();
 }
 
 void fireRfCode(unsigned long code) {
@@ -240,20 +317,21 @@ bool pollCardOnce() {
   if (sawCard) {
     // A new tap always wins -- clear any hold still showing (spinAnimationOuter()
     // below only ever touches the outer ring, so without this the inner ring's
-    // green from a still-active previous hold would keep showing right through
+    // rainbow from a still-active previous hold would keep showing right through
     // the new spin instead of being overridden).
     allOff();
 
     spinAnimationOuter();  // outer ring only, white, half-ring build-up + accel laps
 
-    // Go straight to the green hold the instant the spin ends, same as the
-    // AnimationComparison sketch's animation -> holdBothGreen() transition --
-    // no gap. The MFRC522 halt/power-down + RF fire below take real time; with
-    // the old blank-ending spin that gap was invisible, but this animation
-    // ends on a lit arc, so doing those steps first left it frozen on screen
-    // before green appeared. LEDs and MFRC522/RF are independent peripherals,
-    // so there's no ordering requirement forcing this hold after RF.
-    holdGreenBoth();  // both strips, solid green
+    // Go straight to the rainbow hold the instant the spin ends, same as the
+    // AnimationComparison sketch's animation -> hold transition -- no gap.
+    // The MFRC522 halt/power-down + RF fire below take real time; with the
+    // old blank-ending spin that gap was invisible, but this animation ends
+    // on a lit arc, so doing those steps first left it frozen on screen
+    // before the hold appeared. LEDs and MFRC522/RF are independent
+    // peripherals, so there's no ordering requirement forcing this hold
+    // after RF.
+    startRainbowHold();  // both strips, rainbow glisten -- stepped forward in loop()
 
     // Power the MFRC522 all the way down BEFORE firing RF, not after (fixed
     // 2026-10-18). Both modules share the 3.3V regulator rail, and the RF
@@ -272,11 +350,13 @@ bool pollCardOnce() {
     fireRfCode(treeOn ? RF_CODE_ON : RF_CODE_OFF);
 
 #if THERMAL_TEST_MODE
-    // Deliberate dead-end: thermal soak test holds the green fill indefinitely
-    // to check LED/driver temperatures under sustained load. Never returns, so
-    // card polling stops here too -- power-cycle to reset. Flip
-    // THERMAL_TEST_MODE to 0 and reflash for production.
-    while (true) { delay(1000); }
+    // Deliberate dead-end: thermal soak test holds the rainbow glisten
+    // indefinitely (still animating -- same sustained per-pixel current draw
+    // as a solid fill, just multi-colored) to check LED/driver temperatures
+    // under sustained load. Never returns, so card polling stops here too --
+    // power-cycle to reset. Flip THERMAL_TEST_MODE to 0 and reflash for
+    // production.
+    while (true) { stepRainbowHoldIfDue(); delay(5); }
 #else
     // Card-scanning reopens just 1s after RF fires (fixed 2026-10-18) --
     // decoupled from how long the LEDs stay lit. The green hold itself
@@ -318,13 +398,15 @@ void setup() {
 }
 
 void loop() {
-  // Turns the green hold off once holdEndAt is reached (HOLD_MS_ON or
+  // Turns the rainbow hold off once holdEndAt is reached (HOLD_MS_ON or
   // HOLD_MS_OFF, decided when the hold started), independent of scanning
   // (which reopens much sooner -- see scanLockoutUntil in pollCardOnce()).
   if (holdActive && millis() >= holdEndAt) {
     allOff();
     holdActive = false;
   }
+
+  if (holdActive) stepRainbowHoldIfDue();
 
   pollCardOnce();
   delay(50);  // small idle margin between soft-power-up/down cycles -- MFRC522 wasn't
