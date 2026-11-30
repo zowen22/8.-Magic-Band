@@ -153,8 +153,8 @@ const unsigned long HOLD_MS_OFF = 3500UL;     // 3.5 seconds -- hold after switc
 
 // Which hold style THIS build/order uses -- varies per customer order, confirm
 // before flashing. true = rainbow glisten, false = solid green (classic).
-// Order #4 (Jamin Jones), 2026-11-29: green.
-const bool HOLD_RAINBOW = false;
+// Order #2 (Holly Chaddic), 2026-11-29: rainbow.
+const bool HOLD_RAINBOW = true;
 
 // -- Rainbow-glisten hold (ported from MagicBand_BarrelJack_ThermalTest's
 // rainbowComplementary(), 2026-11-29) -- both rings cycle the color wheel
