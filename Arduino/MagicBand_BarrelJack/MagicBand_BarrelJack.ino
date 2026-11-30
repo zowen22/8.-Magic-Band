@@ -153,8 +153,8 @@ const unsigned long HOLD_MS_OFF = 3500UL;     // 3.5 seconds -- hold after switc
 
 // Which hold style THIS build/order uses -- varies per customer order, confirm
 // before flashing. true = rainbow glisten, false = solid green (classic).
-// Order #2 (Holly Chaddic), 2026-11-29: rainbow.
-const bool HOLD_RAINBOW = true;
+// Order #4 (Jamin Jones), 2026-11-29: green, now with the 30% green cut below.
+const bool HOLD_RAINBOW = false;
 
 // -- Rainbow-glisten hold (ported from MagicBand_BarrelJack_ThermalTest's
 // rainbowComplementary(), 2026-11-29) -- both rings cycle the color wheel
@@ -295,9 +295,11 @@ void drawRainbowFrame() {
 }
 
 void holdGreenBoth() {
-  ledsOuter.fill(ledsOuter.Color(0, 255, 0));
+  // Green cut 30% (255 -> 178), 2026-11-29 -- affects only the green hold's
+  // own color value, not the shared global brightness (spin/rainbow untouched).
+  ledsOuter.fill(ledsOuter.Color(0, 178, 0));
   ledsOuter.show();
-  ledsInner.fill(ledsInner.Color(0, 255, 0));
+  ledsInner.fill(ledsInner.Color(0, 178, 0));
   ledsInner.show();
 }
 
