@@ -46,8 +46,8 @@
    with its OWN outlet's code before shipping, not a shared universal one.
    All 4 rows captured via RF_Sniffer against the same paired 3-outlet
    remote pack (2026-08-03), confirmed repeatable, not a rolling code:
-     Top    (outlet #1, sold)  -- ON 0x885A8F00 / OFF 0x845A8F00
-     Mid    (outlet #2)        -- ON 0xA05A8F00 / OFF 0xA85A8F00  <- ACTIVE BELOW
+     Top    (outlet #1)        -- ON 0x885A8F00 / OFF 0x845A8F00  <- ACTIVE BELOW (2026-12-03: previously noted "sold" on 2026-11-29 -- back in use for this build, discrepancy not independently resolved, just following the explicit instruction)
+     Mid    (outlet #2)        -- ON 0xA05A8F00 / OFF 0xA85A8F00
      Bottom (outlet #3)        -- ON 0x905A8F00 / OFF 0x985A8F00
      All    (every outlet)     -- ON 0x935A8F00 / OFF 0x985A8F00 (didn't work reliably)
    Pick the row matching the outlet THIS specific board/ornament pairs
@@ -127,8 +127,8 @@ RCSwitch rfSwitch = RCSwitch();
 // CONFIRM these match the specific outlet THIS board/ornament pairs with
 // before flashing -- see the full per-outlet code table in the header
 // comment above.
-const unsigned long RF_CODE_ON   = 0xA05A8F00;  // Mid row (outlet #2)
-const unsigned long RF_CODE_OFF  = 0xA85A8F00;  // Mid row (outlet #2)
+const unsigned long RF_CODE_ON   = 0x885A8F00;  // Top row (outlet #1)
+const unsigned long RF_CODE_OFF  = 0x845A8F00;  // Top row (outlet #1)
 const unsigned int  RF_BITS      = 32;
 const unsigned int  RF_PROTOCOL  = 2;
 const unsigned int  RF_PULSE_LEN = 613;  // confirmed against the real outlet 2026-08-15 (RF_PulseSweep bench tool) --
@@ -153,7 +153,7 @@ const unsigned long HOLD_MS_OFF = 3500UL;     // 3.5 seconds -- hold after switc
 
 // Which hold style THIS build/order uses -- varies per customer order, confirm
 // before flashing. true = rainbow glisten, false = solid green (classic).
-// Order #4 (Jamin Jones), 2026-11-29: green, now with the 30% green cut below.
+// 2026-12-03 build, outlet #1: green, with the 30% green cut below.
 const bool HOLD_RAINBOW = false;
 
 // -- Rainbow-glisten hold (ported from MagicBand_BarrelJack_ThermalTest's
