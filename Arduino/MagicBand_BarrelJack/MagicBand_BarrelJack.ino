@@ -46,13 +46,26 @@
    with its OWN outlet's code before shipping, not a shared universal one.
    All 4 rows captured via RF_Sniffer against the same paired 3-outlet
    remote pack (2026-08-03), confirmed repeatable, not a rolling code:
-     Top    (outlet #1)        -- ON 0x885A8F00 / OFF 0x845A8F00  <- ACTIVE BELOW (2026-12-03: previously noted "sold" on 2026-11-29 -- back in use for this build, discrepancy not independently resolved, just following the explicit instruction)
-     Mid    (outlet #2)        -- ON 0xA05A8F00 / OFF 0xA85A8F00
-     Bottom (outlet #3)        -- ON 0x905A8F00 / OFF 0x985A8F00
-     All    (every outlet)     -- ON 0x935A8F00 / OFF 0x985A8F00 (didn't work reliably)
-   Pick the row matching the outlet THIS specific board/ornament pairs
-   with, before flashing -- don't assume the row below is right for a
-   different unit.
+     LOT 2614 (original shipment):
+       Top    (outlet #1)        -- ON 0x885A8F00 / OFF 0x845A8F00
+       Mid    (outlet #2)        -- ON 0xA05A8F00 / OFF 0xA85A8F00
+       Bottom (outlet #3)        -- ON 0x905A8F00 / OFF 0x985A8F00
+       All    (every outlet)     -- ON 0x935A8F00 / OFF 0x985A8F00 (didn't work reliably)
+   **LOT 2625 (new shipment, 2026-12-03) -- genuinely different fixed
+   address than 2614, same protocol/bit-length/pulse-length range; see
+   Session Log 2026-12-03 for the full RF_Sniffer investigation that
+   found this**:
+     LOT 2625:
+       Top    (outlet #1)        -- ON 0x88683400 / OFF 0x84683400  <- ACTIVE BELOW, pulse 613us confirmed
+       Mid    (outlet #2)        -- ON 0xA0683400 / OFF 0xA8683400  -- pulse 525us confirmed
+       Bottom (outlet #3)        -- ON 0x90683400 / OFF 0x98683400  -- pulse 500us confirmed
+       All    (every outlet)     -- ON 0x93683400 / OFF 0xA3683400  -- not pulse-tuned, not in use
+   Pick the row AND LOT matching the outlet THIS specific board/ornament
+   pairs with, before flashing -- don't assume the row below is right
+   for a different unit, and don't assume RF_PULSE_LEN below is right
+   for a row other than the one it was confirmed against (each outlet's
+   receiver has shown a genuinely different working pulse-length window
+   this session).
 
    **Real hardware finding, open investigation as of 2026-11-29**: the RF
    TX module's DATA line (J3/D8) has no pull-down resistor anywhere in
@@ -127,13 +140,17 @@ RCSwitch rfSwitch = RCSwitch();
 // CONFIRM these match the specific outlet THIS board/ornament pairs with
 // before flashing -- see the full per-outlet code table in the header
 // comment above.
-const unsigned long RF_CODE_ON   = 0x885A8F00;  // Top row (outlet #1)
-const unsigned long RF_CODE_OFF  = 0x845A8F00;  // Top row (outlet #1)
+const unsigned long RF_CODE_ON   = 0x88683400;  // Top row (outlet #1), LOT 2625 -- see 2026-12-03 code table in header above
+const unsigned long RF_CODE_OFF  = 0x84683400;  // Top row (outlet #1), LOT 2625
 const unsigned int  RF_BITS      = 32;
 const unsigned int  RF_PROTOCOL  = 2;
-const unsigned int  RF_PULSE_LEN = 613;  // confirmed against the real outlet 2026-08-15 (RF_PulseSweep bench tool) --
-                                          // 700us decoded fine on our own bench RX but did NOT trigger the outlet;
-                                          // the outlet's receiver needed a notably shorter pulse (560-665us worked)
+const unsigned int  RF_PULSE_LEN = 613;  // CONFIRM this matches the ACTIVE row above -- each outlet has shown its
+                                          // own working window this session: Top(2625) 560-665+us, Mid(2625)
+                                          // 475-575us (613 is a coincidental match, originally tuned 2026-08-15
+                                          // against lot 2614's outlet via RF_PulseSweep: 700us decoded fine on
+                                          // our own bench RX but didn't trigger the real outlet; 560-665us did).
+                                          // 613 happens to work for Top/2625 too, but is wrong for Mid(525us
+                                          // confirmed) or Bottom(500us confirmed) -- verify before flashing.
 const uint8_t        RF_REPEAT   = 5;  // 433MHz is fire-and-forget, no ACK -- resend
 
 // -- Thermal test mode ---------------------------------------------------------
