@@ -56,8 +56,8 @@
    Session Log 2026-12-03 for the full RF_Sniffer investigation that
    found this**:
      LOT 2625:
-       Top    (outlet #1)        -- ON 0x88683400 / OFF 0x84683400  <- ACTIVE BELOW, pulse 613us confirmed
-       Mid    (outlet #2)        -- ON 0xA0683400 / OFF 0xA8683400  -- pulse 525us confirmed
+       Top    (outlet #1)        -- ON 0x88683400 / OFF 0x84683400  -- pulse 613us confirmed
+       Mid    (outlet #2)        -- ON 0xA0683400 / OFF 0xA8683400  <- ACTIVE BELOW, pulse 525us confirmed
        Bottom (outlet #3)        -- ON 0x90683400 / OFF 0x98683400  -- pulse 500us confirmed
        All    (every outlet)     -- ON 0x93683400 / OFF 0xA3683400  -- not pulse-tuned, not in use
    Pick the row AND LOT matching the outlet THIS specific board/ornament
@@ -140,11 +140,11 @@ RCSwitch rfSwitch = RCSwitch();
 // CONFIRM these match the specific outlet THIS board/ornament pairs with
 // before flashing -- see the full per-outlet code table in the header
 // comment above.
-const unsigned long RF_CODE_ON   = 0x88683400;  // Top row (outlet #1), LOT 2625 -- see 2026-12-03 code table in header above
-const unsigned long RF_CODE_OFF  = 0x84683400;  // Top row (outlet #1), LOT 2625
+const unsigned long RF_CODE_ON   = 0xA0683400;  // Mid row (outlet #2), LOT 2625 -- see 2026-12-03 code table in header above
+const unsigned long RF_CODE_OFF  = 0xA8683400;  // Mid row (outlet #2), LOT 2625
 const unsigned int  RF_BITS      = 32;
 const unsigned int  RF_PROTOCOL  = 2;
-const unsigned int  RF_PULSE_LEN = 613;  // CONFIRM this matches the ACTIVE row above -- each outlet has shown its
+const unsigned int  RF_PULSE_LEN = 525;  // Mid(2625) confirmed value -- CONFIRM this matches the ACTIVE row above, each outlet has shown its
                                           // own working window this session: Top(2625) 560-665+us, Mid(2625)
                                           // 475-575us (613 is a coincidental match, originally tuned 2026-08-15
                                           // against lot 2614's outlet via RF_PulseSweep: 700us decoded fine on
@@ -170,8 +170,8 @@ const unsigned long HOLD_MS_OFF = 3500UL;     // 3.5 seconds -- hold after switc
 
 // Which hold style THIS build/order uses -- varies per customer order, confirm
 // before flashing. true = rainbow glisten, false = solid green (classic).
-// 2026-12-03 build, outlet #1: green, with the 30% green cut below.
-const bool HOLD_RAINBOW = false;
+// 2026-12-03 build, outlet #2 (lot 2625): rainbow.
+const bool HOLD_RAINBOW = true;
 
 // -- Rainbow-glisten hold (ported from MagicBand_BarrelJack_ThermalTest's
 // rainbowComplementary(), 2026-11-29) -- both rings cycle the color wheel
