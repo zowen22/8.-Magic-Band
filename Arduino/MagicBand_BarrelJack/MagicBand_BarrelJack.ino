@@ -47,9 +47,9 @@
    All 4 rows captured via RF_Sniffer against the same paired 3-outlet
    remote pack (2026-08-03), confirmed repeatable, not a rolling code:
      LOT 2614 (original shipment):
-       Top    (outlet #1)        -- ON 0x885A8F00 / OFF 0x845A8F00
-       Mid    (outlet #2)        -- ON 0xA05A8F00 / OFF 0xA85A8F00
-       Bottom (outlet #3)        -- ON 0x905A8F00 / OFF 0x985A8F00
+       Top    (outlet #1)        -- ON 0x885A8F00 / OFF 0x845A8F00  -- pulse 613us confirmed
+       Mid    (outlet #2)        -- ON 0xA05A8F00 / OFF 0xA85A8F00  -- pulse not independently confirmed
+       Bottom (outlet #3)        -- ON 0x905A8F00 / OFF 0x985A8F00  -- pulse not independently confirmed
        All    (every outlet)     -- ON 0x935A8F00 / OFF 0x985A8F00 (didn't work reliably)
    **LOT 2625 (new shipment, 2026-12-03) -- genuinely different fixed
    address than 2614, same protocol/bit-length/pulse-length range; see
@@ -57,8 +57,8 @@
    found this**:
      LOT 2625:
        Top    (outlet #1)        -- ON 0x88683400 / OFF 0x84683400  -- pulse 613us confirmed
-       Mid    (outlet #2)        -- ON 0xA0683400 / OFF 0xA8683400  <- ACTIVE BELOW, pulse 525us confirmed
-       Bottom (outlet #3)        -- ON 0x90683400 / OFF 0x98683400  -- pulse 500us confirmed
+       Mid    (outlet #2)        -- ON 0xA0683400 / OFF 0xA8683400  -- pulse 525us confirmed
+       Bottom (outlet #3)        -- ON 0x90683400 / OFF 0x98683400  <- ACTIVE BELOW, pulse 500us confirmed
        All    (every outlet)     -- ON 0x93683400 / OFF 0xA3683400  -- not pulse-tuned, not in use
    Pick the row AND LOT matching the outlet THIS specific board/ornament
    pairs with, before flashing -- don't assume the row below is right
@@ -140,17 +140,11 @@ RCSwitch rfSwitch = RCSwitch();
 // CONFIRM these match the specific outlet THIS board/ornament pairs with
 // before flashing -- see the full per-outlet code table in the header
 // comment above.
-const unsigned long RF_CODE_ON   = 0xA0683400;  // Mid row (outlet #2), LOT 2625 -- see 2026-12-03 code table in header above
-const unsigned long RF_CODE_OFF  = 0xA8683400;  // Mid row (outlet #2), LOT 2625
+const unsigned long RF_CODE_ON   = 0x90683400;  // Bottom row (outlet #3), LOT 2625 -- Maria's board, 2026-12-07
+const unsigned long RF_CODE_OFF  = 0x98683400;  // Bottom row (outlet #3), LOT 2625
 const unsigned int  RF_BITS      = 32;
 const unsigned int  RF_PROTOCOL  = 2;
-const unsigned int  RF_PULSE_LEN = 525;  // Mid(2625) confirmed value -- CONFIRM this matches the ACTIVE row above, each outlet has shown its
-                                          // own working window this session: Top(2625) 560-665+us, Mid(2625)
-                                          // 475-575us (613 is a coincidental match, originally tuned 2026-08-15
-                                          // against lot 2614's outlet via RF_PulseSweep: 700us decoded fine on
-                                          // our own bench RX but didn't trigger the real outlet; 560-665us did).
-                                          // 613 happens to work for Top/2625 too, but is wrong for Mid(525us
-                                          // confirmed) or Bottom(500us confirmed) -- verify before flashing.
+const unsigned int  RF_PULSE_LEN = 500;  // Bottom(2625) confirmed value -- CONFIRM this matches the ACTIVE row above.
 const uint8_t        RF_REPEAT   = 5;  // 433MHz is fire-and-forget, no ACK -- resend
 
 // -- Thermal test mode ---------------------------------------------------------
@@ -169,9 +163,12 @@ const unsigned long HOLD_MS_ON  = 7200000UL;  // 2 hours -- hold after switching
 const unsigned long HOLD_MS_OFF = 3500UL;     // 3.5 seconds -- hold after switching the relay OFF
 
 // Which hold style THIS build/order uses -- varies per customer order, confirm
-// before flashing. true = rainbow glisten, false = solid green (classic).
-// 2026-12-03 build, outlet #2 (lot 2625): rainbow.
-const bool HOLD_RAINBOW = true;
+// before flashing. 0 = solid green (classic), 1 = solid pink (new 2026-12-07),
+// 2 = rainbow glisten.
+const uint8_t HOLD_STYLE = 0;
+#define HOLD_STYLE_GREEN   0
+#define HOLD_STYLE_PINK    1
+#define HOLD_STYLE_RAINBOW 2
 
 // -- Rainbow-glisten hold (ported from MagicBand_BarrelJack_ThermalTest's
 // rainbowComplementary(), 2026-11-29) -- both rings cycle the color wheel
@@ -320,6 +317,15 @@ void holdGreenBoth() {
   ledsInner.show();
 }
 
+void holdPinkBoth() {
+  // Deep pink (255,20,147), cut to the same ~70% level as the green hold
+  // for consistency across hold styles -- 2026-12-07.
+  ledsOuter.fill(ledsOuter.Color(178, 14, 103));
+  ledsOuter.show();
+  ledsInner.fill(ledsInner.Color(178, 14, 103));
+  ledsInner.show();
+}
+
 // Starts the rainbow hold fresh at phase 0, called once right as the hold begins.
 void startRainbowHold() {
   rainbowJ = 0;
@@ -327,10 +333,11 @@ void startRainbowHold() {
   drawRainbowFrame();
 }
 
-// Starts the hold -- rainbow or green depending on HOLD_RAINBOW -- called
+// Starts the hold -- green/pink/rainbow depending on HOLD_STYLE -- called
 // once right as the hold begins.
 void startHold() {
-  if (HOLD_RAINBOW) startRainbowHold();
+  if (HOLD_STYLE == HOLD_STYLE_RAINBOW) startRainbowHold();
+  else if (HOLD_STYLE == HOLD_STYLE_PINK) holdPinkBoth();
   else holdGreenBoth();
 }
 
@@ -384,7 +391,7 @@ bool pollCardOnce() {
     // before the hold appeared. LEDs and MFRC522/RF are independent
     // peripherals, so there's no ordering requirement forcing this hold
     // after RF.
-    startHold();  // both strips -- rainbow or green depending on HOLD_RAINBOW
+    startHold();  // both strips -- green/pink/rainbow depending on HOLD_STYLE
 
     // Power the MFRC522 all the way down BEFORE firing RF, not after (fixed
     // 2026-10-18). Both modules share the 3.3V regulator rail, and the RF
@@ -403,13 +410,13 @@ bool pollCardOnce() {
     fireRfCode(treeOn ? RF_CODE_ON : RF_CODE_OFF);
 
 #if THERMAL_TEST_MODE
-    // Deliberate dead-end: thermal soak test holds the chosen style (rainbow
-    // or green per HOLD_RAINBOW) indefinitely -- same sustained per-pixel
+    // Deliberate dead-end: thermal soak test holds the chosen style (green/
+    // pink/rainbow per HOLD_STYLE) indefinitely -- same sustained per-pixel
     // current draw either way -- to check LED/driver temperatures under
     // sustained load. Never returns, so card polling stops here too --
     // power-cycle to reset. Flip THERMAL_TEST_MODE to 0 and reflash for
     // production.
-    while (true) { if (HOLD_RAINBOW) stepRainbowHoldIfDue(); delay(5); }
+    while (true) { if (HOLD_STYLE == HOLD_STYLE_RAINBOW) stepRainbowHoldIfDue(); delay(5); }
 #else
     // Card-scanning reopens just 1s after RF fires (fixed 2026-10-18) --
     // decoupled from how long the LEDs stay lit. The green hold itself
@@ -459,7 +466,7 @@ void loop() {
     holdActive = false;
   }
 
-  if (holdActive && HOLD_RAINBOW) stepRainbowHoldIfDue();
+  if (holdActive && HOLD_STYLE == HOLD_STYLE_RAINBOW) stepRainbowHoldIfDue();
 
   pollCardOnce();
   delay(50);  // small idle margin between soft-power-up/down cycles -- MFRC522 wasn't
