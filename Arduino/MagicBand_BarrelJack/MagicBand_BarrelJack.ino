@@ -56,7 +56,7 @@
    Session Log 2026-12-03 for the full RF_Sniffer investigation that
    found this**:
      LOT 2625:
-       Top    (outlet #1)        -- ON 0x88683400 / OFF 0x84683400  <- ACTIVE BELOW (PLACEHOLDER for Jennifer, 2026-12-08 -- her own outlet hasn't arrived yet), pulse 613us confirmed
+       Top    (outlet #1)        -- ON 0x88683400 / OFF 0x84683400  <- ACTIVE BELOW (Kristen's board, 2026-12-08; also Jennifer's PLACEHOLDER until her real outlet arrives), pulse 613us confirmed
        Mid    (outlet #2)        -- ON 0xA0683400 / OFF 0xA8683400  -- pulse 525us confirmed
        Bottom (outlet #3)        -- ON 0x90683400 / OFF 0x98683400  -- pulse 500us confirmed (Maria's board)
        All    (every outlet)     -- ON 0x93683400 / OFF 0xA3683400  -- not pulse-tuned, not in use
@@ -140,8 +140,10 @@ RCSwitch rfSwitch = RCSwitch();
 // CONFIRM these match the specific outlet THIS board/ornament pairs with
 // before flashing -- see the full per-outlet code table in the header
 // comment above.
-const unsigned long RF_CODE_ON   = 0x88683400;  // Top row (outlet #1), LOT 2625 -- PLACEHOLDER for Jennifer's board,
-                                                 // 2026-12-08 -- her own outlet hasn't arrived yet; refine once it has
+const unsigned long RF_CODE_ON   = 0x88683400;  // Top row (outlet #1), LOT 2625 -- Kristen's board, 2026-12-08.
+                                                 // Also used as Jennifer's PLACEHOLDER (her real outlet hasn't
+                                                 // arrived yet) -- if Kristen's is a real/final pairing, re-check
+                                                 // Jennifer's board doesn't need its own distinct value once hers arrives
 const unsigned long RF_CODE_OFF  = 0x84683400;  // Top row (outlet #1), LOT 2625 -- PLACEHOLDER, see above
 const unsigned int  RF_BITS      = 32;
 const unsigned int  RF_PROTOCOL  = 2;
@@ -166,8 +168,8 @@ const unsigned long HOLD_MS_OFF = 3500UL;     // 3.5 seconds -- hold after switc
 // Which hold style THIS build/order uses -- varies per customer order, confirm
 // before flashing. 0 = solid green (classic), 1 = solid pink (new 2026-12-07),
 // 2 = rainbow glisten.
-// 2026-12-08 build: Jennifer's board, pink.
-const uint8_t HOLD_STYLE = 1;
+// 2026-12-08 build: Kristen's board, green.
+const uint8_t HOLD_STYLE = 0;
 #define HOLD_STYLE_GREEN   0
 #define HOLD_STYLE_PINK    1
 #define HOLD_STYLE_RAINBOW 2
