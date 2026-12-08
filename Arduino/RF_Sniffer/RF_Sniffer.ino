@@ -8,7 +8,8 @@
      Antenna → long spring antenna
      GND     → GND
      VIN     → 5V
-     DATA    → D2 (must be an interrupt-capable pin; D2/D3 on this MCU)
+     DATA    → D3 (must be an interrupt-capable pin; D2/D3 on this MCU — D2 left
+                    free on the shared TX+RX bench breadboard)
      (module has two DATA pins, both carry the same signal — wire either one)
 
    ── Usage ─────────────────────────────────────────────────────────────────
@@ -22,7 +23,7 @@
 
 #include <RCSwitch.h>
 
-const uint8_t RX_DATA_PIN = 2;
+const uint8_t RX_DATA_PIN = 3;
 
 RCSwitch rfReceiver = RCSwitch();
 

@@ -12,7 +12,7 @@
      RX: Antenna → long spring antenna
          GND     → GND
          VIN     → 5V
-         DATA    → D2 (interrupt-capable)
+         DATA    → D3 (interrupt-capable; D2 left free on the shared bench breadboard)
 
    ── Usage ────────────────────────────────────────────────────────────────
    Type 'o'/'f' + Enter to send ON/OFF. Repeats are sent as REPEAT_COUNT
@@ -50,7 +50,7 @@
 #include <RCSwitch.h>
 
 const uint8_t TX_DATA_PIN = 8;
-const uint8_t RX_DATA_PIN = 2;
+const uint8_t RX_DATA_PIN = 3;
 
 RCSwitch rfSwitch   = RCSwitch();
 RCSwitch rfReceiver = RCSwitch();
