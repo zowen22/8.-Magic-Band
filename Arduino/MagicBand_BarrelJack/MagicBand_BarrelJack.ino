@@ -154,7 +154,7 @@ RCSwitch rfSwitch = RCSwitch();
 // before flashing -- see the full per-outlet code table in the header
 // comment above.
 const unsigned long RF_CODE_ON   = 0x885A8F00;  // Lot 2614 Top row -- UNIVERSAL CODE (2026-12-09 strategy change,
-                                                 // see header comment). Jennifer's board -- her outlet gets re-paired
+                                                 // see header comment). Dillon's board -- his outlet gets re-paired
                                                  // to this code via RF_Pair_Lot2614.ino before shipping.
 const unsigned long RF_CODE_OFF  = 0x845A8F00;  // Lot 2614 Top row OFF -- see above
 const unsigned int  RF_BITS      = 32;
@@ -180,8 +180,8 @@ const unsigned long HOLD_MS_OFF = 3500UL;     // 3.5 seconds -- hold after switc
 // Which hold style THIS build/order uses -- varies per customer order, confirm
 // before flashing. 0 = solid green (classic), 1 = solid pink (new 2026-12-07),
 // 2 = rainbow glisten.
-// 2026-12-09 build: Jennifer's board, pink (hot pink, corrected this session) -- now on the universal lot-2614 code (see RF section above).
-const uint8_t HOLD_STYLE = 1;
+// 2026-12-10 build: Dillon's board, green -- universal lot-2614 code (see RF section above), fresh fused chip.
+const uint8_t HOLD_STYLE = 0;
 #define HOLD_STYLE_GREEN   0
 #define HOLD_STYLE_PINK    1
 #define HOLD_STYLE_RAINBOW 2
