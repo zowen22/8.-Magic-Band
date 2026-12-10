@@ -24,14 +24,17 @@ const uint8_t TX_DATA_PIN = 8;
 
 RCSwitch rfSwitch = RCSwitch();
 
-// Real codes captured via RF_Sniffer, verified against the tree-lights outlet (top row)
-unsigned long CODE_ON  = 0x885A8F00; // 2287636224
-unsigned long CODE_OFF = 0x845A8F00; // 2220527360
+// Lot 2639, outlet #1, ON — captured via RF_Sniffer 2026-12-09, NOT YET confirmed against
+// the real outlet. Pulse length below is RX's own decoded reading (673-686us across 3 repeats,
+// midpoint used) — per this project's hard-learned lesson (RF Module Pinout doc), that does
+// NOT guarantee the real outlet responds to it; this sketch's job right now is to find out.
+unsigned long CODE_ON  = 0x882CB400; // 2284631040
+unsigned long CODE_OFF = 0x845A8F00; // 2220527360 — placeholder (lot 2614 top row), OFF not yet captured for lot 2639
 const unsigned int BITS      = 32;
 const unsigned int PROTOCOL  = 2;
-const unsigned int PULSE_LEN = 613;  // confirmed against the real outlet 2026-08-15 (RF_PulseSweep bench tool) — 700us
-                                      // decoded fine on our own bench RX but did NOT trigger the outlet; the outlet's
-                                      // receiver needed a notably shorter pulse (560-665us range worked). This is the fix.
+const unsigned int PULSE_LEN = 680;   // UNCONFIRMED — midpoint of lot 2639's RX-decoded reads, not yet
+                                      // swept against the real outlet. If this doesn't trip it, next step
+                                      // is RF_PulseSweep.ino against the real outlet directly.
 const uint8_t REPEAT_COUNT   = 5;  // no ACK on 433MHz — resend a few times
 
 void sendCode(unsigned long code, const __FlashStringHelper *label) {

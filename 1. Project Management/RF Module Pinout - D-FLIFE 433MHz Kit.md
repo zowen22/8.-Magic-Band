@@ -95,3 +95,32 @@ through-holes correctly in the real orientation, but would *not* physically fit 
 board's footprint does), worth knowing for future builds: if a TX module from this exact kit
 doesn't seem to fit, don't force it — try flipping it 180° before assuming something's wrong
 with the board or the module.
+
+-----
+
+## TX, Even Idle/Unpowered-Off, Desensitizes RX on a Shared Breadboard (2026-12-09)
+
+On the permanent bench breadboard that keeps one TX and one RX module wired to the same Nano
+(for quick outlet-code capture without re-wiring each time — see `RF_Sniffer.ino` /
+`RF_TXRX_Loopback.ino`), RX went completely deaf to every remote — including previously-good
+ones, not just the new lot (2639) being captured — while TX sat powered nearby. Swapping RX
+modules changed nothing (ruling out a bad RX unit). Unplugging **TX's 3.3V supply** fixed it
+immediately; RX started decoding again on the first try.
+
+**Cause not isolated — two candidate mechanisms, either plausible:**
+1. **RF/noise desensitization** — these cheap superregenerative RX modules are known to be
+   easily swamped by a nearby powered RF source, even one not actively transmitting; TX's
+   oscillator/bias circuitry a few breadboard rows away could raise RX's noise floor past the
+   point where a real remote's weaker, several-feet-away signal is distinguishable.
+2. **Shared power rail** — TX and RX both draw off the same breadboard rails (TX on 3.3V, RX
+   on 5V, but sharing GND and possibly a common supply upstream); TX's current draw could be
+   sagging/noising the rail enough to degrade RX's own supply, independent of any RF effect.
+
+Not distinguished between the two — would need e.g. swapping TX to an isolated supply (same
+GND) rather than simply unpowering it, to tell "RF proximity" apart from "shared rail." Both
+point to the same practical fix regardless, so not blocking on resolving which one it is.
+
+**Implication for the shared TX+RX breadboard**: TX needs to be powered OFF while sniffing a
+new remote, then back on for loopback/send testing. Leave a switch or a removable jumper on
+TX's 3.3V line rather than a permanent connection, so this can be toggled without re-wiring the
+breadboard each time.

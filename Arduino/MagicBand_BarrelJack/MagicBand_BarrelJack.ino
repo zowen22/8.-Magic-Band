@@ -67,6 +67,19 @@
    receiver has shown a genuinely different working pulse-length window
    this session).
 
+   **STRATEGY CHANGE, 2026-12-09 -- "universal code" via re-pairing**: these
+   outlets can be put into their own pairing/learn mode and taught to
+   respond to ANY code, not just their factory-fixed one. Bench-confirmed
+   on a lot 2639 outlet: fired lot 2614's Top-row ON code
+   (`RF_Pair_Lot2614.ino`) once while the outlet was in learn mode, then
+   validated both directions responded (`RF_ValidateCycle_Lot2614.ino`).
+   Going forward, new boards get flashed with lot 2614's Top row
+   (0x885A8F00 / 0x845A8F00, pulse 613us) as a UNIVERSAL code, and the
+   physical outlet gets re-paired to match -- not sniffed/tuned per lot/row
+   like the table above. The lot 2614/2625 table above stays as reference
+   for boards already in the field on their original per-outlet codes; it's
+   not being retroactively replaced.
+
    **Real hardware finding, open investigation as of 2026-11-29**: the RF
    TX module's DATA line (J3/D8) has no pull-down resistor anywhere in
    this design -- confirmed directly against the schematic netlist, not
@@ -140,12 +153,13 @@ RCSwitch rfSwitch = RCSwitch();
 // CONFIRM these match the specific outlet THIS board/ornament pairs with
 // before flashing -- see the full per-outlet code table in the header
 // comment above.
-const unsigned long RF_CODE_ON   = 0xA0683400;  // Mid row (outlet #2), LOT 2625 -- PLACEHOLDER for Jeff's board,
-                                                 // 2026-12-08 -- his own outlet hasn't arrived yet; refine once it has
-const unsigned long RF_CODE_OFF  = 0xA8683400;  // Mid row (outlet #2), LOT 2625 -- PLACEHOLDER, see above
+const unsigned long RF_CODE_ON   = 0x885A8F00;  // Lot 2614 Top row -- UNIVERSAL CODE (2026-12-09 strategy change,
+                                                 // see header comment). Jennifer's board -- her outlet gets re-paired
+                                                 // to this code via RF_Pair_Lot2614.ino before shipping.
+const unsigned long RF_CODE_OFF  = 0x845A8F00;  // Lot 2614 Top row OFF -- see above
 const unsigned int  RF_BITS      = 32;
 const unsigned int  RF_PROTOCOL  = 2;
-const unsigned int  RF_PULSE_LEN = 525;  // Mid(2625) confirmed value, matches the PLACEHOLDER row above -- CONFIRM this still matches once Jeff's real outlet/row is known.
+const unsigned int  RF_PULSE_LEN = 613;  // Lot 2614 Top row -- confirmed against the real outlet 2026-08-15
 const uint8_t        RF_REPEAT   = 5;  // 433MHz is fire-and-forget, no ACK -- resend
 
 // -- Thermal test mode ---------------------------------------------------------
@@ -166,8 +180,8 @@ const unsigned long HOLD_MS_OFF = 3500UL;     // 3.5 seconds -- hold after switc
 // Which hold style THIS build/order uses -- varies per customer order, confirm
 // before flashing. 0 = solid green (classic), 1 = solid pink (new 2026-12-07),
 // 2 = rainbow glisten.
-// 2026-12-08 build: Jeff's board, green.
-const uint8_t HOLD_STYLE = 0;
+// 2026-12-09 build: Jennifer's board, pink (hot pink, corrected this session) -- now on the universal lot-2614 code (see RF section above).
+const uint8_t HOLD_STYLE = 1;
 #define HOLD_STYLE_GREEN   0
 #define HOLD_STYLE_PINK    1
 #define HOLD_STYLE_RAINBOW 2
@@ -320,11 +334,13 @@ void holdGreenBoth() {
 }
 
 void holdPinkBoth() {
-  // Deep pink (255,20,147), cut to the same ~70% level as the green hold
-  // for consistency across hold styles -- 2026-12-07.
-  ledsOuter.fill(ledsOuter.Color(178, 14, 103));
+  // #FF0095 (255,0,149), cut to the same ~70% level as the green hold for
+  // consistency across hold styles. 2026-12-09: @user specified this exact
+  // hex directly (in person, judging the real LEDs), after Deep Pink read
+  // too purple and Hot Pink was tried as an intermediate step.
+  ledsOuter.fill(ledsOuter.Color(178, 0, 104));
   ledsOuter.show();
-  ledsInner.fill(ledsInner.Color(178, 14, 103));
+  ledsInner.fill(ledsInner.Color(178, 0, 104));
   ledsInner.show();
 }
 
