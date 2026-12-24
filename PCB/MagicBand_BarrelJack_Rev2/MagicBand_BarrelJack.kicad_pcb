@@ -138,7 +138,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(pad "" np_thru_hole circle
 			(at 0 0)
@@ -200,7 +200,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(pad "" np_thru_hole circle
 			(at 0 0)
@@ -211,7 +211,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "C_0603_1608Metric"
+	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "1aff4abb-6349-445e-83bd-d1b049898e33")
 		(at 30 19)
@@ -228,7 +228,7 @@
 				)
 			)
 		)
-		(property "Value" "C_0603_1608Metric"
+		(property "Value" "10uF"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -262,6 +262,9 @@
 				)
 			)
 		)
+		(path "/fcafedd6-dbc4-4262-ab36-5ea07a4a6ee3")
+		(sheetname "/")
+		(sheetfile "MagicBand_BarrelJack.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -404,7 +407,7 @@
 			)
 		)
 	)
-	(footprint "C_0603_1608Metric"
+	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "233bd6ad-2923-4f86-b0ee-4c00beb8664e")
 		(at 24 14)
@@ -421,7 +424,7 @@
 				)
 			)
 		)
-		(property "Value" "C_0603_1608Metric"
+		(property "Value" "100nF"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -455,6 +458,9 @@
 				)
 			)
 		)
+		(path "/40b2f1f9-3978-4799-a77e-ca8a5eac91e2")
+		(sheetname "/")
+		(sheetfile "MagicBand_BarrelJack.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -597,7 +603,7 @@
 			)
 		)
 	)
-	(footprint "JST_GH_BM03B-GHS-TBT_1x03-1MP_P1.25mm_Vertical"
+	(footprint "Connector_JST:JST_GH_BM03B-GHS-TBT_1x03-1MP_P1.25mm_Vertical"
 		(layer "F.Cu")
 		(uuid "a1b1c1d1-0001-4000-8000-000000000001")
 		(at 28 10 0)
@@ -622,6 +628,9 @@
 			(uuid "a1b1c1d1-0001-4000-8000-000000000004")
 			(effects (font (size 1 1) (thickness 0.15)))
 		)
+		(path "/b40f69e2-9b79-4149-aa5a-6e0ba3c4657d")
+		(sheetname "/")
+		(sheetfile "MagicBand_BarrelJack.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(pad "1" smd roundrect (at -1.25 1.95) (size 0.6 1.7) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (net "+5V") (uuid "a1b1c1d1-0001-4000-8000-000000000011"))
@@ -634,7 +643,7 @@
 			(offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0))
 		)
 	)
-	(footprint "JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical"
+	(footprint "Connector_JST:JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical"
 		(layer "F.Cu")
 		(uuid "a1b1c1d1-0002-4000-8000-000000000001")
 		(at 28 17 0)
@@ -659,12 +668,15 @@
 			(uuid "a1b1c1d1-0002-4000-8000-000000000004")
 			(effects (font (size 1 1) (thickness 0.15)))
 		)
+		(path "/0c7ae901-a06a-465b-96f2-6336626926c0")
+		(sheetname "/")
+		(sheetfile "MagicBand_BarrelJack.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(pad "1" smd roundrect (at -1.875 1.95) (size 0.6 1.7) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (net "+5V") (uuid "a1b1c1d1-0002-4000-8000-000000000011"))
 		(pad "2" smd roundrect (at -0.625 1.95) (size 0.6 1.7) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (net "GND") (uuid "a1b1c1d1-0002-4000-8000-000000000012"))
 		(pad "3" smd roundrect (at 0.625 1.95) (size 0.6 1.7) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (net "D2") (uuid "a1b1c1d1-0002-4000-8000-000000000013"))
-		(pad "4" smd roundrect (at 1.875 1.95) (size 0.6 1.7) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (uuid "a1b1c1d1-0002-4000-8000-000000000016"))
+		(pad "4" smd roundrect (at 1.875 1.95) (size 0.6 1.7) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (net "unconnected-(J10-Pin_4-Pad4)") (uuid "a1b1c1d1-0002-4000-8000-000000000016"))
 		(pad "MP" smd roundrect (at -3.725 -1.4) (size 1 2.8) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (uuid "a1b1c1d1-0002-4000-8000-000000000014"))
 		(pad "MP" smd roundrect (at 3.725 -1.4) (size 1 2.8) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (uuid "a1b1c1d1-0002-4000-8000-000000000015"))
 		(embedded_fonts no)
@@ -672,7 +684,7 @@
 			(offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0))
 		)
 	)
-	(footprint "JST_GH_BM02B-GHS-TBT_1x02-1MP_P1.25mm_Vertical"
+	(footprint "Connector_JST:JST_GH_BM02B-GHS-TBT_1x02-1MP_P1.25mm_Vertical"
 		(layer "F.Cu")
 		(uuid "a1b1c1d1-0003-4000-8000-000000000001")
 		(at 11 19 0)
@@ -697,6 +709,9 @@
 			(uuid "a1b1c1d1-0003-4000-8000-000000000004")
 			(effects (font (size 1 1) (thickness 0.15)))
 		)
+		(path "/aacab855-d27c-4830-a370-bba5f19c70ed")
+		(sheetname "/")
+		(sheetfile "MagicBand_BarrelJack.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(pad "1" smd roundrect (at -0.625 1.95) (size 0.6 1.7) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (net "SWITCH") (uuid "a1b1c1d1-0003-4000-8000-000000000011"))
@@ -708,7 +723,7 @@
 			(offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0))
 		)
 	)
-	(footprint "JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical"
+	(footprint "Connector_JST:JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical"
 		(layer "F.Cu")
 		(uuid "a1b1c1d1-0004-4000-8000-000000000001")
 		(at 8 20 0)
@@ -733,6 +748,9 @@
 			(uuid "a1b1c1d1-0004-4000-8000-000000000004")
 			(effects (font (size 1 1) (thickness 0.15)))
 		)
+		(path "/31b6aa8c-ea44-49f7-8fe9-ce7757623c9a")
+		(sheetname "/")
+		(sheetfile "MagicBand_BarrelJack.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(pad "1" smd roundrect (at -1.875 1.95) (size 0.6 1.7) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (net "D7") (uuid "a1b1c1d1-0004-4000-8000-000000000011"))
@@ -746,7 +764,7 @@
 			(offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0))
 		)
 	)
-	(footprint "C_0805_2012Metric"
+	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "58315326-fe82-44c4-84dc-b1fde10b625a")
 		(at 12 8)
@@ -763,7 +781,7 @@
 				)
 			)
 		)
-		(property "Value" "C_0805_2012Metric"
+		(property "Value" "27pF"
 			(at 0 1.68 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -797,6 +815,9 @@
 				)
 			)
 		)
+		(path "/bd38a7e8-831c-4f29-bd4c-2fe670e8df58")
+		(sheetname "/")
+		(sheetfile "MagicBand_BarrelJack.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -990,7 +1011,7 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(pad "" np_thru_hole circle
 			(at 0 0)
@@ -1001,7 +1022,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "R_0603_1608Metric"
+	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "673a9632-b323-433b-baf8-bd066bcee9ed")
 		(at 30 12)
@@ -1018,7 +1039,7 @@
 				)
 			)
 		)
-		(property "Value" "R_0603_1608Metric"
+		(property "Value" "10k"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1052,6 +1073,9 @@
 				)
 			)
 		)
+		(path "/07de4a15-61cd-40ea-8c5c-ac6e637c126b")
+		(sheetname "/")
+		(sheetfile "MagicBand_BarrelJack.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1194,7 +1218,7 @@
 			)
 		)
 	)
-	(footprint "PinHeader_1x04_P2.54mm_Vertical"
+	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "7aef8606-30ab-4d67-b04b-194d1e28ea1d")
 		(at 33 21 90)
@@ -1211,7 +1235,7 @@
 				)
 			)
 		)
-		(property "Value" "PinHeader_1x04_P2.54mm_Vertical"
+		(property "Value" "RF_TX_DFLIFE"
 			(at 0 7.41 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1245,6 +1269,9 @@
 				)
 			)
 		)
+		(path "/11bb1add-8a38-46d4-93f9-1d41467d8e22")
+		(sheetname "/")
+		(sheetfile "MagicBand_BarrelJack.kicad_sch")
 		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1441,6 +1468,7 @@
 			(drill 1)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
+			(net "unconnected-(J3-Pin_4-Pad4)")
 			(uuid "d1c7b6de-3a4e-4b3d-9e8a-6a2b1c9f5e70")
 		)
 		(embedded_fonts no)
@@ -1456,7 +1484,7 @@
 			)
 		)
 	)
-	(footprint "C_0603_1608Metric"
+	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "922691db-8a70-460b-98f5-d84b5b8bd5fb")
 		(at 24 18)
@@ -1473,7 +1501,7 @@
 				)
 			)
 		)
-		(property "Value" "C_0603_1608Metric"
+		(property "Value" "100nF"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1507,6 +1535,9 @@
 				)
 			)
 		)
+		(path "/d90c6425-2721-4e47-a222-74d54d73e264")
+		(sheetname "/")
+		(sheetfile "MagicBand_BarrelJack.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1649,7 +1680,7 @@
 			)
 		)
 	)
-	(footprint "C_0603_1608Metric"
+	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "93f1b668-d885-4d36-aa49-03e39e320cab")
 		(at 24 16)
@@ -1666,7 +1697,7 @@
 				)
 			)
 		)
-		(property "Value" "C_0603_1608Metric"
+		(property "Value" "1.0uF"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1700,6 +1731,9 @@
 				)
 			)
 		)
+		(path "/206f7255-f6db-4251-8f8c-3b7e7ef09929")
+		(sheetname "/")
+		(sheetfile "MagicBand_BarrelJack.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1842,7 +1876,7 @@
 			)
 		)
 	)
-	(footprint "Crystal_HC49-4H_Vertical"
+	(footprint "Crystal:Crystal_HC49-4H_Vertical"
 		(layer "F.Cu")
 		(uuid "96b155c7-6ad4-4fa4-9b88-8a5c9e3d683f")
 		(at 24 9 90)
@@ -1859,7 +1893,7 @@
 				)
 			)
 		)
-		(property "Value" "Crystal_HC49-4H_Vertical"
+		(property "Value" "16MHz"
 			(at 2.44 3.525 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -1893,6 +1927,9 @@
 				)
 			)
 		)
+		(path "/b4cb4bd5-9bce-4d65-8a0b-4bcdccc7263f")
+		(sheetname "/")
+		(sheetfile "MagicBand_BarrelJack.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2103,7 +2140,7 @@
 			)
 		)
 	)
-	(footprint "SOT-23"
+	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "F.Cu")
 		(uuid "99f31695-04ba-4b81-be3e-a6cdf54fa609")
 		(at 30 9)
@@ -2120,7 +2157,7 @@
 				)
 			)
 		)
-		(property "Value" "SOT-23"
+		(property "Value" "AO3401A_PMOS_G-S-D"
 			(at 0 2.5 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2154,6 +2191,9 @@
 				)
 			)
 		)
+		(path "/a1b2c3d4-e5f6-4789-a0b1-c2d3e4f5a6b7")
+		(sheetname "/")
+		(sheetfile "MagicBand_BarrelJack.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2331,7 +2371,7 @@
 			)
 		)
 	)
-	(footprint "R_0603_1608Metric"
+	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "a196946f-feb7-4e9e-afd4-00b15722b2f6")
 		(at 30 14)
@@ -2348,7 +2388,7 @@
 				)
 			)
 		)
-		(property "Value" "R_0603_1608Metric"
+		(property "Value" "10k"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2382,6 +2422,9 @@
 				)
 			)
 		)
+		(path "/d1d1d1d1-1111-4111-8111-111111111111")
+		(sheetname "/")
+		(sheetfile "MagicBand_BarrelJack.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2524,7 +2567,7 @@
 			)
 		)
 	)
-	(footprint "PinSocket_1x08_P2.54mm_Vertical"
+	(footprint "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "b7123871-800d-41ab-b8b0-8435a400018a")
 		(at 4.5 12.5 90)
@@ -2541,7 +2584,7 @@
 				)
 			)
 		)
-		(property "Value" "PinSocket_1x08_P2.54mm_Vertical"
+		(property "Value" "MFRC522_Module"
 			(at 0 20.55 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2575,6 +2618,9 @@
 				)
 			)
 		)
+		(path "/cefdde2b-d90d-4e5d-b439-d80c6120f81a")
+		(sheetname "/")
+		(sheetfile "MagicBand_BarrelJack.kicad_sch")
 		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2824,7 +2870,7 @@
 			)
 		)
 	)
-	(footprint "C_0603_1608Metric"
+	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "c487104f-924c-4e81-a632-962a2bc50fe9")
 		(at 12 6)
@@ -2841,7 +2887,7 @@
 				)
 			)
 		)
-		(property "Value" "C_0603_1608Metric"
+		(property "Value" "27pF"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2875,6 +2921,9 @@
 				)
 			)
 		)
+		(path "/52aa8abf-9a57-4c00-b3cd-520a83cfdcd6")
+		(sheetname "/")
+		(sheetfile "MagicBand_BarrelJack.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3017,7 +3066,7 @@
 			)
 		)
 	)
-	(footprint "TQFP-32_7x7mm_P0.8mm"
+	(footprint "Package_QFP:TQFP-32_7x7mm_P0.8mm"
 		(layer "F.Cu")
 		(uuid "7a1e2b3c-4d5f-4a6b-8c7d-9e0f1a2b3c4d")
 		(at 18 10 0)
@@ -3049,6 +3098,9 @@
 			(uuid "e4f5a6b7-c8d9-4e0f-1a2b-3c4d5e6f7a8b")
 			(effects (font (size 1 1) (thickness 0.15)))
 		)
+		(path "/6932cf8f-4171-4f2d-b512-7fb234e02d2c")
+		(sheetname "/")
+		(sheetfile "MagicBand_BarrelJack.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(pad "1" smd roundrect
@@ -3200,7 +3252,7 @@
 			(size 1.475 0.55)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(U1-pin19)")
+			(net "unconnected-(U1-ADC6-Pad19)")
 			(uuid "f3fa-0000-4000-8000-000000000000")
 		)
 		(pad "20" smd roundrect
@@ -3224,7 +3276,7 @@
 			(size 1.475 0.55)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(U1-pin22)")
+			(net "unconnected-(U1-ADC7-Pad22)")
 			(uuid "f3fd-0000-4000-8000-000000000000")
 		)
 		(pad "23" smd roundrect
@@ -3232,7 +3284,7 @@
 			(size 1.475 0.55)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(U1-pin23)")
+			(net "unconnected-(U1-PC0-Pad23)")
 			(uuid "f3fe-0000-4000-8000-000000000000")
 		)
 		(pad "24" smd roundrect
@@ -3240,7 +3292,7 @@
 			(size 1.475 0.55)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(U1-pin24)")
+			(net "unconnected-(U1-PC1-Pad24)")
 			(uuid "f3ff-0000-4000-8000-000000000000")
 		)
 		(pad "25" smd roundrect
@@ -3248,7 +3300,7 @@
 			(size 0.55 1.475)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(U1-pin25)")
+			(net "unconnected-(U1-PC2-Pad25)")
 			(uuid "f400-0000-4000-8000-000000000000")
 		)
 		(pad "26" smd roundrect
@@ -3256,7 +3308,7 @@
 			(size 0.55 1.475)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(U1-pin26)")
+			(net "unconnected-(U1-PC3-Pad26)")
 			(uuid "f401-0000-4000-8000-000000000000")
 		)
 		(pad "27" smd roundrect
@@ -3264,7 +3316,7 @@
 			(size 0.55 1.475)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(U1-pin27)")
+			(net "unconnected-(U1-PC4-Pad27)")
 			(uuid "f402-0000-4000-8000-000000000000")
 		)
 		(pad "28" smd roundrect
@@ -3272,7 +3324,7 @@
 			(size 0.55 1.475)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(U1-pin28)")
+			(net "unconnected-(U1-PC5-Pad28)")
 			(uuid "f403-0000-4000-8000-000000000000")
 		)
 		(pad "29" smd roundrect
@@ -3314,7 +3366,7 @@
 			(rotate (xyz 0 0 0))
 		)
 	)
-	(footprint "SOT-23"
+	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "F.Cu")
 		(uuid "d140d259-7ff9-494a-8710-98cbeb2c723a")
 		(at 30 5 -90)
@@ -3331,7 +3383,7 @@
 				)
 			)
 		)
-		(property "Value" "SOT-23"
+		(property "Value" "MCP1700-3302"
 			(at 0 2.5 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -3365,6 +3417,9 @@
 				)
 			)
 		)
+		(path "/8e9bda9c-e5ee-4601-90c6-c121c035b633")
+		(sheetname "/")
+		(sheetfile "MagicBand_BarrelJack.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3559,7 +3614,7 @@
 				)
 			)
 		)
-		(property "Value" "IDC-Header_2x03_P2.54mm_Vertical"
+		(property "Value" "ISP_AVR_2x3"
 			(at 5.7525 -10.955 0)
 			(layer "F.Fab")
 			(uuid "aa60496d-79d0-44a1-b0ed-54dc9214c72c")
@@ -3604,6 +3659,9 @@
 				)
 			)
 		)
+		(path "/78d0a077-df4e-4da5-9423-07cf38fb2d4b")
+		(sheetname "/")
+		(sheetfile "MagicBand_BarrelJack.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3956,7 +4014,7 @@
 			)
 		)
 	)
-	(footprint "C_0603_1608Metric"
+	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "dd3cc9c8-568c-4b31-bf7a-6bdec43e04e4")
 		(at 24 5)
@@ -3973,7 +4031,7 @@
 				)
 			)
 		)
-		(property "Value" "C_0603_1608Metric"
+		(property "Value" "100nF"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4007,6 +4065,9 @@
 				)
 			)
 		)
+		(path "/b530df89-a783-45ad-949c-0b3c923f5ca3")
+		(sheetname "/")
+		(sheetfile "MagicBand_BarrelJack.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4149,7 +4210,7 @@
 			)
 		)
 	)
-	(footprint "C_0805_2012Metric"
+	(footprint "Capacitor_SMD:C_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "e6a6f662-d12d-4283-954f-a717e8e32315")
 		(at 30 17)
@@ -4166,7 +4227,7 @@
 				)
 			)
 		)
-		(property "Value" "C_0805_2012Metric"
+		(property "Value" "1uF"
 			(at 0 1.68 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4200,6 +4261,9 @@
 				)
 			)
 		)
+		(path "/4a7b4fa3-6e5d-49ac-a391-9f5339a30b1d")
+		(sheetname "/")
+		(sheetfile "MagicBand_BarrelJack.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4342,7 +4406,7 @@
 			)
 		)
 	)
-	(footprint "PinHeader_1x02_P2.54mm_Vertical"
+	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 		(layer "F.Cu")
 		(uuid "ecc852cb-5a2b-4e54-91c4-f4638a69dc1b")
 		(at 18 23 90)
@@ -4359,7 +4423,7 @@
 				)
 			)
 		)
-		(property "Value" "PinHeader_1x02_P2.54mm_Vertical"
+		(property "Value" "PWR_IN_BarrelJack_BareLeads"
 			(at 0 4.87 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -4393,6 +4457,9 @@
 				)
 			)
 		)
+		(path "/48c34cec-531c-47ed-8465-fb56d467ba2c")
+		(sheetname "/")
+		(sheetfile "MagicBand_BarrelJack.kicad_sch")
 		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line

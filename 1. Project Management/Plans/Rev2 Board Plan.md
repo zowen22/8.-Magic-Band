@@ -19,8 +19,8 @@ Subagents and both Windows and WSL2 are fine. Hardware may change on and off the
 
 ## @claude steps
 - [x] 1. Baseline (2026-12-24): ERC 129 (126 off-grid), DRC 202, 58 unconnected. Headless DSN export and FreeRouting work (21 unrouted on draft placement)
-- [ ] 2. Schematic: U1 to TQFP-32, J6 to JST GH, add J10, J11, J12, nets D2 and SWITCH
-- [ ] 3. Check schematic netlist against PCB pad nets, pin by pin
+- [x] 2. Schematic: U1 to TQFP-32, J6 to JST GH, add J10, J11, J12, nets D2 and SWITCH (2026-12-24: done; ERC 134 = 132 off-grid + 2 old warnings, no new real errors)
+- [x] 3. Check schematic netlist against PCB pad nets, pin by pin (2026-12-24: 93 pads, 0 mismatches, 0 parity issues; footprints linked; J6 schematic repinned to PCB order 1=+5V, 2=GND, 3=D5)
 - [ ] 4. Power: work out strip current from the 2.7mm WS2812B datasheet, set track widths and net classes in the project file
 - [ ] 5. TX DATA (D8) pull-down resistor: add to schematic and PCB
 - [ ] 6. Power-in connector: find a one-handed push-in part (JLCPCB stocked), pick footprint
