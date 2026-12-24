@@ -31,7 +31,7 @@ Subagents and both Windows and WSL2 are fine. Hardware may change on and off the
 - [x] 11. Firmware: J11 button acts like a card tap; compile for TQFP board (2026-12-24: D3 INPUT_PULLUP, debounced, one action per press, shares the card's 1s lockout; Rev1 unaffected; compiles, 12206 bytes/39%. Not tested on hardware)
 - [x] 12. Route headlessly (pcbnew DSN export, FreeRouting, SES import); GUI handoff only if nets remain (2026-12-24: 0 unconnected, DRC 12 lib_footprint_mismatch warnings only. FreeRouting left gaps and thinned the GND pour, so wide locked bottom GND tracks were added and crossing signals rerouted by script. Narrowest point from Q1 to J6/J10 about 1.3mm; GND back to J8 2.4mm; antenna keepout clear)
 - [x] 13. After routing: FreeRouting, DRC, Gerbers, BOM with JLCPCB part numbers, CPL (check rotations) (2026-12-24: `MagicBand_BarrelJack_Rev2_Gerbers.zip`, `_BOM.csv`, `_CPL.csv`, `board_top.png`, `board_bottom.png` in the Rev2 folder. Y as kicad-cli gives it. Rotations only partly verified, see build instructions)
-- [ ] 14. Rev2 build instructions, including fuse write and flash
+- [x] 14. Rev2 build instructions, including fuse write and flash (2026-12-24: `Build Instructions - Rev2 Barrel-Jack.md`)
 
 ## @user items
 - [ ] MFRC522 module (about 40x60mm) would hit J8, J9 and the GH plugs if it lay over the board: mount it off the J2 edge or on long pins (about 12mm or more). Which suits the ornament shell?

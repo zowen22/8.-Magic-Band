@@ -20,6 +20,6 @@ Summary as of creation (check WP4.3 directly for current status, don't trust thi
 7. RF antenna/J3 keepout — only fix if board 1/2 testing actually shows reduced 433MHz range, don't fix pre-emptively
 8. Cosmetic-only: R1/Y1 silkscreen overlap, 3 starved-thermal pour-island flags — bundle in only if doing a placement pass anyway
 
-## What's NOT done yet
+## Status (2026-12-24)
 
-No schematic/PCB edits have been made in this folder — it's an exact copy of rev 1 as of 2026-10-13. Placement/routing/silkscreen work in this project has always been a GUI + user session (see `4. Technical Reference.md`'s FreeRouting/placement workflow), not something done headlessly — next step is a live KiCad session against this folder once the second-strip connector's footprint/pin-out is picked.
+Routed, fab files exported, unbuilt. See `1. Project Management/Plans/Rev2 Board Plan.md` and `Build Instructions - Rev2 Barrel-Jack.md`.
