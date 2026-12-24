@@ -30,7 +30,7 @@ Subagents and both Windows and WSL2 are fine. Hardware may change on and off the
 - [x] 10. Independent design review of schematic and layout; fix findings (2026-12-24: no certain electrical fault found. Added D1 SMF5.0A TVS (C151296) and C9 47uF 10V 1206 (C96123) on +5V after Q1; J12 became four bare SMD pads to make room; LCSC fields on every fitted part; reader note on silk and @user item below. TVS clamps about 9V at full pulse, above the MCP1700 6.5V limit: it cuts spikes, it does not survive a 9V/12V adapter)
 - [x] 11. Firmware: J11 button acts like a card tap; compile for TQFP board (2026-12-24: D3 INPUT_PULLUP, debounced, one action per press, shares the card's 1s lockout; Rev1 unaffected; compiles, 12206 bytes/39%. Not tested on hardware)
 - [x] 12. Route headlessly (pcbnew DSN export, FreeRouting, SES import); GUI handoff only if nets remain (2026-12-24: 0 unconnected, DRC 12 lib_footprint_mismatch warnings only. FreeRouting left gaps and thinned the GND pour, so wide locked bottom GND tracks were added and crossing signals rerouted by script. Narrowest point from Q1 to J6/J10 about 1.3mm; GND back to J8 2.4mm; antenna keepout clear)
-- [ ] 13. After routing: FreeRouting, DRC, Gerbers, BOM with JLCPCB part numbers, CPL (check rotations)
+- [x] 13. After routing: FreeRouting, DRC, Gerbers, BOM with JLCPCB part numbers, CPL (check rotations) (2026-12-24: `MagicBand_BarrelJack_Rev2_Gerbers.zip`, `_BOM.csv`, `_CPL.csv`, `board_top.png`, `board_bottom.png` in the Rev2 folder. Y as kicad-cli gives it. Rotations only partly verified, see build instructions)
 - [ ] 14. Rev2 build instructions, including fuse write and flash
 
 ## @user items
