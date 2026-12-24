@@ -25,7 +25,7 @@ Subagents and both Windows and WSL2 are fine. Hardware may change on and off the
 - [x] 5. TX DATA (D8) pull-down resistor: add to schematic and PCB (2026-12-24: R3 10k added, ERC unchanged, 95 pads 0 mismatches. How the J3 TX module behaves with it is unproven: the 2026-11-29 breadboard test still saw reluctant outlets)
 - [x] 6. Power-in connector: find a one-handed push-in part (JLCPCB stocked), pick footprint (2026-12-24: J8 is now JST XH B2B-XH-A(LF)(SN), C158012, 3A, fitted by JLCPCB; KiCad footprint `JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical` verified. Pin 1 = +5V, pin 2 = GND. Pigtail links above)
 - [x] 7. Check every footprint against the real part's drawing (GH connectors, Y1, U2, Q1, J2, J9) (2026-12-24: GH matches JST eGH land pattern; J2, J3, J9, U2 pin orders OK. **Fixed a real bug: Q1 was wired backwards (input on Source), so reverse-polarity protection did nothing, on Rev1 boards too.** Y1 now SMD 3225 X322516MLB4SI (C13738), C1/C2 12pF 0603 (C38523), C5 0603, J12 now 1.27mm DNP spare pads so the inner-ring plug cannot fit it. For the BOM use U2 = C39051; rev1's C41381676 could not be verified)
-- [ ] 8. Placement in 37x25mm: J2 on a 25mm edge, LED connectors next to power-in, J9 reachable; no courtyard overlaps
+- [x] 8. Placement in 37x25mm: J2 on a 25mm edge, LED connectors next to power-in, J9 reachable; no courtyard overlaps (2026-12-24: all parts on one side, keyed IDC ISP header kept, mounting holes removed; 0 courtyard overlaps; trial FreeRouting on a copy 0 unrouted, DRC only silk/library warnings. Fit by JLCPCB: J8, J9 and all SMD; DNP: J2, J3 (modules soldered in), J12. Board has +5V pour (top), GND pour (bottom), locked wide power tracks, GND vias, J3 antenna keepout. **For step 12: delete the two copper zones in a copy before DSN export**, or GND vias are left stranded)
 - [ ] 9. Silkscreen: signal names, wire colors, polarity, pin 1
 - [ ] 10. Independent design review of schematic and layout; fix findings
 - [ ] 11. Firmware: J11 button acts like a card tap; compile for TQFP board
@@ -37,7 +37,7 @@ Subagents and both Windows and WSL2 are fine. Hardware may change on and off the
 - [ ] LED strip pad order, and wire colors on the JST GH pigtails, as they will be assembled (sets J6/J10 pin order)
 - [ ] How many boards, and the date they are needed
 - [ ] KiCad GUI only if autorouting leaves nets unfinished; look over the routing either way
-- [ ] Ornament mounting: are the three 4.2mm holes needed, and where? They cost a lot of a 37x25 board
+- [x] Ornament mounting: the 4.2mm holes are not needed (2026-12-24, by voice); MH1-MH3 removed from Rev2
 - [ ] Review 3D view and JLCPCB placement preview, place the order
 
 ## Known risk
