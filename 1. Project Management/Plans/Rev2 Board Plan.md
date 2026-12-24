@@ -1,0 +1,44 @@
+# Rev2 Board Plan
+
+**Status:** In Progress
+**Priority:** Top (2026-12-24: big order in, no boards left; the next JLCPCB order is Rev2, not a Rev1 reorder)
+**Source of requirements:** `3. Work Packages.md` WP4.3. Files: `PCB/MagicBand_BarrelJack_Rev2/`. Rev1 stays frozen.
+
+## How to resume
+Do the first unchecked @claude step that isn't waiting on a @user answer. After each step: verify, tick it, add a one-line result, commit and push `main`. A usage limit or closed session loses nothing that is committed.
+
+Tools run in WSL2 against this Windows copy: `wsl.exe -e bash -lc '...'`, repo at `/mnt/c/Users/zowen/Projects/8.-Magic-Band`. `kicad-cli` 10.0.5 and FreeRouting are set up there (see Technical Reference sections 5 to 7). Don't use F8 "Update PCB from Schematic" (dead end, Technical Reference).
+
+## Permissions (2026-12-24, by voice)
+Subagents and both Windows and WSL2 are fine. Hardware may change on and off the board; give Amazon links for every off-board part.
+
+## Off-board parts (verify before buying; Amazon pages could not be opened)
+- Power-in, first choice: JST XH 2-pin header on board (B2B-XH-A, JLCPCB C158012, 3A). Pigtail https://www.amazon.com/dp/B0DFGZTGSC soldered ahead of time to panel jack https://www.amazon.com/dp/B07FK6MMGH
+- Power-in, fallback: jack already ending in JST PH plug https://www.amazon.com/dp/B0CN8JPT94 (likely 26AWG, marginal at 2A). Header B2B-PH-K-S, C131337
+- Meter every pigtail against pin 1 before powering; wire colors vary
+
+## @claude steps
+- [x] 1. Baseline (2026-12-24): ERC 129 (126 off-grid), DRC 202, 58 unconnected. Headless DSN export and FreeRouting work (21 unrouted on draft placement)
+- [ ] 2. Schematic: U1 to TQFP-32, J6 to JST GH, add J10, J11, J12, nets D2 and SWITCH
+- [ ] 3. Check schematic netlist against PCB pad nets, pin by pin
+- [ ] 4. Power: work out strip current from the 2.7mm WS2812B datasheet, set track widths and net classes in the project file
+- [ ] 5. TX DATA (D8) pull-down resistor: add to schematic and PCB
+- [ ] 6. Power-in connector: find a one-handed push-in part (JLCPCB stocked), pick footprint
+- [ ] 7. Check every footprint against the real part's drawing (GH connectors, Y1, U2, Q1, J2, J9)
+- [ ] 8. Placement in 37x25mm: J2 on a 25mm edge, LED connectors next to power-in, J9 reachable; no courtyard overlaps
+- [ ] 9. Silkscreen: signal names, wire colors, polarity, pin 1
+- [ ] 10. Independent design review of schematic and layout; fix findings
+- [ ] 11. Firmware: J11 button acts like a card tap; compile for TQFP board
+- [ ] 12. Route headlessly (pcbnew DSN export, FreeRouting, SES import); GUI handoff only if nets remain
+- [ ] 13. After routing: FreeRouting, DRC, Gerbers, BOM with JLCPCB part numbers, CPL (check rotations)
+- [ ] 14. Rev2 build instructions, including fuse write and flash
+
+## @user items
+- [ ] LED strip pad order, and wire colors on the JST GH pigtails, as they will be assembled (sets J6/J10 pin order)
+- [ ] How many boards, and the date they are needed
+- [ ] KiCad GUI only if autorouting leaves nets unfinished; look over the routing either way
+- [ ] Ornament mounting: are the three 4.2mm holes needed, and where? They cost a lot of a 37x25 board
+- [ ] Review 3D view and JLCPCB placement preview, place the order
+
+## Known risk
+Rev2 is unbuilt: new MCU package, new connectors, much smaller outline. A fault would show up only after boards arrive.
