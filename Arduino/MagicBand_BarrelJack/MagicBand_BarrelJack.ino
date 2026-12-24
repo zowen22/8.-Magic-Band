@@ -24,6 +24,11 @@
        brightness (100% -> 50% -> ~42% -> ~21% -> ~10.6%, 2026-11-29)
      Both strips' VCC wired directly to +5V, no gating -- always powered
 
+   Momentary switch (Rev2 boards, J11):
+     SWITCH -> D3, other leg -> GND  |  internal pull-up, debounced. A press
+     does exactly what a card tap does. Rev 1 boards leave D3 unconnected, so
+     the pull-up holds it high and nothing changes there.
+
    RF Transmitter (433MHz, D-FLIFE ASK TX):
      DATA -> D8  |  PWR IN -> external 3.3V regulator output (same rail as
      MFRC522 above -- this module is 3.3V-only, NOT the 5V bus)  |
@@ -145,6 +150,12 @@ Adafruit_NeoPixel ledsInner(LED_COUNT_INNER, PIN_LEDS_INNER, NEO_GRB + NEO_KHZ80
 const uint8_t RST_PIN = 9;
 const uint8_t SS_PIN  = 4;
 MFRC522 mfrc522(SS_PIN, RST_PIN);
+
+// -- Momentary switch (Rev2 J11) ------------------------------------------
+const uint8_t PIN_SWITCH = 3;
+const uint8_t SWITCH_DEBOUNCE_MS = 25;
+bool switchDown = true;  // last debounced state; starts "down" so a switch held
+                         // (or shorted) at power-up doesn't fire until released
 
 // -- RF Transmitter ------------------------------------------------------------
 const uint8_t RF_PIN = 8;
@@ -379,6 +390,64 @@ void fireRfCode(unsigned long code) {
   rfSwitch.send(code, RF_BITS);
 }
 
+// First half of a tap (card or switch): override any hold, spin, start hold.
+void startTapEffect() {
+  // A new tap always wins -- clear any hold still showing (spinAnimationOuter()
+  // below only ever touches the outer ring, so without this the inner ring's
+  // rainbow from a still-active previous hold would keep showing right through
+  // the new spin instead of being overridden).
+  allOff();
+
+  spinAnimationOuter();  // outer ring only, white, half-ring build-up + accel laps
+
+  // Go straight to the hold the instant the spin ends, same as the
+  // AnimationComparison sketch's animation -> hold transition -- no gap.
+  // The MFRC522 halt/power-down + RF fire below take real time; with the
+  // old blank-ending spin that gap was invisible, but this animation ends
+  // on a lit arc, so doing those steps first left it frozen on screen
+  // before the hold appeared. LEDs and MFRC522/RF are independent
+  // peripherals, so there's no ordering requirement forcing this hold
+  // after RF.
+  startHold();  // both strips -- green/pink/rainbow depending on HOLD_STYLE
+}
+
+// Second half of a tap: toggle the outlet and arm the hold timeout.
+// The MFRC522 must already be powered down when this is called.
+void toggleOutlet() {
+  // RF toggle fires right after the hold is already showing -- same
+  // alternating on/off logic as always.
+  treeOn = !treeOn;
+  fireRfCode(treeOn ? RF_CODE_ON : RF_CODE_OFF);
+
+#if THERMAL_TEST_MODE
+  // Deliberate dead-end: thermal soak test holds the chosen style (green/
+  // pink/rainbow per HOLD_STYLE) indefinitely -- same sustained per-pixel
+  // current draw either way -- to check LED/driver temperatures under
+  // sustained load. Never returns, so card polling stops here too --
+  // power-cycle to reset. Flip THERMAL_TEST_MODE to 0 and reflash for
+  // production.
+  while (true) { if (HOLD_STYLE == HOLD_STYLE_RAINBOW) stepRainbowHoldIfDue(); delay(5); }
+#else
+  // Card-scanning (and the switch) reopens just 1s after RF fires (fixed
+  // 2026-10-18) -- decoupled from how long the LEDs stay lit. The green hold
+  // itself still runs the full HOLD_MS_ON/HOLD_MS_OFF, timed out separately
+  // in loop() -- long hold confirming ON, short hold confirming OFF.
+  scanLockoutUntil = millis() + 1000UL;
+  holdActive = true;
+  holdEndAt = millis() + (treeOn ? HOLD_MS_ON : HOLD_MS_OFF);
+#endif
+}
+
+// True once per debounced press of the J11 switch.
+bool switchPressed() {
+  bool down = digitalRead(PIN_SWITCH) == LOW;
+  if (down == switchDown) return false;
+  delay(SWITCH_DEBOUNCE_MS);
+  if ((digitalRead(PIN_SWITCH) == LOW) != down) return false;  // bounce/noise
+  switchDown = down;
+  return down;
+}
+
 // One duty cycle: RFID powered up, briefly polled, powered back down.
 // Returns true if a card was seen and handled.
 bool pollCardOnce() {
@@ -393,23 +462,7 @@ bool pollCardOnce() {
   bool sawCard = mfrc522.PICC_IsNewCardPresent() && mfrc522.PICC_ReadCardSerial();
 
   if (sawCard) {
-    // A new tap always wins -- clear any hold still showing (spinAnimationOuter()
-    // below only ever touches the outer ring, so without this the inner ring's
-    // rainbow from a still-active previous hold would keep showing right through
-    // the new spin instead of being overridden).
-    allOff();
-
-    spinAnimationOuter();  // outer ring only, white, half-ring build-up + accel laps
-
-    // Go straight to the hold the instant the spin ends, same as the
-    // AnimationComparison sketch's animation -> hold transition -- no gap.
-    // The MFRC522 halt/power-down + RF fire below take real time; with the
-    // old blank-ending spin that gap was invisible, but this animation ends
-    // on a lit arc, so doing those steps first left it frozen on screen
-    // before the hold appeared. LEDs and MFRC522/RF are independent
-    // peripherals, so there's no ordering requirement forcing this hold
-    // after RF.
-    startHold();  // both strips -- green/pink/rainbow depending on HOLD_STYLE
+    startTapEffect();
 
     // Power the MFRC522 all the way down BEFORE firing RF, not after (fixed
     // 2026-10-18). Both modules share the 3.3V regulator rail, and the RF
@@ -422,29 +475,8 @@ bool pollCardOnce() {
     mfrc522.PCD_StopCrypto1();
     mfrc522.PCD_SoftPowerDown();
 
-    // RF toggle fires right after the hold is already showing -- same
-    // alternating on/off logic as always.
-    treeOn = !treeOn;
-    fireRfCode(treeOn ? RF_CODE_ON : RF_CODE_OFF);
-
-#if THERMAL_TEST_MODE
-    // Deliberate dead-end: thermal soak test holds the chosen style (green/
-    // pink/rainbow per HOLD_STYLE) indefinitely -- same sustained per-pixel
-    // current draw either way -- to check LED/driver temperatures under
-    // sustained load. Never returns, so card polling stops here too --
-    // power-cycle to reset. Flip THERMAL_TEST_MODE to 0 and reflash for
-    // production.
-    while (true) { if (HOLD_STYLE == HOLD_STYLE_RAINBOW) stepRainbowHoldIfDue(); delay(5); }
-#else
-    // Card-scanning reopens just 1s after RF fires (fixed 2026-10-18) --
-    // decoupled from how long the LEDs stay lit. The green hold itself
-    // still runs the full HOLD_MS_ON/HOLD_MS_OFF, timed out separately in
-    // loop() -- long hold confirming ON, short hold confirming OFF.
-    scanLockoutUntil = millis() + 1000UL;
-    holdActive = true;
-    holdEndAt = millis() + (treeOn ? HOLD_MS_ON : HOLD_MS_OFF);
+    toggleOutlet();
     return true;  // MFRC522 already powered down above -- skip the redundant call below
-#endif
   }
 
   mfrc522.PCD_SoftPowerDown();
@@ -464,6 +496,7 @@ void setup() {
   mfrc522.PCD_SoftPowerDown();
 
   rfSwitch.enableTransmit(RF_PIN);
+  pinMode(PIN_SWITCH, INPUT_PULLUP);
 
   ledsOuter.begin();
   // HARDWARE LIMIT: never exceed setBrightness(102) (40%) on either ring. The LED connectors
@@ -487,6 +520,13 @@ void loop() {
   }
 
   if (holdActive && HOLD_STYLE == HOLD_STYLE_RAINBOW) stepRainbowHoldIfDue();
+
+  // The switch shares the card's post-fire lockout; the MFRC522 is already
+  // powered down between polls, so RF can fire straight away.
+  if (switchPressed() && millis() >= scanLockoutUntil) {
+    startTapEffect();
+    toggleOutlet();
+  }
 
   pollCardOnce();
   delay(50);  // small idle margin between soft-power-up/down cycles -- MFRC522 wasn't

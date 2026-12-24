@@ -28,7 +28,7 @@ Subagents and both Windows and WSL2 are fine. Hardware may change on and off the
 - [x] 8. Placement in 37x25mm: J2 on a 25mm edge, LED connectors next to power-in, J9 reachable; no courtyard overlaps (2026-12-24: all parts on one side, keyed IDC ISP header kept, mounting holes removed; 0 courtyard overlaps; trial FreeRouting on a copy 0 unrouted, DRC only silk/library warnings. Fit by JLCPCB: J8, J9 and all SMD; DNP: J2, J3 (modules soldered in), J12. Board has +5V pour (top), GND pour (bottom), locked wide power tracks, GND vias, J3 antenna keepout. **For step 12: delete the two copper zones in a copy before DSN export**, or GND vias are left stranded)
 - [ ] 9. Silkscreen: signal names, wire colors, polarity, pin 1
 - [ ] 10. Independent design review of schematic and layout; fix findings
-- [ ] 11. Firmware: J11 button acts like a card tap; compile for TQFP board
+- [x] 11. Firmware: J11 button acts like a card tap; compile for TQFP board (2026-12-24: D3 INPUT_PULLUP, debounced, one action per press, shares the card's 1s lockout; Rev1 unaffected; compiles, 12206 bytes/39%. Not tested on hardware)
 - [ ] 12. Route headlessly (pcbnew DSN export, FreeRouting, SES import); GUI handoff only if nets remain
 - [ ] 13. After routing: FreeRouting, DRC, Gerbers, BOM with JLCPCB part numbers, CPL (check rotations)
 - [ ] 14. Rev2 build instructions, including fuse write and flash
