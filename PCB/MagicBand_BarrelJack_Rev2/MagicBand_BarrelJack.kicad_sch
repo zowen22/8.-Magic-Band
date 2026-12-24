@@ -11,6 +11,172 @@
 		(comment 2 "MOSFET NeoPixel gating removed (not needed on wall power) -- see PCB Design Plan.md")
 	)
 	(lib_symbols
+		(symbol "Device:D_Zener"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "D_Zener"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Zener diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "D_Zener_0_1"
+			(polyline
+				(pts
+					(xy -1.27 -1.27) (xy -1.27 1.27) (xy -0.762 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "D_Zener_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 		(symbol "Device:Crystal_GND24"
 		(pin_names
 			(offset 1.016)
@@ -3308,6 +3474,10 @@
 			(at 140 96.5 0)
 			(effects (font (size 1.27 1.27)))
 		)
+		(property "LCSC" "C14877"
+			(at 140 100 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
 		(property "Footprint" "Package_QFP:TQFP-32_7x7mm_P0.8mm"
 			(at 140 100 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
@@ -3453,6 +3623,10 @@
 		(property "Value" "1uF"
 			(at 170 96.5 0)
 			(effects (font (size 1.27 1.27)))
+		)
+		(property "LCSC" "C15849"
+			(at 170 100 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 170 100 0)
@@ -3610,6 +3784,10 @@
 			(at 155 96.5 0)
 			(effects (font (size 1.27 1.27)))
 		)
+		(property "LCSC" "C14663"
+			(at 155 100 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 155 100 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
@@ -3766,6 +3944,10 @@
 			(at 185 96.5 0)
 			(effects (font (size 1.27 1.27)))
 		)
+		(property "LCSC" "C14663"
+			(at 185 100 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 185 100 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
@@ -3882,6 +4064,10 @@
 			(at 110 126.5 0)
 			(effects (font (size 1.27 1.27)))
 		)
+		(property "LCSC" "C14663"
+			(at 110 130 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 110 130 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
@@ -3972,6 +4158,10 @@
 		(property "Value" "10k"
 			(at 140 141.5 0)
 			(effects (font (size 1.27 1.27)))
+		)
+		(property "LCSC" "C25804"
+			(at 140 145 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 140 145 0)
@@ -4076,6 +4266,10 @@
 			(at 135.24 66.26 0)
 			(effects (font (size 1.27 1.27)))
 		)
+		(property "LCSC" "C13738"
+			(at 135.24 69.76 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
 		(property "Footprint" "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm"
 			(at 135.24 69.76 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
@@ -4133,6 +4327,10 @@
 		(property "Value" "12pF"
 			(at 121.43 66.26 0)
 			(effects (font (size 1.27 1.27)))
+		)
+		(property "LCSC" "C38523"
+			(at 121.43 69.76 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 121.43 69.76 0)
@@ -4219,6 +4417,10 @@
 		(property "Value" "12pF"
 			(at 149.05 66.26 0)
 			(effects (font (size 1.27 1.27)))
+		)
+		(property "LCSC" "C38523"
+			(at 149.05 69.76 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 149.05 69.76 0)
@@ -4407,6 +4609,10 @@
 		(property "Value" "ISP_AVR_2x3"
 			(at 140 186.5 0)
 			(effects (font (size 1.27 1.27)))
+		)
+		(property "LCSC" "C492441"
+			(at 140 190 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Footprint" "Connector_IDC:IDC-Header_2x03_P2.54mm_Vertical"
 			(at 140 190 0)
@@ -4890,6 +5096,10 @@
 			(at 250 96.5 0)
 			(effects (font (size 1.27 1.27)))
 		)
+		(property "LCSC" "C161691"
+			(at 250 100 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
 		(property "Footprint" "Connector_JST:JST_GH_BM03B-GHS-TBT_1x03-1MP_P1.25mm_Vertical"
 			(at 250 100 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
@@ -5019,6 +5229,10 @@
 			(at 250 126.5 0)
 			(effects (font (size 1.27 1.27)))
 		)
+		(property "LCSC" "C158012"
+			(at 250 130 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
 		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
 			(at 250 130 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
@@ -5064,6 +5278,10 @@
 		(property "Value" "AO3401A_PMOS_G-S-D"
 			(at 250 176.5 0)
 			(effects (font (size 1.27 1.27)))
+		)
+		(property "LCSC" "C15127"
+			(at 250 180 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
 			(at 250 180 0)
@@ -5186,6 +5404,10 @@
 		(property "Value" "10k"
 			(at 226 183.77 0)
 			(effects (font (size 1.27 1.27)))
+		)
+		(property "LCSC" "C25804"
+			(at 220 181.27 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 220 181.27 0)
@@ -5383,6 +5605,10 @@
 			(at 290 126.5 0)
 			(effects (font (size 1.27 1.27)))
 		)
+		(property "LCSC" "C39051"
+			(at 290 130 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
 			(at 290 130 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
@@ -5512,6 +5738,10 @@
 			(at 280 146.5 0)
 			(effects (font (size 1.27 1.27)))
 		)
+		(property "LCSC" "C19702"
+			(at 280 150 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 280 150 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
@@ -5627,6 +5857,10 @@
 		(property "Value" "1.0uF"
 			(at 300 146.5 0)
 			(effects (font (size 1.27 1.27)))
+		)
+		(property "LCSC" "C15849"
+			(at 300 150 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 300 150 0)
@@ -5818,6 +6052,10 @@
 			(at 335.28 96.52 0)
 			(effects (font (size 1.27 1.27)))
 		)
+		(property "LCSC" "C161692"
+			(at 335.28 101.6 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
 		(property "Footprint" "Connector_JST:JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical"
 			(at 335.28 101.6 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
@@ -5949,6 +6187,10 @@
 			(at 335.28 121.92 0)
 			(effects (font (size 1.27 1.27)))
 		)
+		(property "LCSC" "C161690"
+			(at 335.28 127 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
 		(property "Footprint" "Connector_JST:JST_GH_BM02B-GHS-TBT_1x02-1MP_P1.25mm_Vertical"
 			(at 335.28 127 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
@@ -6037,7 +6279,7 @@
 			(at 335.28 147.32 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "Connector_PinHeader_1.27mm:PinHeader_1x04_P1.27mm_Vertical"
+		(property "Footprint" "MagicBand:SparePads_1x04_P1.27mm_SMD"
 			(at 335.28 152.4 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6122,6 +6364,10 @@
 		(property "Value" "10k"
 			(at 366.68 182.84 0)
 			(effects (font (size 1.27 1.27)))
+		)
+		(property "LCSC" "C25804"
+			(at 360.68 180.34 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 360.68 180.34 0)
@@ -6229,6 +6475,226 @@
 			(project "MagicBand_BarrelJack"
 				(path "/bcfef247-dfd6-4ae3-b42f-2bc22ccfcf8a"
 					(reference "#PWRY1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Zener")
+		(at 200.66 231.14 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7ab88a5e-b9b3-4de0-8bb4-06a3292a0aea")
+		(property "Reference" "D1"
+			(at 206.66 229.86999999999998 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "SMF5.0A"
+			(at 206.66 232.41 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "LCSC" "C151296"
+			(at 200.66 231.14 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Footprint" "Diode_SMD:D_SMF"
+			(at 200.66 231.14 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 200.66 231.14 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "656b8046-893d-453e-9969-8824f36972d3"))
+		(pin "2" (uuid "3c43b343-4276-4107-81f4-3a72575ad68a"))
+		(instances
+			(project "MagicBand_BarrelJack"
+				(path "/bcfef247-dfd6-4ae3-b42f-2bc22ccfcf8a"
+					(reference "D1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 200.66 227.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "084b06d8-917b-40a7-9ae2-6c454e5c4e01")
+		(property "Reference" "#PWR901"
+			(at 206.66 226.06 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Value" "+5V"
+			(at 206.66 228.60000000000002 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 200.66 227.33 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 200.66 227.33 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "ed850f29-3c66-4c00-8f0d-a4761f2c1c7d"))
+		(instances
+			(project "MagicBand_BarrelJack"
+				(path "/bcfef247-dfd6-4ae3-b42f-2bc22ccfcf8a"
+					(reference "#PWR901")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 200.66 234.95 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d8e9dfeb-9bf8-474a-afa2-45a4950a8a2b")
+		(property "Reference" "#PWR902"
+			(at 206.66 233.67999999999998 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Value" "GND"
+			(at 206.66 236.22 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 200.66 234.95 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 200.66 234.95 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "5ee24103-e007-415e-9b1e-d5dafe4c2866"))
+		(instances
+			(project "MagicBand_BarrelJack"
+				(path "/bcfef247-dfd6-4ae3-b42f-2bc22ccfcf8a"
+					(reference "#PWR902")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 220.98 231.14 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b6092e5a-cda6-4496-bed9-536aee9de4f3")
+		(property "Reference" "C9"
+			(at 226.98 229.86999999999998 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "47uF 10V"
+			(at 226.98 232.41 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "LCSC" "C96123"
+			(at 220.98 231.14 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+			(at 220.98 231.14 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 220.98 231.14 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "3523ac12-757b-40ed-918b-acfbbfdb3d7f"))
+		(pin "2" (uuid "fe88f9db-459f-4091-9bf5-48414bd3695d"))
+		(instances
+			(project "MagicBand_BarrelJack"
+				(path "/bcfef247-dfd6-4ae3-b42f-2bc22ccfcf8a"
+					(reference "C9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 220.98 227.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f5bb9ab4-5fd8-4b15-a38f-e8ffb3646996")
+		(property "Reference" "#PWR903"
+			(at 226.98 226.06 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Value" "+5V"
+			(at 226.98 228.60000000000002 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 220.98 227.33 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 220.98 227.33 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "a5b6d7ef-61b9-4a7a-8256-7dbf2b18b886"))
+		(instances
+			(project "MagicBand_BarrelJack"
+				(path "/bcfef247-dfd6-4ae3-b42f-2bc22ccfcf8a"
+					(reference "#PWR903")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 220.98 234.95 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8396a98f-7434-4207-8244-0664a3c3b348")
+		(property "Reference" "#PWR904"
+			(at 226.98 233.67999999999998 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Value" "GND"
+			(at 226.98 236.22 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 220.98 234.95 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 220.98 234.95 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "8ec40799-9ae4-47fb-9040-7c829e777dc5"))
+		(instances
+			(project "MagicBand_BarrelJack"
+				(path "/bcfef247-dfd6-4ae3-b42f-2bc22ccfcf8a"
+					(reference "#PWR904")
 					(unit 1)
 				)
 			)

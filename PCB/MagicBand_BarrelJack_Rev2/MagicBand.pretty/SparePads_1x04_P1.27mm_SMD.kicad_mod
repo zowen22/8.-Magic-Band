@@ -1,0 +1,12 @@
+(footprint "SparePads_1x04_P1.27mm_SMD"
+	(version 20241229)
+	(generator "pcbnew")
+	(layer "F.Cu")
+	(descr "4 bare SMD solder pads, 1.27mm pitch, not populated")
+	(attr smd exclude_from_pos_files)
+	(fp_rect (start -2.6 -0.6) (end 2.6 0.6) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
+	(pad "1" smd rect (at -1.905 0) (size 0.9 1.0) (layers "F.Cu" "F.Mask"))
+	(pad "2" smd rect (at -0.635 0) (size 0.9 1.0) (layers "F.Cu" "F.Mask"))
+	(pad "3" smd rect (at 0.635 0) (size 0.9 1.0) (layers "F.Cu" "F.Mask"))
+	(pad "4" smd rect (at 1.905 0) (size 0.9 1.0) (layers "F.Cu" "F.Mask"))
+)
