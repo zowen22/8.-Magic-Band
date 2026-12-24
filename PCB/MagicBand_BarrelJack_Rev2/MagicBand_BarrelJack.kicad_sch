@@ -4724,17 +4724,17 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "48c34cec-531c-47ed-8465-fb56d467ba2c")
 		(property "Reference" "J8"
 			(at 250 124 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Value" "PWR_IN_BarrelJack_BareLeads"
+		(property "Value" "PWR_IN_JST_XH_2P"
 			(at 250 126.5 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
 			(at 250 130 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
