@@ -11,6 +11,289 @@
 		(comment 2 "MOSFET NeoPixel gating removed (not needed on wall power) -- see PCB Design Plan.md")
 	)
 	(lib_symbols
+		(symbol "Device:Crystal_GND24"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "Y"
+			(at 3.175 5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Crystal_GND24"
+			(at 3.175 3.175 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Four pin crystal, GND on pins 2 and 4"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property private "KLC_S3.3" "The rectangle is not a symbol body but a graphical element"
+			(at 0 -12.7 0)
+			(show_name yes)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property private "KLC_S4.1" "Some pins are on 50mil grid to make the symbol small"
+			(at 0 -15.24 0)
+			(show_name yes)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "quartz ceramic resonator oscillator"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Crystal*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Crystal_GND24_0_1"
+			(polyline
+				(pts
+					(xy -2.54 2.286) (xy -2.54 3.556) (xy 2.54 3.556) (xy 2.54 2.286)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.54 0) (xy -2.032 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.54 -2.286) (xy -2.54 -3.556) (xy 2.54 -3.556) (xy 2.54 -2.286)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -1.27) (xy -2.032 1.27)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.143 2.54)
+				(end 1.143 -2.54)
+				(stroke
+					(width 0.3048)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 -3.81) (xy 0 -3.556)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.032 0) (xy 2.54 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.032 -1.27) (xy 2.032 1.27)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Crystal_GND24_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 1.27)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -5.08 90)
+				(length 1.27)
+				(name "G"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 1.27)
+				(name "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -5.08 90)
+				(length 1.27)
+				(hide yes)
+				(name "G"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 		(symbol "Connector_Generic:Conn_01x02"
 						(pin_names
 							(offset 1.016)
@@ -3171,7 +3454,7 @@
 			(at 170 96.5 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 170 100 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -3777,7 +4060,7 @@
 		(uuid "8561d0eb-c3e9-456f-87dd-1f679f9aa6d4")
 	)
 	(symbol
-		(lib_id "Device:Crystal")
+		(lib_id "Device:Crystal_GND24")
 		(at 135.24 69.76 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -3793,7 +4076,7 @@
 			(at 135.24 66.26 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "Crystal:Crystal_HC49-4H_Vertical"
+		(property "Footprint" "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm"
 			(at 135.24 69.76 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -3802,7 +4085,9 @@
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(pin "1" (uuid "68b4df72-b05e-4a43-a824-caa465a6cde9"))
-		(pin "2" (uuid "088fe28b-b6d2-472a-a9dc-de21d65b77fb"))
+		(pin "2" (uuid "0b7a3c03-d8d8-4d8d-8d8d-000000000007"))
+		(pin "3" (uuid "088fe28b-b6d2-472a-a9dc-de21d65b77fb"))
+		(pin "4" (uuid "0b7a3c04-d8d8-4d8d-8d8d-000000000007"))
 		(instances
 			(project "MagicBand_BarrelJack"
 				(path "/bcfef247-dfd6-4ae3-b42f-2bc22ccfcf8a"
@@ -3845,7 +4130,7 @@
 			(at 121.43 63.760000000000005 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Value" "27pF"
+		(property "Value" "12pF"
 			(at 121.43 66.26 0)
 			(effects (font (size 1.27 1.27)))
 		)
@@ -3931,11 +4216,11 @@
 			(at 149.05 63.760000000000005 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Value" "27pF"
+		(property "Value" "12pF"
 			(at 149.05 66.26 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 149.05 69.76 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -4754,7 +5039,7 @@
 		)
 	)
 	(wire
-		(pts (xy 244.92 130.0) (xy 244.92 180.0))
+		(pts (xy 242 130.0) (xy 242 182.54))
 		(stroke (width 0) (type default))
 		(uuid "851f5fd5-7ef4-4a39-b1a6-e6ba68247582")
 	)
@@ -4762,11 +5047,6 @@
 		(pts (xy 244.92 130.0) (xy 247.45999999999998 130.0))
 		(stroke (width 0) (type default))
 		(uuid "851f5fd5-7ef4-4a39-b1a6-e6ba68247584")
-	)
-	(wire
-		(pts (xy 244.92 180.0) (xy 250 180.0))
-		(stroke (width 0) (type default))
-		(uuid "851f5fd5-7ef4-4a39-b1a6-e6ba68247583")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
@@ -4811,7 +5091,7 @@
 		(uuid "b1b1b1b1-1111-4111-8111-111111111111")
 	)
 	(wire
-		(pts (xy 244.92 182.54) (xy 247.46 182.54))
+		(pts (xy 244.92 180) (xy 247.46 180))
 		(stroke (width 0) (type default))
 		(uuid "b2b2b2b2-2222-4222-8222-222222222222")
 	)
@@ -4851,13 +5131,13 @@
 		)
 	)
 	(wire
-		(pts (xy 247.46 182.54) (xy 247.46 180.54))
+		(pts (xy 247.46 182.54) (xy 247.46 180))
 		(stroke (width 0) (type default))
 		(uuid "a4a4a4a4-4444-4444-8444-444444444444")
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 247.46 180.54 0)
+		(at 247.46 180 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4865,19 +5145,19 @@
 		(dnp no)
 		(uuid "a5a5a5a5-5555-4555-8555-555555555555")
 		(property "Reference" "#FLGQ1D"
-			(at 247.46 177.04 0)
+			(at 247.46 176.5 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Value" "PWR_FLAG"
-			(at 247.46 178.88 0)
+			(at 247.46 178.34 0)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Footprint" ""
-			(at 247.46 180.54 0)
+			(at 247.46 180 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Datasheet" ""
-			(at 247.46 180.54 0)
+			(at 247.46 180 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(pin "1" (uuid "a6a6a6a6-6666-4666-8666-666666666666"))
@@ -5747,17 +6027,17 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "31b6aa8c-ea44-49f7-8fe9-ce7757623c9a")
 		(property "Reference" "J12"
 			(at 335.28 144.78 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Value" "SPARE_BREAKOUT_4P"
+		(property "Value" "SPARE_PADS_1x04"
 			(at 335.28 147.32 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "Connector_JST:JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_1.27mm:PinHeader_1x04_P1.27mm_Vertical"
 			(at 335.28 152.4 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -5908,6 +6188,51 @@
 	 (fields_autoplaced yes)
 	 (effects (font (size 1.27 1.27)) (justify left))
 	 (uuid "0b7a3c16-d8d8-4d8d-8d8d-000000000003")
+	)
+	(wire
+		(pts (xy 244.92 130.0) (xy 242 130.0))
+		(stroke (width 0) (type default))
+		(uuid "0b7a3c01-d8d8-4d8d-8d8d-000000000007")
+	)
+	(wire
+		(pts (xy 242 182.54) (xy 244.92 182.54))
+		(stroke (width 0) (type default))
+		(uuid "0b7a3c02-d8d8-4d8d-8d8d-000000000007")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 135.24 74.84 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0b7a3c05-d8d8-4d8d-8d8d-000000000007")
+		(property "Reference" "#PWRY1"
+			(at 135.24 71.34 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Value" "GND"
+			(at 135.24 77.34 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 135.24 74.84 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 135.24 74.84 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "0b7a3c06-d8d8-4d8d-8d8d-000000000007"))
+		(instances
+			(project "MagicBand_BarrelJack"
+				(path "/bcfef247-dfd6-4ae3-b42f-2bc22ccfcf8a"
+					(reference "#PWRY1")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(sheet_instances
 		(path "/"
