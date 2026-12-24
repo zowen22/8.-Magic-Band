@@ -5826,6 +5826,89 @@
 		(effects (font (size 1.27 1.27)) (justify right))
 		(uuid "44e24bcc-144d-4208-9170-9b04e5447fa6")
 	)
+	(symbol
+		(lib_id "Device:R")
+		(at 360.68 180.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0b7a3c10-d8d8-4d8d-8d8d-000000000003")
+		(property "Reference" "R3"
+			(at 366.68 180.34 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "10k"
+			(at 366.68 182.84 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 360.68 180.34 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 360.68 180.34 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "0b7a3c11-d8d8-4d8d-8d8d-000000000003"))
+		(pin "2" (uuid "0b7a3c12-d8d8-4d8d-8d8d-000000000003"))
+		(instances
+			(project "MagicBand_BarrelJack"
+				(path "/bcfef247-dfd6-4ae3-b42f-2bc22ccfcf8a"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 360.68 186.69 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0b7a3c13-d8d8-4d8d-8d8d-000000000003")
+		(property "Reference" "#PWRR3"
+			(at 360.68 183.19 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Value" "GND"
+			(at 360.68 189.19 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 360.68 186.69 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(property "Datasheet" ""
+			(at 360.68 186.69 0)
+			(effects (font (size 1.27 1.27)) (hide yes))
+		)
+		(pin "1" (uuid "0b7a3c14-d8d8-4d8d-8d8d-000000000003"))
+		(instances
+			(project "MagicBand_BarrelJack"
+				(path "/bcfef247-dfd6-4ae3-b42f-2bc22ccfcf8a"
+					(reference "#PWRR3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+	 (pts (xy 360.68 184.15) (xy 360.68 186.69))
+	 (stroke (width 0) (type default))
+	 (uuid "0b7a3c15-d8d8-4d8d-8d8d-000000000003")
+	)
+	(global_label "D8"
+	 (shape passive)
+	 (at 360.68 176.53 90)
+	 (fields_autoplaced yes)
+	 (effects (font (size 1.27 1.27)) (justify left))
+	 (uuid "0b7a3c16-d8d8-4d8d-8d8d-000000000003")
+	)
 	(sheet_instances
 		(path "/"
 			(page "1")

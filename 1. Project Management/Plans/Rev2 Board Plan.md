@@ -22,7 +22,7 @@ Subagents and both Windows and WSL2 are fine. Hardware may change on and off the
 - [x] 2. Schematic: U1 to TQFP-32, J6 to JST GH, add J10, J11, J12, nets D2 and SWITCH (2026-12-24: done; ERC 134 = 132 off-grid + 2 old warnings, no new real errors)
 - [x] 3. Check schematic netlist against PCB pad nets, pin by pin (2026-12-24: 93 pads, 0 mismatches, 0 parity issues; footprints linked; J6 schematic repinned to PCB order 1=+5V, 2=GND, 3=D5)
 - [x] 4. Power: work out strip current from the 2.7mm WS2812B datasheet, set track widths and net classes in the project file (2026-12-24: seller figures, unverified: outer 2.3A / inner 2.0A worst case, or 0.7/0.64A by the lower figure. Copper sized for 3A by pours (>=2mm; 3A needs 1.4mm at 10C rise); "Power" class 0.4mm for logic branches. **Firmware must cap brightness at 40% (102) or less** because JST GH is 1A/pin; production uses 11%)
-- [ ] 5. TX DATA (D8) pull-down resistor: add to schematic and PCB
+- [x] 5. TX DATA (D8) pull-down resistor: add to schematic and PCB (2026-12-24: R3 10k added, ERC unchanged, 95 pads 0 mismatches. How the J3 TX module behaves with it is unproven: the 2026-11-29 breadboard test still saw reluctant outlets)
 - [ ] 6. Power-in connector: find a one-handed push-in part (JLCPCB stocked), pick footprint
 - [ ] 7. Check every footprint against the real part's drawing (GH connectors, Y1, U2, Q1, J2, J9)
 - [ ] 8. Placement in 37x25mm: J2 on a 25mm edge, LED connectors next to power-in, J9 reachable; no courtyard overlaps
