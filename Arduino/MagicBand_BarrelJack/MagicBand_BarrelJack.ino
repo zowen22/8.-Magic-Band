@@ -466,6 +466,8 @@ void setup() {
   rfSwitch.enableTransmit(RF_PIN);
 
   ledsOuter.begin();
+  // HARDWARE LIMIT: never exceed setBrightness(102) (40%) on either ring. The LED connectors
+  // are rated 1A per pin and power-in 3A (Rev2 board plan, step 4).
   ledsOuter.setBrightness(14);  // outer ring at ~5.5% (halved again 2026-11-29, from 27 -- brought down to match the rainbow hold's effective level) -- also eases current draw on the +5V rail
   ledsInner.begin();
   ledsInner.setBrightness(27);  // inner ring at ~10.6% (halved again 2026-11-29, from 54 -- brought down to match the rainbow hold's effective level)
