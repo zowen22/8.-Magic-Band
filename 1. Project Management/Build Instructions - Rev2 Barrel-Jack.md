@@ -25,6 +25,8 @@
 | J9 | (seen on rev1) | Key slot toward the bottom edge, pins on the holes |
 | Y1 | rotation | Sits on its four pads, not turned 90 degrees |
 
+The PicoBlade footprints (J6, J10, J13) have not been compared with Molex's drawing (not obtainable), so look closely at their pads and side tabs. Other new footprints were checked: table in the Rev2 Board Plan.
+
 Part numbers, footprints and stock: table in `PCB/MagicBand_BarrelJack_Rev2/README.md` (checked 2026-12-25).
 
 ## 2. Flash first, before soldering the reader

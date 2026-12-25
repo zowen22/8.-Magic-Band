@@ -69,4 +69,20 @@ Speaker goes into Rev2 itself. Last no-speaker version: commit 7d2d099.
 
 - @user: initial demand for the big order is covered by ordering the old (rev1) board. Rev2 is no longer the urgent order.
 - @user: next step is checking the speaker fit when the speakers arrive.
-- [ ] @claude - Compare new-part footprints pad by pad with maker drawings
+- [x] @claude - Compare new-part footprints pad by pad with maker drawings (2026-12-25: no clear error, board unchanged. PicoBlade J6/J10/J13 NOT verified. Per part below)
+
+## Footprint check 2026-12-25
+Maker datasheets, most as hosted by LCSC, against the pads in the .kicad_pcb. "Verified" = pad size, pitch, span and pin 1. Courtyards are KiCad library defaults, no overlaps in DRC; none of these drawings gives a courtyard.
+
+| Ref | Drawing | Result |
+|---|---|---|
+| J6, J10, J13 (PicoBlade 53398) | Molex sales drawing | **Not obtainable**: molex.com never answered; distributor copies found are part summaries or a 3D view. Pad size, mounting tabs and circuit 1 position unchecked. KiCad library footprint, which cites the Molex drawing |
+| J14 (TYPE-C-31-M-12) | HRO drawing, land pattern | **Mismatch, minor, not changed**. Signal pads 1.45mm long vs 1.14, set about 0.3-0.5mm farther from the pegs (by my reading, lead tips still land on them). VBUS/GND pad centers 0.05mm wider. Front shell slot 1.2mm vs 1.4 (leg 0.8mm, fits). Pin order, pitch, pegs, shell positions match. KiCad library footprint |
+| U3 (WT2003H4-16S) | Waytronic SOP16 outline | Verified (no maker land pattern; leads sit on pads) |
+| D1 (SMF5.0A) | Littelfuse land pattern | Verified, exact. Cathode = pad 1 |
+| D2, D3 (B5819W) | JSCJ land pattern | Verified, ours slightly larger (0.9x1.2 at 3.30 centers vs 0.8x1.0 at 3.24). Cathode = pad 1 |
+| Y1 (X322516MLB4SI) | YXC land pattern | Verified, exact, pin 1 included |
+| U4 (GD25Q32E, not fitted) | GigaDevice SOP8 208mil outline | Verified (leads sit on pads) |
+| U1 (ATmega328P-AU) | Atmel TQFP-32 outline | Verified (leads sit on pads) |
+| J8 (B2B-XH-A) | JST catalog page (LCSC copy; jst-mfg.com refused) | Verified: 2.5mm pitch, 1.0mm holes |
+| C9 (1206 47uF) | Samsung mounting guide | Only general ratios, no land dimensions; KiCad 1206 pad kept. Not verified against a numeric pattern |
