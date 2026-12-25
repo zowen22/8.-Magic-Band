@@ -43,3 +43,8 @@ Subagents and both Windows and WSL2 are fine. Hardware may change on and off the
 
 ## Known risk
 Rev2 is unbuilt: new MCU package, new connectors, much smaller outline. A fault would show up only after boards arrive.
+
+## @user answers 2026-12-25
+- RFID module sits on the back of the ornament shell's front face; our board piggybacks on it, held by the module's own header pins. Clearance to be checked (which board side faces the module) before ordering.
+- @user ordered speakers to measure plug pitch.
+- OPEN, blocks ordering: J6/J10/J11 are JST GH. The planned Amazon "1.25mm male and female" pigtails are most likely MX1.25 / PicoBlade-style, which would not mate with GH. Confirm on a physical plug (GH has a locking latch); if PicoBlade-style, swap footprints and JLCPCB parts.
