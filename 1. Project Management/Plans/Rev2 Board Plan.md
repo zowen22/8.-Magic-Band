@@ -86,3 +86,9 @@ Maker datasheets, most as hosted by LCSC, against the pads in the .kicad_pcb. "V
 | U1 (ATmega328P-AU) | Atmel TQFP-32 outline | Verified (leads sit on pads) |
 | J8 (B2B-XH-A) | JST catalog page (LCSC copy; jst-mfg.com refused) | Verified: 2.5mm pitch, 1.0mm holes |
 | C9 (1206 47uF) | Samsung mounting guide | Only general ratios, no land dimensions; KiCad 1206 pad kept. Not verified against a numeric pattern |
+
+## Adversarial review 2026-12-25
+- [x] @claude - Firmware fixes (commit 7d3f028)
+- [x] @claude - Board fixes: ground, power copper, fuse, silicon diodes, level dividers, protection; re-routed by `scripts/route_board.py`, now 40x39.5mm. Findings and disposition: `Audits/2026-12-25 Rev2 adversarial review.md`
+- [x] @claude - Documentation fixes
+- [ ] @user - Placement preview (new: D2, D3, D4, U5, F1), then bare-board test before soldering the reader
