@@ -24,10 +24,16 @@ Customer option, assumed about half of units get sound. Prices are rough and mos
 - Kind of sound wanted, whether this order needs the option, speaker space in the ornament, price premium.
 
 ## @user open questions
-- [ ] Sound: one chime or two, or music / several selectable?
+- [x] Sound: one chime, 3 to 7 seconds; no SD card or sister board if possible (2026-12-24)
 - [ ] Offer sound from this order, or a later one?
 - [ ] Where can a speaker sit, and how big?
 - [ ] What can you charge extra for sound?
 - [ ] (Rev2) Where does the RFID module sit: off the left edge or on long pins?
 - [ ] (Rev2) How many boards, by when?
 - [ ] (Rev2) LED pigtail wire colors / pad order
+
+## Update 2026-12-24: on-board sound preferred by @user
+- Storage is not the limit: 7 s is about 56 KB (8 kHz 8-bit) to 224 KB (16 kHz 16-bit); it goes in the sound chip's flash, not the ATmega.
+- Candidate: Waytronic WT2003H4-16S (SOP16, UART, drives 8 ohm 0.5 W, loads audio over USB). Unverified: JLCPCB stock, price, whether built-in flash is USB-loadable or needs an external SPI flash, application circuit.
+- Fit on 37x25mm unconfirmed: may need a larger board or a second assembly side.
+- Proven fallback: DY-SV17F module (USB load, no SD card).
