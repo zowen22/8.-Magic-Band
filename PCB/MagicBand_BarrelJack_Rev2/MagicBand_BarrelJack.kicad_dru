@@ -1,0 +1,5 @@
+(version 1)
+# DRC does not look at current: keep anyone from thinning power or ground by hand.
+(rule "power and ground minimum width"
+  (constraint track_width (min 0.4mm))
+  (condition "A.NetName == '+5V' || A.NetName == 'GND' || A.NetName == 'PWR_RAW' || A.NetName == 'PWR_FUSED'"))

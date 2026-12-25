@@ -552,7 +552,11 @@
       },
       {
         "netclass": "Power",
-        "pattern": "Net-(J8-Pin_1)"
+        "pattern": "PWR_RAW"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "PWR_FUSED"
       }
     ]
   },

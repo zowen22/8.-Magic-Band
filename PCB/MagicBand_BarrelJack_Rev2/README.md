@@ -24,6 +24,15 @@ Summary as of creation (check WP4.3 directly for current status, don't trust thi
 
 Routed, fab files exported, unbuilt. See `1. Project Management/Plans/Rev2 Board Plan.md` and `Build Instructions - Rev2 Barrel-Jack.md`.
 
+## Changes after the adversarial review (2026-12-25)
+Findings and disposition: `1. Project Management/Audits/2026-12-25 Rev2 adversarial review.md`. Board is now 40x39.5mm (3mm added on the reader-header side), ground poured on both layers, power wired as explicit wide tracks, fuse F1, silicon D2/D3, 3.3V level dividers on the reader and RF data lines.
+
+## Scripts (run with KiCad's python)
+- `scripts/review_parts.py`, `review_sch.py`, `review_pcb.py`: the one-off edits that applied the review to the schematic and placement (history; do not rerun on the finished files).
+- `scripts/route_board.py`: routes the whole board from scratch (several minutes; seed 5 is the default and produced the committed board). Delete nothing by hand first: it removes all tracks and pours itself.
+- `scripts/check_power.py`: run after any layout change. DRC does not see thin or single-via power and ground paths; this does.
+- `scripts/export_fab.py`: Gerbers, CPL, renders. The BOM is edited by hand.
+
 ## Part check 2026-12-25
 
 JLCPCB parts search, each C number. Package compared by maker part number or package name; U3 body width checked against the V2.02 manual drawing (SOP16, E1 3.9mm). EasyEDA land patterns could not be fetched (site refused), so JLCPCB's own footprints were not compared pad by pad.
@@ -42,14 +51,21 @@ JLCPCB parts search, each C number. Package compared by maker part number or pac
 | J8 | C158012 | B2B-XH-A(LF)(SN) | extended | 240,594 |
 | J9 | C492441 | BH254V-6P | extended | 19,342 |
 | Q1 | C15127 | AO3401A | basic | 1,532,918 |
-| R1,R2,R3,R4 | C25804 | 0603WAF1002T5E | basic | 44,407,077 |
+| R1,R2,R4,R15,R17,R19 | C25804 | 0603WAF1002T5E | basic | 54,342,014 |
 | U1 | C14877 | ATMEGA328P-AU | extended | 36,648 |
 | U2 | C39051 | MCP1700T-3302E/TT | extended | 29,440 |
 | Y1 | C13738 | X322516MLB4SI | basic | 197,900 |
-| D2,D3 | C8598 | B5819W SL | basic | 1,423,248 |
+| D2,D3 | C18199085 | 1N4001W (SOD-123FL silicon) | extended | 222,531 |
 | R5 | C22809 | 0603WAF1502T5E | basic | 2,878,620 |
 | R6,R7 | C23186 | 0603WAF5101T5E | basic | 11,784,704 |
 | U3 | C55213603 | WT2003H4-16S-A21 | extended | 203 |
 | J14 | C165948 | TYPE-C-31-M-12 | extended | 187,275 |
+| F1 | C883133 | BSMD1206-150-16V PTC, 1.5A hold, 3A trip | extended | 75,902 |
+| U5 | C7519 | USBLC6-2SC6 | extended | 31,421 |
+| D4 | C81598 | 1N4148W | basic | 2,678,117 |
+| R21 | C22936 | 0603WAF100KT5E (1 ohm) | basic | 284,219 |
+| R16,R18 | C23138 | 330 ohm | basic | 3,652,665 |
+| R8,R10,R12,R14,R20 | C21190 | 1k | basic | 31,302,982 |
+| R3,R9,R11,R13 | C22975 | 2k | basic | 7,973,515 |
 
 U3 is the only tight one (203). Recheck stock on the day of ordering.
