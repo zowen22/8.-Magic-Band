@@ -67,13 +67,15 @@ Untested on hardware. The drive behaviour is from the maker's manual (V2.02); it
 
 ## 2b. Test the bare board BEFORE soldering the reader and RF module
 Once the reader is on, the underside and the programming path are hard to get back to.
-1. No power: meter the power pigtail (center = pin 1 of J8, marked + on top), and check 5V to GND is not shorted.
+1. No power: meter the power pigtail (center = pin 1 of J8, marked +5V on the back; the top has no J8 polarity marks), and check 5V to GND is not shorted.
 2. Regulated **5V** supply only, **meter it and reject anything above 5.2V**. The TVS trims spikes; a 9V or 12V adapter destroys parts. USB unplugged.
 3. Measure 3.3V between J2 pin 8 (3V3) and pin 6 (GND).
 4. Measure supply current with nothing lit. Note it for board #1; anything near or above 200mA with LEDs off is a fault (estimate, not measured).
-5. Speaker plugged in: press the switch (or short J11's two holes). The chime plays.
+5. Speaker plugged in: press and hold the switch for 1 second (or short J11's two holes that long). The chime plays.
 6. USB: unplug 5V, connect J14, the small drive appears (section 2a).
 7. Sound baud: the firmware sends the play command at both 115200 and 9600 because the maker's manuals disagree. To settle it, set `SOUND_BAUD` to `115200` and reflash: if it still plays keep that, otherwise use `9600`. Volume is left at the chip's stored setting (factory level unverified).
+8. **Board #1 only, fuse test:** with nothing else on J6, short J6 5V to GND (pins 1 and 2) briefly and confirm F1 trips with nothing overheating. F1 holds 1.5A and trips at 3A, so a 3A adapter may trip it slowly or not at all, and the PicoBlade contacts are only rated 1A: unplug within a few seconds, or at once if anything gets hot, and record what happened. Do this once, then let F1 cool and repeat step 3.
+- **Never bypass or jumper D2 or D3**: they keep the sound chip within its voltage rating and keep board power out of the USB port.
 
 ## 3. Solder J11, J3 and J2
 - J11: solder the switch wires straight into the two holes (1 switch, 2 GND) before the reader goes on. It has no plug on purpose.

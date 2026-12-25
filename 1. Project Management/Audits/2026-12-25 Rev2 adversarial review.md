@@ -1,6 +1,6 @@
 # Rev2 adversarial review (4 reviews, 2026-12-25)
 
-**Status:** In Progress (fixes are in the files; nothing has been tested on hardware, which waits on board #1)
+**Status:** Open (board #1 bench items only; review findings are closed in the files)
 
 Scope: shared firmware, Rev2 board, build documentation. Rev1 hardware files untouched.
 
@@ -46,3 +46,19 @@ Side effect: the board grew 3mm on the reader-header side, to 40x39.5mm (limit 4
 | PicoBlade footprints against Molex drawing | Drawing not obtainable |
 | U3 stock (203) | Recheck on order day |
 | Sound baud, chip volume, amplifier noise on RF range | Bench tests |
+
+## Round 2 (2026-12-25)
+No Critical or Major findings. Small items, all done:
+| Item | Disposition |
+|---|---|
+| Top silk "- + 5V" at J8 could be read as J15 polarity | Removed (no unambiguous spot); J8 polarity is on the bottom silk |
+| Bare-board switch test too vague | Build instructions: press and hold 1 second |
+| Fuse never proven | Board #1 short test added (build instructions 2b) |
+| D2/D3 could be bypassed while debugging | Warning added |
+
+## Open: board #1 bench items
+- [ ] @user - F1 trips on a brief J6 short, nothing overheats
+- [ ] @user - Bare-board tests (build instructions 2b): 3V3, current, chime, USB drive, sound baud
+- [ ] @user - Flash and ISP before the reader is soldered; reflash behaviour with it on
+- [ ] @user - Outlet learn mode with production firmware
+- [ ] @user - Reader range through the shell; RF range with the chime playing

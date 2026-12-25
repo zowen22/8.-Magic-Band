@@ -92,3 +92,4 @@ Maker datasheets, most as hosted by LCSC, against the pads in the .kicad_pcb. "V
 - [x] @claude - Board fixes: ground, power copper, fuse, silicon diodes, level dividers, protection; re-routed by `scripts/route_board.py`, now 40x39.5mm. Findings and disposition: `Audits/2026-12-25 Rev2 adversarial review.md`
 - [x] @claude - Documentation fixes
 - [ ] @user - Placement preview (new: D2, D3, D4, U5, F1), then bare-board test before soldering the reader
+- [x] @claude - Round 2 review cleanup (no Critical/Major): J8 top silk, fuse test and switch test in build instructions
