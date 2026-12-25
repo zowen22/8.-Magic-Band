@@ -93,3 +93,7 @@ Maker datasheets, most as hosted by LCSC, against the pads in the .kicad_pcb. "V
 - [x] @claude - Documentation fixes
 - [ ] @user - Placement preview (new: D2, D3, D4, U5, F1), then bare-board test before soldering the reader
 - [x] @claude - Round 2 review cleanup (no Critical/Major): J8 top silk, fuse test and switch test in build instructions
+
+## Later revision idea: one USB-C port for code and chime (reviewed 2026-12-25, not for Rev2)
+
+Needs a USB serial chip (CH340C type), a USB hub or a data-line selector, USB power to the ATmega, a bootloader (one ISP touch per new board still required) and a new review and test batch. PD1 (TX) is shared with the sound chip. Only worth it if finished units need reflashing often.
