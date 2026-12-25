@@ -64,3 +64,9 @@ Speaker goes into Rev2 itself. Last no-speaker version: commit 7d2d099.
 - [x] @claude 5. Verify BOM, regenerate fab files (2026-12-25: all 21 BOM lines exist, in stock, package matches; U3 lowest at 203; table in Rev2 README. BOM/CPL/board agree. Rotations unverified except Q1, J9: list in build instructions section 1. EasyEDA footprints not compared, site refused)
 - [x] @claude 6. Mechanical check, fix silk (2026-12-25: silk now "READER THIS SIDE", DRC unchanged, Gerbers and renders regenerated. Build instructions 3a/3b: reader overhangs 23mm right, 7mm bottom; set about 5mm gap; antenna overlaps our board over about 38% of the loop; options listed, no re-layout. From a generic module drawing: measure yours)
 - [x] @claude 7. Firmware chime and build instructions (2026-12-25: chime on tap and switch, 9D command at 115200 then 9600, debug prints off; compiles 12040 bytes/39%, untested on hardware. Build instructions 2a covers audio loading; section 5 the sound checks and adapter limit 5.2V)
+
+## 2026-12-25 status
+
+- @user: initial demand for the big order is covered by ordering the old (rev1) board. Rev2 is no longer the urgent order.
+- @user: next step is checking the speaker fit when the speakers arrive.
+- [ ] @claude - Compare new-part footprints pad by pad with maker drawings
