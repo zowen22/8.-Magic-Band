@@ -49,3 +49,13 @@ Rev2 is unbuilt: new MCU package, new connectors, much smaller outline. A fault 
 - RFID module sits on the back of the ornament shell's front face; our board piggybacks on it, held by the module's own header pins. Clearance to be checked (which board side faces the module) before ordering.
 - @user ordered speakers to measure plug pitch.
 - DONE 2026-12-25: pigtails are 1.25mm friction-fit MX1.25 / PicoBlade, so J6/J10/J11 are now Molex PicoBlade 53398 (C293633, C17617036, C122410, genuine, in stock at JLCPCB that day). 0 unconnected, DRC 12 footprint-library warnings, ERC 135 (134 off-grid + 1 label). Unverified: CPL rotations for the three, which plug edge is circuit 1.
+
+## Overnight loop (2026-12-25)
+Speaker goes into Rev2 itself. Last no-speaker version: commit 7d2d099.
+- [x] @claude 1. Check PicoBlade swap (DRC 0 unconnected, 12 library warnings, pushed)
+- [ ] @claude 2. Pick sound chip
+- [ ] @claude 3. Add speaker circuit, route, DRC
+- [ ] @claude 4. Independent schematic review
+- [ ] @claude 5. Verify BOM, regenerate fab files
+- [ ] @claude 6. Mechanical check, fix silk (stale "READER: MOUNT OFF EDGE")
+- [ ] @claude 7. Firmware chime and build instructions
