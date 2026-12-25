@@ -62,5 +62,5 @@ Speaker goes into Rev2 itself. Last no-speaker version: commit 7d2d099.
   - Inherited from Rev1, not changed: 5V logic drives the 3.3V reader inputs; reflashing with the reader soldered on may fail (SPI shared); brown-out detect is off
   - Size: 37x25 is not reachable without parts on the bottom (where the reader sits). Dropping U4 and J15 and re-laying the top might gain a few mm; not done
 - [x] @claude 5. Verify BOM, regenerate fab files (2026-12-25: all 21 BOM lines exist, in stock, package matches; U3 lowest at 203; table in Rev2 README. BOM/CPL/board agree. Rotations unverified except Q1, J9: list in build instructions section 1. EasyEDA footprints not compared, site refused)
-- [ ] @claude 6. Mechanical check, fix silk (stale "READER: MOUNT OFF EDGE")
+- [x] @claude 6. Mechanical check, fix silk (2026-12-25: silk now "READER THIS SIDE", DRC unchanged, Gerbers and renders regenerated. Build instructions 3a/3b: reader overhangs 23mm right, 7mm bottom; set about 5mm gap; antenna overlaps our board over about 38% of the loop; options listed, no re-layout. From a generic module drawing: measure yours)
 - [ ] @claude 7. Firmware chime and build instructions

@@ -47,13 +47,39 @@ Do not raise `setBrightness` above 102: the PicoBlade header contacts are rated 
 
 ## 3. Solder J11, J3 and J2
 - J11: solder the switch wires straight into the two holes (1 switch, 2 GND) before the reader goes on. It has no plug on purpose: a switch plugged into the speaker socket (J13) would short the amplifier.
+- Speaker on solder holes (J15) instead of J13: solder it before the reader too, and trim the leads.
 - J3: module pins straight through, matched to the DATA / 3V3 / GND labels on the back.
 - J2: the reader piggybacks on the board, held by its own header pins. The reader sits on the back of the shell face; our board sits behind it.
-  - **Put the reader against the bottom (label) side of our board.** Its header goes on the J2 holes and the module extends inward over the board.
+  - **Put the reader against the bottom (label) side of our board** ("READER THIS SIDE"). Its header goes on the J2 holes and the module extends inward over the board.
   - Which module face: hold the module with its header on the left and SDA at the top. The face you are looking at goes toward our board. SDA goes in the square pad. Every name must match the labels on the back.
   - Not on the top side: J8, J9 and the plugged pigtails are in the way.
-  - Protruding under the module: solder leads of J8, J9 and J3 (about 1.5 to 2mm, typical, not measured; trim and keep them off module copper). If the module's parts face our board, its crystal (about 4mm tall) sets the gap, more than a standard 2.5mm header spacer. Check before soldering.
-  - The back silk note "READER: MOUNT OFF EDGE" predates this and no longer applies.
+  - **Set the gap to about 5mm** before soldering (slide the header's plastic spacer; do not leave the reader sitting on a 2.5mm spacer). The reader's crystal is about 4mm tall (typical, measure yours).
+
+## 3a. Clearances and size
+Reader figures are from a 59.5 x 39mm MFRC522 drawing and photo (https://www.handsontec.com/dataspecs/RC522.pdf), not from your module. Part heights are typical, not measured. **Measure your module before ordering.**
+
+- With the reader on: about 60 x 47mm seen from the front. It overhangs the board by about 23mm on the right (front view) and 7mm at the bottom.
+- Under the reader, on our board's bottom side: no parts, only solder tails.
+
+| Tail or part | Sticks out | Lands under |
+|---|---|---|
+| J9 (ISP) | about 1.5mm | reader's small parts: trim flush, check nothing touches |
+| J8 (power) | about 2mm | bare middle of the antenna |
+| J3 (RF module) | depends on trim | antenna area: trim |
+| J11 switch wires, J15 if used | depends on trim | trim |
+| J14 (USB-C) shell tabs | about 1mm | just clear of the reader's edge |
+
+- Top side: plugs go in from above on J6, J8, J10 and J13. Allow about 12mm above the board for plugs and wire bends.
+- USB-C (J14) opens at the top edge, mouth about flush. The reader does not block it. Cut a shell opening, or load audio before closing the shell.
+- J9 is reachable from the top with the reader soldered on (see the reflashing risk in the plan).
+
+## 3b. Reader antenna over our copper (main range risk)
+As mounted above, the antenna loop (about 41 x 37mm) overlaps our board by about 18 x 31mm, roughly **38% of the loop**, and our bottom side there is a solid ground pour. Expect shorter read range; how much is unknown until board #1 is tested through the shell. In order of preference:
+
+1. **Test as is** at about 5mm gap. If cards read reliably through the shell, stop.
+2. **More gap** (6 to 8mm, the pins allow some; longer header pins beyond that).
+3. **Ferrite sheet** on our board's bottom side under the antenna, cut about 20 x 32mm, taped so it does not touch solder tails with any conductive face. Candidate (page not opened or checked, pick a 13.56MHz NFC sheet): https://www.amazon.com/dp/B0HPGVQ8S9
+4. **Flip the reader** to extend off the left edge (turn it over about its header line; pin names still match). The antenna then clears our copper by about 15mm. Cost: about 93mm total width, and the reader's parts then face the shell, adding about 4mm between antenna and card.
 
 ## 4. Off-board parts and wiring
 | For | Part |

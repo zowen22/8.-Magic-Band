@@ -10893,7 +10893,7 @@
 			)
 		)
 	)
-	(gr_text "READER: MOUNT OFF EDGE"
+	(gr_text "READER THIS SIDE"
 		(at 8 14.2 90)
 		(layer "B.SilkS")
 		(uuid "73b7fd23-0d0f-49f3-be56-bb986a98b936")
