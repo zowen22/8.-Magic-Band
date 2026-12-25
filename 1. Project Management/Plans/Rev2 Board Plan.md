@@ -53,7 +53,7 @@ Rev2 is unbuilt: new MCU package, new connectors, much smaller outline. A fault 
 ## Overnight loop (2026-12-25)
 Speaker goes into Rev2 itself. Last no-speaker version: commit 7d2d099.
 - [x] @claude 1. Check PicoBlade swap (DRC 0 unconnected, 12 library warnings, pushed)
-- [ ] @claude 2. Pick sound chip
+- [x] @claude 2. Pick sound chip (2026-12-25: Waytronic WT2003H4-16S-A21, JLCPCB C55213603, 203 in stock, $1.10. Audio goes in its internal flash over USB; built-in 0.5W amp. Details in Speaker Add-on.md)
 - [ ] @claude 3. Add speaker circuit, route, DRC
 - [ ] @claude 4. Independent schematic review
 - [ ] @claude 5. Verify BOM, regenerate fab files

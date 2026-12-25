@@ -43,3 +43,14 @@ Customer option, assumed about half of units get sound. Prices are rough and mos
 
 ## Decision 2026-12-25 (@user)
 Speaker goes into Rev2 itself (no separate copy). Audio chip to be reasonably compact.
+
+## Chip choice 2026-12-25
+**WT2003H4-16S-A21** (SOP16, JLCPCB C55213603, 203 in stock, $1.10, extended part). Stock checked that day.
+- Source: maker's manual "WT2003HX V2.01", https://www.w1999c.com/uploadfile/2023/0204/20230204051352708.pdf, and the V1.00 SOP16 datasheet (LCSC C2894352) for the reference circuit.
+- Pinout: 1 flash CS, 2 flash DAT, 3 flash CLK, 4 USB D-, 5 USB D+, 6 RXD, 7 key, 8 AGND, 9 DAC, 10 VOUT (3.3V out), 11 VCC, 12 GND, 13/14 speaker, 15 BUSY, 16 TXD.
+- VCC 2.6-5.0V, 5.2V absolute max, so it is fed through a Schottky diode. IO is 3.3V: PD1 goes through a divider.
+- Audio: MP3/WAV copied over USB to the internal flash drive (180KB, about 22s at 64kbps). Unplug USB before UART commands work. Play internal file 1: `7E 05 9D 00 01 A3 EF`, 9600 baud, after 1s power-up wait.
+- Amp: built in, 0.5W into 8 ohm (speaker is rated 1W). No external amp.
+- Suffix matters: A20 has no external flash support, A21 does. An unfitted SPI flash footprint is the fallback.
+- Not verified: that stocked A21 chips carry the firmware with the internal-flash drive (the 2020 V1.00 datasheet says internal audio is factory-written; V2.01 adds USB loading). Loudness.
+- Rejected, 0 stock at JLCPCB: plain WT2003H4-16S, JQ8900, JQ8400, BY8301, KT404A, DY-SV17F.
