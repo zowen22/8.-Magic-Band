@@ -37,3 +37,4 @@ Customer option, assumed about half of units get sound. Prices are rough and mos
 - Candidate: Waytronic WT2003H4-16S (SOP16, UART, drives 8 ohm 0.5 W, loads audio over USB). Unverified: JLCPCB stock, price, whether built-in flash is USB-loadable or needs an external SPI flash, application circuit.
 - Fit on 37x25mm unconfirmed: may need a larger board or a second assembly side.
 - Proven fallback: DY-SV17F module (USB load, no SD card).
+- @user 2026-12-24: board may grow, but keep within the "original footprint" if possible (to confirm: Rev1 40x40mm or Rev2 37x25mm). Speaker: wired, held in the 3D printed shell; candidate uxcell 28mm 8 ohm 1W (amazon.com/dp/B0826551ZZ, page not checked). More info to come.
