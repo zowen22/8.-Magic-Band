@@ -7,7 +7,7 @@
 - F1, D2, D3 and U5 are "extended" parts at JLCPCB (a loading fee each). Recheck stock for them and U3 on the day.
 - Not fitted by JLCPCB: J2 (reader), J3 (RF module), J11 (switch holes), J12 (bare pads), J15 (speaker holes), U4 (optional flash).
 
-**Check every item in the placement preview.** Only Q1 and J9 use rotations seen to be right on a real JLCPCB order (rev1). Every other rotation is unverified: it comes from a public correction table (U1, U3, U5, J14) or has no correction at all. Directions are as in `board_top.png`. Polarised parts first, worst consequence first:
+**Check every item in the placement preview.** Only Q1 and J9 use rotations seen to be right on a real JLCPCB order (rev1). Every other rotation is unverified: it comes from a public correction table (U1, U3, U5) or has no correction at all. Directions are as in `board_top.png`. Polarised parts first, worst consequence first:
 
 | Part | Unverified | Must look like |
 |---|---|---|
@@ -25,7 +25,7 @@
 | J6 | rotation, position | Solder pins toward the bottom edge, side tabs on their pads |
 | J10 | rotation, position | Solder pins to the left, side tabs on their pads |
 | J13 | rotation, position | Side tabs on their pads, pins on the small pads |
-| J14 (USB-C) | rotation, position (may sit about 0.5 to 1.5mm off) | Mouth toward the board edge, all pins and shell tabs on pads |
+| J14 (USB-C) | position (rotation corrected to 180 after the JLCPCB preview showed it backwards) | Mouth toward the board edge, all pins and shell tabs on pads |
 | J9 | (seen on rev1) | Key slot toward the bottom edge, pins on the holes |
 | Y1 | rotation | Sits on its four pads, not turned 90 degrees |
 
