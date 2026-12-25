@@ -45,6 +45,14 @@ J9: 1 MISO, 2 5V, 3 SCK, 4 MOSI, 5 RESET, 6 GND. Nano as ISP wiring and the 10uF
 
 Do not raise `setBrightness` above 102: the PicoBlade header contacts are rated 1A.
 
+## 2a. Load the chime over USB-C (J14)
+1. Make the file: **MP3, mono, 64kbps**, 3 to 7 seconds (about 56KB at 7s), named `0001.mp3`. WAV also plays. The flash holds about 180KB.
+2. Unplug the 5V adapter. Connect J14 to a computer with a USB-C **data** cable (charge-only cables do nothing). A small drive appears. USB powers only the sound chip.
+3. If the computer asks to format it, accept (FAT, default size). Delete any audio already there, then copy **only this one file**. The firmware plays the first file in copy order, not by name.
+4. Eject the drive, then **unplug USB**. The chip ignores the board's play commands while USB is connected, so never leave it plugged in during use.
+
+Untested on hardware. The drive behaviour is from the maker's manual (V2.02); it assumes the chips in stock carry the version with the built-in drive (A21).
+
 ## 3. Solder J11, J3 and J2
 - J11: solder the switch wires straight into the two holes (1 switch, 2 GND) before the reader goes on. It has no plug on purpose: a switch plugged into the speaker socket (J13) would short the amplifier.
 - Speaker on solder holes (J15) instead of J13: solder it before the reader too, and trim the leads.
@@ -88,6 +96,7 @@ As mounted above, the antenna loop (about 41 x 37mm) overlaps our board by about
 | J6 outer ring | Your 3-wire 1.25mm friction-fit pigtail (MX1.25 / PicoBlade, Molex 51021 style) |
 | J10 inner ring | Same family: 4-position (position 4 empty) |
 | J11 switch | Two wires soldered into the holes |
+| J13 speaker | Treedix 1W 8 ohm with 1.25mm 2-pin plug: https://a.co/d/01ND5jIR (plug pitch and fit to confirm on your samples). Other plugs: solder into J15 |
 
 Amazon pages have not been opened or checked. Wire colors vary: **meter every pigtail against the board labels before plugging it in.**
 
@@ -97,12 +106,15 @@ Amazon pages have not been opened or checked. Wire colors vary: **meter every pi
 - J6: 1 5V, 2 GND, 3 data (D5)
 - J10: 1 5V, 2 GND, 3 data (D2), 4 unused
 - J11: 1 switch, 2 GND (momentary, normally open)
+- J13 / J15: speaker, either way round. Neither speaker wire may touch GND or 5V.
 
 Swap protection: the 4-position J10 plug cannot enter the 3-position J6. The reverse is **not** guaranteed: a 3- or 2-position plug may seat loosely, offset, in a wider header. Label the cables. The speaker goes only in J13: plugged into J6 or J10 it can land across 5V and be damaged.
 
 ## 5. First power-up
 1. Before plugging in: meter the power pigtail for center to pin 1, and check 5V to GND on the board is not shorted.
-2. Use a regulated **5V** supply only. The TVS trims spikes; a 9V or 12V adapter will destroy parts.
-3. Scan a card and press the switch. Both should run the same sequence.
-4. Pair the outlet with `Arduino/RF_Pair_Lot2614`, then confirm it switches.
-5. Check RF range and that neither LED connector gets warm.
+2. Use a regulated **5V** supply only. The TVS trims spikes; a 9V or 12V adapter will destroy parts. **Meter the adapter and reject anything above 5.2V**: at 5.25V the sound chip sees about 5.0V, its absolute maximum.
+3. USB unplugged.
+4. Scan a card and press the switch. Both should play the chime and run the same sequence.
+5. Sound check. The firmware sends the play command at both 115200 and 9600 baud because the maker's manuals disagree. To settle it, set `SOUND_BAUD` to `115200` in the sketch and reflash (before the reader goes on, see section 2): if it still plays keep that, otherwise use `9600`. Volume is left at the chip's stored setting (factory level unverified).
+6. Pair the outlet with `Arduino/RF_Pair_Lot2614`, then confirm it switches.
+7. Check RF range **with the chime playing** (the amplifier runs while the outlet code is sent), card read range through the shell (3b), and that neither LED connector gets warm.

@@ -1,6 +1,6 @@
 # Speaker Add-on
 
-Status: Evaluating
+Status: Decision: on-board sound chip on Rev2 (2026-12-25)
 Opened: 2026-12-24
 
 Customer option, assumed about half of units get sound. Prices are rough and mostly unverified.

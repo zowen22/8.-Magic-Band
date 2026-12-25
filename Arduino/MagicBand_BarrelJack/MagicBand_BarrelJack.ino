@@ -29,6 +29,13 @@
      does exactly what a card tap does. Rev 1 boards leave D3 unconnected, so
      the pull-up holds it high and nothing changes there.
 
+   Sound chip (Rev2, U3 WT2003H4-16S-A21, one-way serial):
+     TXD (D1) -> 10k/15k divider -> chip RXD. The chip plays file number 1 from
+     its own flash (loaded over USB-C) on every tap or switch press. No reply
+     line, so the MCU cannot tell whether it played. Rev 1 has no sound chip.
+     Protocol: WT2003Hx manual V2.02, command 9D. Baud: V2.02 says 115200,
+     V2.01 says 9600, so the frame is sent at both (see SOUND_BAUD).
+
    RF Transmitter (433MHz, D-FLIFE ASK TX):
      DATA -> D8  |  PWR IN -> external 3.3V regulator output (same rail as
      MFRC522 above -- this module is 3.3V-only, NOT the 5V bus)  |
@@ -156,6 +163,18 @@ const uint8_t PIN_SWITCH = 3;
 const uint8_t SWITCH_DEBOUNCE_MS = 25;
 bool switchDown = true;  // last debounced state; starts "down" so a switch held
                          // (or shorted) at power-up doesn't fire until released
+
+// -- Sound chip (Rev2) -----------------------------------------------------
+// 0 = send at both baud rates. Once a real board shows which one plays, set
+// 115200 or 9600 here to send only that.
+#define SOUND_BAUD 0
+// 1 = boot messages on D1 at 9600. Off by default because D1 is also the sound
+// chip's input.
+#define DEBUG_SERIAL 0
+const uint8_t PIN_TXD = 1;
+const uint16_t SOUND_BOOT_MS = 1500;  // chip needs 0.5-1s after power-up
+// "Play file 1 from on-chip flash": 7E, length, 9D, track hi, lo, checksum, EF
+const uint8_t CHIME_FRAME[] = {0x7E, 0x05, 0x9D, 0x00, 0x01, 0xA3, 0xEF};
 
 // -- RF Transmitter ------------------------------------------------------------
 const uint8_t RF_PIN = 8;
@@ -390,13 +409,42 @@ void fireRfCode(unsigned long code) {
   rfSwitch.send(code, RF_BITS);
 }
 
-// First half of a tap (card or switch): override any hold, spin, start hold.
+void sendChimeFrame(unsigned long baud) {
+  Serial.end();
+  Serial.begin(baud);
+  delay(2);  // line idle before the start bit
+  Serial.write(CHIME_FRAME, sizeof(CHIME_FRAME));
+  Serial.flush();  // finish before the LED code switches interrupts off
+}
+
+// Starts the chime; returns at once and the chip plays it on its own. The sound
+// chip shares the +5V rail (through D2), so it is powered whenever we are.
+void playChime() {
+  while (millis() < SOUND_BOOT_MS) {}  // only matters for a tap right at power-up
+
+  digitalWrite(PIN_TXD, HIGH);  // hold the line idle-high while the UART is off
+  pinMode(PIN_TXD, OUTPUT);
+
+#if SOUND_BAUD == 0
+  // A frame at the wrong rate cannot decode as the 7E start byte, so the chip
+  // ignores it.
+  sendChimeFrame(115200);
+  delay(100);
+  sendChimeFrame(9600);
+#else
+  sendChimeFrame(SOUND_BAUD);
+#endif
+}
+
+// First half of a tap (card or switch): override any hold, chime, spin, hold.
 void startTapEffect() {
   // A new tap always wins -- clear any hold still showing (spinAnimationOuter()
   // below only ever touches the outer ring, so without this the inner ring's
   // rainbow from a still-active previous hold would keep showing right through
   // the new spin instead of being overridden).
   allOff();
+
+  playChime();
 
   spinAnimationOuter();  // outer ring only, white, half-ring build-up + accel laps
 
@@ -486,13 +534,15 @@ bool pollCardOnce() {
 //*******************************************************************************//
 
 void setup() {
+#if DEBUG_SERIAL
   Serial.begin(9600);
-  unsigned long t0 = millis();
-  while (!Serial && millis() - t0 < 2000);
+#endif
 
   SPI.begin();
   mfrc522.PCD_Init();
+#if DEBUG_SERIAL
   mfrc522.PCD_DumpVersionToSerial();
+#endif
   mfrc522.PCD_SoftPowerDown();
 
   rfSwitch.enableTransmit(RF_PIN);
@@ -506,8 +556,10 @@ void setup() {
   ledsInner.setBrightness(27);  // inner ring at ~10.6% (halved again 2026-11-29, from 54 -- brought down to match the rainbow hold's effective level)
   allOff();
 
+#if DEBUG_SERIAL
   Serial.println(F("Ready -- polling continuously, no sleep/wake."));
   Serial.flush();
+#endif
 }
 
 void loop() {
