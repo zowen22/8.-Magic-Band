@@ -6,7 +6,7 @@
 - Files: `MagicBand_BarrelJack_Rev2_Gerbers.zip`, `..._BOM.csv`, `..._CPL.csv`. 2 layers, 1.6mm, 1oz. Assembly: top side only (SMD plus through-hole J8, J9).
 - Not fitted by JLCPCB: J2 (reader), J3 (RF module), J12 (bare pads).
 
-**Check every item in the placement preview.** Rotations for Q1, J9 match what was verified on rev1; the others are from a public correction table or assumed, and none has been seen in the Rev2 preview. Directions are as in `board_top.png`.
+**Check every item in the placement preview.** Rotations for Q1, J9 match what was verified on rev1; the others are from a public correction table or assumed, and none has been seen in the Rev2 preview. **J6, J10 and J11 have no correction applied and are unverified** (no public entry for Molex PicoBlade). Directions are as in `board_top.png`.
 
 | Part | Must look like |
 |---|---|
@@ -14,9 +14,9 @@
 | U1 | Pin 1 dot top-left |
 | Q1 | Two pins left, one right |
 | U2 | Two pins bottom, one top |
-| J6 | Solder pins toward the top edge |
-| J10 | Solder pins to the right |
-| J11 | Solder pins to the left |
+| J6 | Solder pins toward the bottom edge, side tabs on their pads |
+| J10 | Solder pins to the left, side tabs on their pads |
+| J11 | Solder pins toward the top edge, side tabs on their pads |
 | J8 | Body reaches toward the top board edge, pins on the holes |
 | J9 | Key slot toward the bottom edge, pins on the holes |
 | Y1 | Sits on its four pads, not turned 90 degrees |
@@ -37,25 +37,34 @@ J9: 1 MISO, 2 5V, 3 SCK, 4 MOSI, 5 RESET, 6 GND. Nano as ISP wiring and the 10uF
    arduino-cli upload -p <port> --fqbn arduino:avr:pro:cpu=16MHzatmega328 -P arduinoasisp Arduino/MagicBand_BarrelJack
    ```
 
-Do not raise `setBrightness` above 102: the JST GH contacts are rated 1A.
+Do not raise `setBrightness` above 102: the PicoBlade header contacts are rated 1A.
 
 ## 3. Solder J3 and J2
 - J3: module pins straight through, matched to the DATA / 3V3 / GND labels on the back.
-- J2: the reader (about 40x60mm) must **not** lie flat over the board; it would hit J8, J9 and the GH plugs. Mount it off the J2 edge, or on long pins (about 12mm or more). The module's pin names must match the labels on the back (SDA on the square pad).
+- J2: the reader piggybacks on the board, held by its own header pins. The reader sits on the back of the shell face; our board sits behind it.
+  - **Put the reader against the bottom (label) side of our board.** Its header goes on the J2 holes and the module extends inward over the board.
+  - Which module face: hold the module with its header on the left and SDA at the top. The face you are looking at goes toward our board. SDA goes in the square pad. Every name must match the labels on the back.
+  - Not on the top side: J8, J9 and the plugged pigtails are in the way.
+  - Protruding under the module: solder leads of J8, J9 and J3 (about 1.5 to 2mm, typical, not measured; trim and keep them off module copper). If the module's parts face our board, its crystal (about 4mm tall) sets the gap, more than a standard 2.5mm header spacer. Check before soldering.
+  - The back silk note "READER: MOUNT OFF EDGE" predates this and no longer applies.
 
 ## 4. Off-board parts and wiring
 | For | Part |
 |---|---|
 | J8 power | Pigtail https://www.amazon.com/dp/B0DFGZTGSC soldered to panel jack https://www.amazon.com/dp/B07FK6MMGH (center = +5V) |
-| J6 outer ring | 3-pin GH pigtail https://www.amazon.com/dp/B0DNTHS89M |
-| J10 inner ring, J11 switch | 4-pin and 2-pin from a GH 1.25mm pre-crimped kit https://www.amazon.com/dp/B0D796WG12 (28AWG) |
+| J6 outer ring | Your 3-wire 1.25mm friction-fit pigtail (MX1.25 / PicoBlade, Molex 51021 style) |
+| J10 inner ring, J11 switch | Same family: 4-position (position 4 empty) and 2-position |
 
 Amazon pages have not been opened or checked. Wire colors vary: **meter every pigtail against the board labels before plugging it in.**
+
+**Red wire check (do this before the LED strip is ever connected).** Board pin 1 (5V) is marked **R** on the top side next to J6 and J10. With the plug seated, the red wire must be at the R end, black second, yellow third. Which edge of your plug is circuit 1 could not be determined from the drawings or the photo. If red comes out at the far end, do not power it: move the red and yellow crimps to each other's positions in the plug housing. A mirrored plug puts 5V on the strip's data wire and the data pin on its power wire.
 
 - J8: 1 +5V, 2 GND
 - J6: 1 5V, 2 GND, 3 data (D5)
 - J10: 1 5V, 2 GND, 3 data (D2), 4 unused
 - J11: 1 switch, 2 GND (momentary, normally open)
+
+Swap protection: the 4-position J10 plug cannot enter the 3-position J6. The reverse is **not** guaranteed: a 3- or 2-position plug may seat loosely, offset, in a wider header. Label the cables, and never plug the switch or the outer ring into the wrong header.
 
 ## 5. First power-up
 1. Before plugging in: meter the power pigtail for center to pin 1, and check 5V to GND on the board is not shorted.

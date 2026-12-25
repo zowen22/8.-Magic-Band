@@ -5096,11 +5096,11 @@
 			(at 250 96.5 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C161691"
+		(property "LCSC" "C293633"
 			(at 250 100 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Footprint" "Connector_JST:JST_GH_BM03B-GHS-TBT_1x03-1MP_P1.25mm_Vertical"
+		(property "Footprint" "Connector_Molex:Molex_PicoBlade_53398-0371_1x03-1MP_P1.25mm_Vertical"
 			(at 250 100 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6052,11 +6052,11 @@
 			(at 335.28 96.52 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C161692"
+		(property "LCSC" "C17617036"
 			(at 335.28 101.6 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Footprint" "Connector_JST:JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical"
+		(property "Footprint" "Connector_Molex:Molex_PicoBlade_53398-0471_1x04-1MP_P1.25mm_Vertical"
 			(at 335.28 101.6 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6187,11 +6187,11 @@
 			(at 335.28 121.92 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C161690"
+		(property "LCSC" "C122410"
 			(at 335.28 127 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Footprint" "Connector_JST:JST_GH_BM02B-GHS-TBT_1x02-1MP_P1.25mm_Vertical"
+		(property "Footprint" "Connector_Molex:Molex_PicoBlade_53398-0271_1x02-1MP_P1.25mm_Vertical"
 			(at 335.28 127 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)

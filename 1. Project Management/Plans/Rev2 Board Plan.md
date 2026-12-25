@@ -34,8 +34,9 @@ Subagents and both Windows and WSL2 are fine. Hardware may change on and off the
 - [x] 14. Rev2 build instructions, including fuse write and flash (2026-12-24: `Build Instructions - Rev2 Barrel-Jack.md`)
 
 ## @user items
-- [ ] MFRC522 module (about 40x60mm) would hit J8, J9 and the GH plugs if it lay over the board: mount it off the J2 edge or on long pins (about 12mm or more). Which suits the ornament shell?
-- [ ] LED strip pad order, and wire colors on the JST GH pigtails, as they will be assembled (sets J6/J10 pin order)
+- [x] MFRC522 module: piggybacks on J2 pins behind the shell face (2026-12-25 answer). Goes on the board bottom side; see build instructions section 3
+- [ ] Check reader-to-board gap (J8, J9, J3 leads; module parts) before ordering
+- [ ] LED strip pad order, and confirm red lands on the R end of J6/J10 (build instructions section 4)
 - [ ] How many boards, and the date they are needed
 - [ ] KiCad GUI only if autorouting leaves nets unfinished; look over the routing either way
 - [x] Ornament mounting: the 4.2mm holes are not needed (2026-12-24, by voice); MH1-MH3 removed from Rev2
@@ -47,4 +48,4 @@ Rev2 is unbuilt: new MCU package, new connectors, much smaller outline. A fault 
 ## @user answers 2026-12-25
 - RFID module sits on the back of the ornament shell's front face; our board piggybacks on it, held by the module's own header pins. Clearance to be checked (which board side faces the module) before ordering.
 - @user ordered speakers to measure plug pitch.
-- OPEN, blocks ordering: J6/J10/J11 are JST GH. The planned Amazon "1.25mm male and female" pigtails are most likely MX1.25 / PicoBlade-style, which would not mate with GH. Confirm on a physical plug (GH has a locking latch); if PicoBlade-style, swap footprints and JLCPCB parts.
+- DONE 2026-12-25: pigtails are 1.25mm friction-fit MX1.25 / PicoBlade, so J6/J10/J11 are now Molex PicoBlade 53398 (C293633, C17617036, C122410, genuine, in stock at JLCPCB that day). 0 unconnected, DRC 12 footprint-library warnings, ERC 135 (134 off-grid + 1 label). Unverified: CPL rotations for the three, which plug edge is circuit 1.
