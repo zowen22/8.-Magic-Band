@@ -39,3 +39,4 @@ Customer option, assumed about half of units get sound. Prices are rough and mos
 - Proven fallback: DY-SV17F module (USB load, no SD card).
 - @user 2026-12-24: board may grow, but keep within the "original footprint" if possible (to confirm: Rev1 40x40mm or Rev2 37x25mm). Speaker: wired, held in the 3D printed shell; candidate uxcell 28mm 8 ohm 1W (amazon.com/dp/B0826551ZZ, page not checked). More info to come.
 - @user 2026-12-25: preferred bulk speaker https://a.co/d/01ND5jIR (specs not yet checked). Requirement: two plated through holes wired in parallel next to the speaker connector, so speakers with other plugs can be soldered in.
+- Speaker chosen 2026-12-25 (from @user screenshot): Treedix 1W 8 ohm, 8 for $9.99 ($1.25 each), 2-pin "1.25mm" plug. Listing calls it "JST PH 1.25mm"; PH is 2.0mm, so treat as MX1.25 / PicoBlade-style (not GH), confirm on a sample. Diameter about 20mm per search excerpt, unconfirmed.
