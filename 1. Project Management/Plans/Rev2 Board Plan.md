@@ -61,6 +61,6 @@ Speaker goes into Rev2 itself. Last no-speaker version: commit 7d2d099.
   - Audio VCC is near its limit on a high adapter (5.25V in gives about 5.0V at the chip; max 5.0 to 5.2V). Meter the adapter
   - Inherited from Rev1, not changed: 5V logic drives the 3.3V reader inputs; reflashing with the reader soldered on may fail (SPI shared); brown-out detect is off
   - Size: 37x25 is not reachable without parts on the bottom (where the reader sits). Dropping U4 and J15 and re-laying the top might gain a few mm; not done
-- [ ] @claude 5. Verify BOM, regenerate fab files
+- [x] @claude 5. Verify BOM, regenerate fab files (2026-12-25: all 21 BOM lines exist, in stock, package matches; U3 lowest at 203; table in Rev2 README. BOM/CPL/board agree. Rotations unverified except Q1, J9: list in build instructions section 1. EasyEDA footprints not compared, site refused)
 - [ ] @claude 6. Mechanical check, fix silk (stale "READER: MOUNT OFF EDGE")
 - [ ] @claude 7. Firmware chime and build instructions

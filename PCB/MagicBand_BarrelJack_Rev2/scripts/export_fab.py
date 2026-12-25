@@ -1,4 +1,4 @@
-"""Gerbers zip, BOM and CPL (JLCPCB format). Run in WSL with python3; needs ~/.local/bin/kicad-cli."""
+"""Gerbers zip, CPL (JLCPCB format) and renders; the BOM is maintained by hand. Run in WSL with python3; needs ~/.local/bin/kicad-cli."""
 import csv
 import io
 import os
@@ -38,4 +38,7 @@ with open(here / f"{name}_CPL.csv", "w", newline="") as f:
         rot = (float(r["Rot"]) + ROT.get(r["Ref"], 0)) % 360
         dx, dy = CENTRE.get(r["Ref"], (0, 0))
         w.writerow([r["Ref"], f'{float(r["PosX"]) + dx:.4f}mm', f'{float(r["PosY"]) + dy:.4f}mm', r["Side"].title(), round(rot)])
+for side in ("top", "bottom"):
+    subprocess.run([cli, "pcb", "render", "--side", side, "--width", "1600", "--height", "900",
+                    "-o", str(here / f"board_{side}.png"), str(pcb)], check=True, stdout=subprocess.DEVNULL)
 print(len(rows), "placements")

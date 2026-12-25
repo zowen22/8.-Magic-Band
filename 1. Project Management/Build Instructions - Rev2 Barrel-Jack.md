@@ -6,20 +6,26 @@
 - Files: `MagicBand_BarrelJack_Rev2_Gerbers.zip`, `..._BOM.csv`, `..._CPL.csv`. 2 layers, 1.6mm, 1oz. Assembly: top side only (SMD plus through-hole J8, J9).
 - Not fitted by JLCPCB: J2 (reader), J3 (RF module), J11 (switch holes), J12 (bare pads), J15 (speaker holes), U4 (optional flash).
 
-**Check every item in the placement preview.** Rotations for Q1, J9 match what was verified on rev1; the others are from a public correction table or assumed, and none has been seen in the Rev2 preview. **J6, J10 and J13 have no correction applied and are unverified** (no public entry for Molex PicoBlade). Directions are as in `board_top.png`.
+**Check every item in the placement preview.** Only Q1 and J9 use rotations seen to be right on a real JLCPCB order (rev1). Every other rotation is unverified: it comes from a public correction table (U1, U3, J14) or has no correction at all. Directions are as in `board_top.png`. Polarised parts first, worst consequence first:
 
-| Part | Must look like |
-|---|---|
-| **D1 (TVS)** | Cathode band to the **right**. Backwards is a dead short |
-| U1 | Pin 1 dot top-left |
-| Q1 | Two pins left, one right |
-| U2 | Two pins bottom, one top |
-| J6 | Solder pins toward the bottom edge, side tabs on their pads |
-| J10 | Solder pins to the left, side tabs on their pads |
-| J13 | Side tabs on their pads, pins on the small pads |
-| J8 | Body reaches toward the top board edge, pins on the holes |
-| J9 | Key slot toward the bottom edge, pins on the holes |
-| Y1 | Sits on its four pads, not turned 90 degrees |
+| Part | Unverified | Must look like |
+|---|---|---|
+| **D1 (TVS)** | rotation | Cathode band to the **right**. Backwards is a dead short |
+| **D2** | rotation | Cathode band to the **left**. Backwards: no sound on adapter power |
+| **D3** | rotation | Cathode band to the **right**. Backwards: board power feeds the USB port |
+| U1 | rotation | Pin 1 dot top-left |
+| U3 (sound) | rotation | Pin 1 dot bottom-left |
+| U2 | rotation (SOT-23 offset proven on Q1 only) | Two pins bottom, one top |
+| Q1 | (seen on rev1) | Two pins left, one right |
+| J8 | rotation, position | Body reaches toward the top board edge, pins on the holes. Turned 180 it reverses the plug |
+| J6 | rotation, position | Solder pins toward the bottom edge, side tabs on their pads |
+| J10 | rotation, position | Solder pins to the left, side tabs on their pads |
+| J13 | rotation, position | Side tabs on their pads, pins on the small pads |
+| J14 (USB-C) | rotation, position (may sit about 0.5 to 1.5mm off) | Mouth toward the board edge, all pins and shell tabs on pads |
+| J9 | (seen on rev1) | Key slot toward the bottom edge, pins on the holes |
+| Y1 | rotation | Sits on its four pads, not turned 90 degrees |
+
+Part numbers, footprints and stock: table in `PCB/MagicBand_BarrelJack_Rev2/README.md` (checked 2026-12-25).
 
 ## 2. Flash first, before soldering the reader
 J2 shares the SPI lines with the programmer. Keep the 5V input unplugged; the programmer powers the board through J9.
