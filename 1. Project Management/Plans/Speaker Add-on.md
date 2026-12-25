@@ -48,9 +48,10 @@ Speaker goes into Rev2 itself (no separate copy). Audio chip to be reasonably co
 **WT2003H4-16S-A21** (SOP16, JLCPCB C55213603, 203 in stock, $1.10, extended part). Stock checked that day.
 - Source: maker's manual "WT2003HX V2.01", https://www.w1999c.com/uploadfile/2023/0204/20230204051352708.pdf, and the V1.00 SOP16 datasheet (LCSC C2894352) for the reference circuit.
 - Pinout: 1 flash CS, 2 flash DAT, 3 flash CLK, 4 USB D-, 5 USB D+, 6 RXD, 7 key, 8 AGND, 9 DAC, 10 VOUT (3.3V out), 11 VCC, 12 GND, 13/14 speaker, 15 BUSY, 16 TXD.
-- VCC 2.6-5.0V, 5.2V absolute max, so it is fed through a Schottky diode. IO is 3.3V: PD1 goes through a divider.
-- Audio: MP3/WAV copied over USB to the internal flash drive (180KB, about 22s at 64kbps). Unplug USB before UART commands work. Play internal file 1: `7E 05 9D 00 01 A3 EF`, 9600 baud, after 1s power-up wait.
+- VCC 2.6-5.0V, absolute max 5.2V (V2.01) or 5.0V (V2.02), so it is fed through a Schottky diode. IO is 3.3V: PD1 goes through a divider.
+- Audio: MP3/WAV copied over USB to the internal flash drive (180KB, about 22s at 64kbps). Unplug USB before UART commands work. Play internal file 1: `7E 05 9D 00 01 A3 EF`, after 1s power-up wait. Baud: maker manual V2.01 says default 9600, V2.02 (the one LCSC serves for C55213603) says 115200; firmware should send at both until one is confirmed on the board.
 - Amp: built in, 0.5W into 8 ohm (speaker is rated 1W). No external amp.
 - Suffix matters: A20 has no external flash support, A21 does. An unfitted SPI flash footprint is the fallback.
-- Not verified: that stocked A21 chips carry the firmware with the internal-flash drive (the 2020 V1.00 datasheet says internal audio is factory-written; V2.01 adds USB loading). Loudness.
+- A21 supports the on-chip USB drive per both V2.01 and V2.02 selection tables (checked 2026-12-25).
+- Not verified: that the stocked lot carries that V3.00 firmware. Loudness. Baud rate.
 - Rejected, 0 stock at JLCPCB: plain WT2003H4-16S, JQ8900, JQ8400, BY8301, KT404A, DY-SV17F.

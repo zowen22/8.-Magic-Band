@@ -6239,9 +6239,9 @@
 		(at 335.28 127 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "aacab855-d27c-4830-a370-bba5f19c70ed")
 		(property "Reference" "J11"
 			(at 335.28 119.38 0)
@@ -6251,11 +6251,7 @@
 			(at 335.28 121.92 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C122410"
-			(at 335.28 127 0)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-		(property "Footprint" "Connector_Molex:Molex_PicoBlade_53398-0271_1x02-1MP_P1.25mm_Vertical"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 			(at 335.28 127 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)

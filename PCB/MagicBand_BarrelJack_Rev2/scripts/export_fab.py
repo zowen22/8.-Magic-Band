@@ -10,7 +10,7 @@ import zipfile
 here = pathlib.Path(__file__).resolve().parent.parent
 pcb, name = here / "MagicBand_BarrelJack.kicad_pcb", "MagicBand_BarrelJack_Rev2"
 cli = os.path.expanduser("~/.local/bin/kicad-cli")
-FITTED_OFF = {"J2", "J3", "J12", "J15", "U4"}
+FITTED_OFF = {"J2", "J3", "J11", "J12", "J15", "U4"}
 # degrees added to KiCad's rotation for JLCPCB (public correction table; rev1 checks for Q1, J9)
 ROT = {"Q1": 180, "U1": 270, "U2": 180, "Y1": 0, "U3": 270, "J14": 180, "J9": -90}
 # through-hole parts: JLCPCB wants the pin centre, KiCad reports pin 1

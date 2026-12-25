@@ -7,7 +7,7 @@ Comment,Designator,Footprint,JLCPCB Part #
 47uF 10V,C9,C_1206_3216Metric,C96123
 SMF5.0A,D1,D_SMF,C151296
 LED_INNER_RING_4P,J10,Molex_PicoBlade_53398-0471_1x04-1MP_P1.25mm_Vertical,C17617036
-"PicoBlade_2P (switch, speaker)","J11,J13",Molex_PicoBlade_53398-0271_1x02-1MP_P1.25mm_Vertical,C122410
+PicoBlade_2P (speaker),J13,Molex_PicoBlade_53398-0271_1x02-1MP_P1.25mm_Vertical,C122410
 LED_OUTER_RING_3P,J6,Molex_PicoBlade_53398-0371_1x03-1MP_P1.25mm_Vertical,C293633
 PWR_IN_JST_XH_2P,J8,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,C158012
 ISP_AVR_2x3,J9,IDC-Header_2x03_P2.54mm_Vertical,C492441

@@ -1,12 +1,12 @@
 # Build Instructions: Barrel-Jack Rev2
 
-*Board: `PCB/MagicBand_BarrelJack_Rev2/` (37x25mm). Rev2 has not been built or powered yet. Build one and test it fully before the rest.*
+*Board: `PCB/MagicBand_BarrelJack_Rev2/` (37x39.5mm). Rev2 has not been built or powered yet. Build one and test it fully before the rest.*
 
 ## 1. Order (JLCPCB)
 - Files: `MagicBand_BarrelJack_Rev2_Gerbers.zip`, `..._BOM.csv`, `..._CPL.csv`. 2 layers, 1.6mm, 1oz. Assembly: top side only (SMD plus through-hole J8, J9).
-- Not fitted by JLCPCB: J2 (reader), J3 (RF module), J12 (bare pads).
+- Not fitted by JLCPCB: J2 (reader), J3 (RF module), J11 (switch holes), J12 (bare pads), J15 (speaker holes), U4 (optional flash).
 
-**Check every item in the placement preview.** Rotations for Q1, J9 match what was verified on rev1; the others are from a public correction table or assumed, and none has been seen in the Rev2 preview. **J6, J10 and J11 have no correction applied and are unverified** (no public entry for Molex PicoBlade). Directions are as in `board_top.png`.
+**Check every item in the placement preview.** Rotations for Q1, J9 match what was verified on rev1; the others are from a public correction table or assumed, and none has been seen in the Rev2 preview. **J6, J10 and J13 have no correction applied and are unverified** (no public entry for Molex PicoBlade). Directions are as in `board_top.png`.
 
 | Part | Must look like |
 |---|---|
@@ -16,7 +16,7 @@
 | U2 | Two pins bottom, one top |
 | J6 | Solder pins toward the bottom edge, side tabs on their pads |
 | J10 | Solder pins to the left, side tabs on their pads |
-| J11 | Solder pins toward the top edge, side tabs on their pads |
+| J13 | Side tabs on their pads, pins on the small pads |
 | J8 | Body reaches toward the top board edge, pins on the holes |
 | J9 | Key slot toward the bottom edge, pins on the holes |
 | Y1 | Sits on its four pads, not turned 90 degrees |
@@ -39,7 +39,8 @@ J9: 1 MISO, 2 5V, 3 SCK, 4 MOSI, 5 RESET, 6 GND. Nano as ISP wiring and the 10uF
 
 Do not raise `setBrightness` above 102: the PicoBlade header contacts are rated 1A.
 
-## 3. Solder J3 and J2
+## 3. Solder J11, J3 and J2
+- J11: solder the switch wires straight into the two holes (1 switch, 2 GND) before the reader goes on. It has no plug on purpose: a switch plugged into the speaker socket (J13) would short the amplifier.
 - J3: module pins straight through, matched to the DATA / 3V3 / GND labels on the back.
 - J2: the reader piggybacks on the board, held by its own header pins. The reader sits on the back of the shell face; our board sits behind it.
   - **Put the reader against the bottom (label) side of our board.** Its header goes on the J2 holes and the module extends inward over the board.
@@ -53,7 +54,8 @@ Do not raise `setBrightness` above 102: the PicoBlade header contacts are rated 
 |---|---|
 | J8 power | Pigtail https://www.amazon.com/dp/B0DFGZTGSC soldered to panel jack https://www.amazon.com/dp/B07FK6MMGH (center = +5V) |
 | J6 outer ring | Your 3-wire 1.25mm friction-fit pigtail (MX1.25 / PicoBlade, Molex 51021 style) |
-| J10 inner ring, J11 switch | Same family: 4-position (position 4 empty) and 2-position |
+| J10 inner ring | Same family: 4-position (position 4 empty) |
+| J11 switch | Two wires soldered into the holes |
 
 Amazon pages have not been opened or checked. Wire colors vary: **meter every pigtail against the board labels before plugging it in.**
 
@@ -64,7 +66,7 @@ Amazon pages have not been opened or checked. Wire colors vary: **meter every pi
 - J10: 1 5V, 2 GND, 3 data (D2), 4 unused
 - J11: 1 switch, 2 GND (momentary, normally open)
 
-Swap protection: the 4-position J10 plug cannot enter the 3-position J6. The reverse is **not** guaranteed: a 3- or 2-position plug may seat loosely, offset, in a wider header. Label the cables, and never plug the switch or the outer ring into the wrong header.
+Swap protection: the 4-position J10 plug cannot enter the 3-position J6. The reverse is **not** guaranteed: a 3- or 2-position plug may seat loosely, offset, in a wider header. Label the cables. The speaker goes only in J13: plugged into J6 or J10 it can land across 5V and be damaged.
 
 ## 5. First power-up
 1. Before plugging in: meter the power pigtail for center to pin 1, and check 5V to GND on the board is not shorted.
