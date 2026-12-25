@@ -103,7 +103,8 @@ Reader figures are from a 59.5 x 39mm MFRC522 drawing and photo (https://www.han
 | J14 (USB-C) shell tabs | about 1mm | just clear of the reader's edge |
 
 - **Plug all cables in before mounting.** Support the board from behind while pushing a plug: it has no screws and the reader pins would take the force.
-- **Ornament design:** the reader's header holds one edge only. The shell needs ledges under the board's far edge and corners, and a speaker pocket away from **both** antennas (reader loop and the RF module's).
+- **Mounting:** the reader is heat-staked inside the front shell and the board hangs from the reader's pins, with no other support (same as rev1). Hold the board while pushing plugs.
+- **Ornament design:** speaker pocket away from **both** antennas (reader loop and the RF module's). A rest under the board's far edge is optional.
 - Top side: plugs go in from above on J6, J8, J10 and J13. Allow about 12mm above the board for plugs and wire bends.
 - USB-C (J14) opens at the top edge, mouth about flush. The reader does not block it. Cut a shell opening, or load audio before closing the shell.
 - J9 is reachable from the top with the reader soldered on (see the reflashing risk in the plan).
