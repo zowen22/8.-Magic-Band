@@ -8,8 +8,8 @@
    bench. Power-cycle to restart (nothing to restart, really -- it's
    already doing the one thing it does the moment it boots).
 
-   Brightness is 50% (128/255) -- a 2x factor-of-safety margin over
-   production's actual 25% (64/255) setting, specifically to stress-test
+   Brightness is 40% (102/255), the hard cap set by the Rev2 LED
+   connectors (1A per pin) and far above production, to stress-test
    above what the board will ever actually be asked to sustain.
 
    DO NOT ship this build -- flash the real MagicBand_BarrelJack.ino for
@@ -30,7 +30,7 @@
 const uint8_t PIN_LEDS_OUTER = 5;
 const uint8_t PIN_LEDS_INNER = 2;  // bodged to U1's D2 DIP leg -- see Build Instructions Step 5a
 
-const uint8_t BRIGHTNESS = 128;  // 50% -- 2x factor of safety over production's 25%
+const uint8_t BRIGHTNESS = 102;  // 40% -- the Rev2 connector limit; never raise above this
 
 Adafruit_NeoPixel ledsOuter(LED_COUNT_OUTER, PIN_LEDS_OUTER, NEO_GRB + NEO_KHZ800);
 Adafruit_NeoPixel ledsInner(LED_COUNT_INNER, PIN_LEDS_INNER, NEO_GRB + NEO_KHZ800);

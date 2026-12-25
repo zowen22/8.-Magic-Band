@@ -130,7 +130,7 @@
    rainbow hold lasts HOLD_MS_ON (2 hours) if this tap just switched the
    relay on, or HOLD_MS_OFF (3.5s) if it just switched it off -- but
    card-scanning reopens just 1 second after RF fires, not after the full
-   hold (fixed 2026-10-18, see scanLockoutUntil/holdActive). THERMAL_TEST_MODE
+   hold (fixed 2026-10-18, see scanLocked/holdActive). THERMAL_TEST_MODE
    below controls how long that hold lasts -- see its comment before flashing.
 */
 
@@ -236,8 +236,15 @@ const uint8_t HALFRING_TAPER_MIN    = 60;  // brightness (0-255) at the very edg
 // -- State -----------------------------------------------------------------------
 bool treeOn = false;
 bool holdActive = false;
-unsigned long holdEndAt = 0;
-unsigned long scanLockoutUntil = 0;  // RFID polling is skipped entirely until this time
+// All timing is "start + elapsed", never an absolute end time: millis() wraps
+// after 49.7 days and these boards stay powered for longer than that.
+unsigned long holdStartAt = 0;
+unsigned long holdLengthMs = 0;
+const unsigned long SCAN_LOCKOUT_MS = 1000;
+bool scanLocked = false;            // card and switch are ignored while true
+unsigned long scanLockedAt = 0;
+const unsigned long READER_RETRY_MS = 1000;  // at most one reader re-init per second
+unsigned long readerInitAt = 0;
 uint8_t rainbowJ = 0;                // current wheel phase, 0-255, wraps naturally
 unsigned long rainbowLastStepAt = 0;
 
@@ -420,10 +427,11 @@ void sendChimeFrame(unsigned long baud) {
 // Starts the chime; returns at once and the chip plays it on its own. The sound
 // chip shares the +5V rail (through D2), so it is powered whenever we are.
 void playChime() {
-  while (millis() < SOUND_BOOT_MS) {}  // only matters for a tap right at power-up
-
-  digitalWrite(PIN_TXD, HIGH);  // hold the line idle-high while the UART is off
-  pinMode(PIN_TXD, OUTPUT);
+  static bool soundBooted = false;  // latched, so a millis() wrap never waits again
+  if (!soundBooted) {
+    while (millis() < SOUND_BOOT_MS) {}  // only matters for a tap right at power-up
+    soundBooted = true;
+  }
 
 #if SOUND_BAUD == 0
   // A frame at the wrong rate cannot decode as the 7E start byte, so the chip
@@ -480,9 +488,11 @@ void toggleOutlet() {
   // 2026-10-18) -- decoupled from how long the LEDs stay lit. The green hold
   // itself still runs the full HOLD_MS_ON/HOLD_MS_OFF, timed out separately
   // in loop() -- long hold confirming ON, short hold confirming OFF.
-  scanLockoutUntil = millis() + 1000UL;
+  scanLocked = true;
+  scanLockedAt = millis();
   holdActive = true;
-  holdEndAt = millis() + (treeOn ? HOLD_MS_ON : HOLD_MS_OFF);
+  holdStartAt = scanLockedAt;
+  holdLengthMs = treeOn ? HOLD_MS_ON : HOLD_MS_OFF;
 #endif
 }
 
@@ -496,16 +506,32 @@ bool switchPressed() {
   return down;
 }
 
+// True for SCAN_LOCKOUT_MS after RF fires.
+bool scanLockedOut() {
+  if (scanLocked && millis() - scanLockedAt >= SCAN_LOCKOUT_MS) scanLocked = false;
+  return scanLocked;
+}
+
+// The reader can reset itself (supply dip, static) and comes back with its
+// antenna off, deaf to cards until re-initialised.
+void checkReader() {
+  if ((mfrc522.PCD_ReadRegister(MFRC522::TxControlReg) & 0x03) == 0x03) return;
+  if (millis() - readerInitAt < READER_RETRY_MS) return;
+  readerInitAt = millis();
+  mfrc522.PCD_Init();
+}
+
 // One duty cycle: RFID powered up, briefly polled, powered back down.
 // Returns true if a card was seen and handled.
 bool pollCardOnce() {
   // Skip the RFID entirely during the post-fire lockout -- also means we
   // don't re-power it needlessly while a card might still be sitting on
   // the reader right after a tap.
-  if (millis() < scanLockoutUntil) return false;
+  if (scanLockedOut()) return false;
 
   mfrc522.PCD_SoftPowerUp();
-  delay(2);  // datasheet-recommended settle time after power-up
+  delay(5);  // field and card settle time after power-up
+  checkReader();
 
   bool sawCard = mfrc522.PICC_IsNewCardPresent() && mfrc522.PICC_ReadCardSerial();
 
@@ -534,6 +560,11 @@ bool pollCardOnce() {
 //*******************************************************************************//
 
 void setup() {
+  // D1 is the sound chip's RX line: idle high from the start (the UART takes
+  // the pin over while it is on and hands it back to this state).
+  digitalWrite(PIN_TXD, HIGH);
+  pinMode(PIN_TXD, OUTPUT);
+
 #if DEBUG_SERIAL
   Serial.begin(9600);
 #endif
@@ -563,10 +594,10 @@ void setup() {
 }
 
 void loop() {
-  // Turns the rainbow hold off once holdEndAt is reached (HOLD_MS_ON or
+  // Turns the hold off once holdLengthMs has passed (HOLD_MS_ON or
   // HOLD_MS_OFF, decided when the hold started), independent of scanning
-  // (which reopens much sooner -- see scanLockoutUntil in pollCardOnce()).
-  if (holdActive && millis() >= holdEndAt) {
+  // (which reopens much sooner -- see scanLockedOut()).
+  if (holdActive && millis() - holdStartAt >= holdLengthMs) {
     allOff();
     holdActive = false;
   }
@@ -575,7 +606,7 @@ void loop() {
 
   // The switch shares the card's post-fire lockout; the MFRC522 is already
   // powered down between polls, so RF can fire straight away.
-  if (switchPressed() && millis() >= scanLockoutUntil) {
+  if (switchPressed() && !scanLockedOut()) {
     startTapEffect();
     toggleOutlet();
   }
