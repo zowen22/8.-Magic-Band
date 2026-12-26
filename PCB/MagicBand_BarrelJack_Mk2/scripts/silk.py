@@ -82,4 +82,7 @@ text("MagicBand Mk2", 34.0, 27.8, F)
 text("READER THIS SIDE", 30.0, 20.0, Bk, 1.2)
 text("MagicBand Mk2", 30.0, 23.0, Bk, 1.0)
 
-art(here / "art" / "pirate_head.json", 49.3, 1.6, 1.0)
+art(here / "art" / "pirate_head.json", 49.9, 1.9, 0.9)
+text("YO HO YO HO", 54.6, 1.0, F, 0.9, width=0.75)
+text("A PIRATE'S LIFE", 54.6, 10.45, F, 0.9, width=0.7)
+text("FOR ME", 54.6, 11.8, F, 0.9, width=0.75)
