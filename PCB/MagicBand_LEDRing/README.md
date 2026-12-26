@@ -1,11 +1,52 @@
-# LED board (idea stage)
+# LED ring board (Rev A, not yet built)
 
-`LED_board_dummy.stl` is a fit dummy, not a PCB design. It is in the coordinates of the front shell 3MF, so it drops into that assembly. 0.8 mm board, 38 outer and 34 mouse side-emitting LEDs (C52941387 datasheet: 3.98 long, 2.0 tall mounted, 1.65 deep; stack 2.8 mm on a 0.8 mm board), LEDs on the reader side.
+One board between the shell's outer circle and the mouse outline: 38 side-emitting LEDs facing out, 34 facing into the cutout, one XH 4-pin plug at 12 o'clock. Replaces the LED Host part and both strips. 0.8 mm, 2 layers, all parts on top, no copper pours.
 
-- Outline: 0.3 mm clearance to both clear walls. Narrowest web 5 mm.
-- 5 holes, 3.1 mm, relative to the shell axis (file X, Y): one over the existing stake pin (25.5, -6.2), and four new symmetrical stake pins at (0, 35.3), (0, -35.3), (-34.8, 0), (34.8, 0).
-- Plug: XH 4-pin, surface mount (candidate LCSC C3029469, size and JLCPCB assembly not yet checked), 12 o'clock at file (0, 27.9), 1.9 mm clear of the reader. Flat double-ended cables are reversed (pin 1 to pin 4), so set the LED board pin order from the real cable.
-- Replaces the LED Host part entirely (@user 2026-12-25; nothing depends on it).
-- The main board changes from two LED sockets to one XH 4-pin.
-- Backup: 4 plated holes, 2.54 mm pitch, at file (-8.5, 24.2 to 31.8), one per signal, to solder wires if a cable is wrong. Solder tails on the face side need trimming flush or a shallow relief in the shell.
-- `make_dummy.py` regenerates it (needs the pickled shell model from the session scratchpad).
+## To order (JLCPCB)
+
+- Files: `MagicBand_LEDRing_Gerbers.zip`, `MagicBand_LEDRing_BOM.csv`, `MagicBand_LEDRing_CPL.csv`.
+- Options: 2 layers, **0.8 mm**, **black** solder mask, vias tented, assembly top side only. These are chosen on the order page, not set by the files.
+- **Check every rotation in the placement preview.** CPL rotations are KiCad's and have not been checked against JLCPCB's part models. For an LED, the lens must face away from the board centre on the outer ring and into the cutout on the mouse ring; pin 1 (DIN) is at the right-hand end seen from above with the lens pointing up. A wrong LED rotation ruins the board.
+- LEDs are MSL 5a: bake / dry-pack per JLCPCB's prompt; rework needs a 70-75 C, 24 h bake first.
+
+## Plug and cable
+
+| Pin | This board | Main board (to be designed) |
+|---|---|---|
+| 1 | GND | 5V |
+| 2 | Mouse data | Outer data |
+| 3 | Outer data | Mouse data |
+| 4 | 5V | GND |
+
+The order is mirrored because a flat double-ended XH cable lands pin 1 on pin 4. **Meter the real cable before powering.** Pin 1 follows the JST XH convention; the clone connector's drawing (C3029469) does not mark it.
+
+Backup holes (1.0 mm, 2.54 pitch) left of the plug, in parallel with it, top to bottom: **5V, GND, MSE, OUT**. Trim solder tails flush; the board's back lies on the shell.
+
+## LED order (for firmware)
+
+Both chains run **clockwise seen from the LED side**, which is **counter-clockwise seen from the front of the ornament** (matches the current strip's spin).
+
+| Chain | LEDs | Index 0 (file XY from shell axis) |
+|---|---|---|
+| Outer | 38 (D1-D38) | D1, just right of 12 o'clock (3.2, 38.5) |
+| Mouse | 34 (D39-D72) | D39, top centre of the mouse outline (-0.4, 13.8) |
+
+Colour order GRB, 12 mA per channel: about 2.6 A full white, 1.0 A at the firmware's 40% cap. Calculated board drop (5V + GND): 91 mV full white, 37 mV at 40% (copper only; cable and connector not included).
+
+## Mechanical
+
+- Five 3.1 mm unplated holes. Four take new stake pins at (0, 35.3), (0, -35.3), (-34.8, 0), (34.8, 0), with no parts or exposed copper under a 4.6 mm head.
+- The fifth, at (25.5, -6.2), passes one of the **reader's** existing stake pins. Nothing is staked on this board there. **Do not trim that pin.**
+- Changes from the printed dummy: plug moved to y = 27.0 (the real connector body is 15 mm wide, the dummy assumed 12.5), backup holes moved to x = -9.3, three mouse LEDs near the reader pin slid up to 1.4 mm.
+
+## Checks (2026-12-26)
+
+- ERC, DRC (with schematic parity): 0 errors, 0 warnings, 0 unconnected.
+- `scripts/verify.py`: pin order, LED orientation and pin nets, both chains, stake keepouts, nothing on the bottom, no zones, no 5V or GND loop larger than 3 mm2 (small ones exist where tracks double up), voltage drop.
+- `scripts/check_shell.py`: exported STEP (parts as plain boxes) against the shell model, part "7" ignored: no collisions (tallest part 8.7 mm above the board bottom, the connector). An envelope for the mated XHP-4 plug up to 12 mm also clears the shell; the reader itself and the cable bend are not in that model.
+- Not checked: anything on hardware, RFID read range with this board in place, the LED land pattern against a maker-recommended one (the datasheet gives none).
+
+## Files
+
+- `geometry.json`: outline, LED positions, holes (from `make_dummy.py`, which still needs the scratch shell model).
+- `scripts/design.py` (schematic, footprints, placement, power copper) → `build_pcb.py` (KiCad python) → `route_board.py` (KiCad python) → `verify.py` → `export_fab.py`. `design.py` needs numpy and shapely.

@@ -21,28 +21,107 @@ cut = Polygon(G["outline"]["cut_exterior"])
 holes = [np.array(p) for p in G["stake_holes"]["xy"]]
 HEAD = G["stake_holes"]["head_dia"] / 2
 DRILL = G["stake_holes"]["drill"]
-KEEP = [DRILL / 2 + 0.2] + [HEAD] * 4     # keepout radius per hole; H1 is not headed (see below)
+KEEP = [DRILL / 2 + 0.2] + [HEAD] * 4     # keepout radius per hole; nothing is staked on the board at H1
 VIA, VDRILL = 0.5, 0.3
 
 # ---------------- footprints: pads in KiCad footprint coordinates (y down), rotation 0 ----------------
 # WS2812B-4020-V6, datasheet p.2 and p.5. Seen from above with the light going up (-y), pin 1 (DIN) is at +x.
 # Checked two ways: the pinout view is from the solder side, and the chamfer drawn hidden there is on the
 # top face in the front view. Emitting face at y=-0.825, rear face at +0.825, leads from y=-0.175 back.
-LED_PADS = [("1", 1.575, 0.6625, 0.70, 1.325), ("2", 0.40, 0.6625, 0.70, 1.325),
-            ("3", -0.62, 0.6625, 0.55, 1.325), ("4", -1.60, 0.6625, 0.70, 1.325)]
+# Pads stop 0.28 past the rear face (not 0.5): at the mouse's ears the two LED rows are back to back and the
+# longer pads walled in data pins.
+LED_PADS = [("1", 1.575, 0.55, 0.70, 1.1), ("2", 0.40, 0.55, 0.70, 1.1),
+            ("3", -0.62, 0.55, 0.55, 1.1), ("4", -1.60, 0.55, 0.70, 1.1)]
 C0402 = [("1", -0.48, 0, 0.56, 0.62), ("2", 0.48, 0, 0.56, 0.62)]
 C0805 = [("1", -0.95, 0, 1.0, 1.45), ("2", 0.95, 0, 1.0, 1.45)]
 # XUNPU WAFER-XH2.54-4PLB (C3029469) drawing "P.C.B LAYOUT", turned so the lead side is +y (pin 1 at left,
 # same convention as KiCad's JST B4B-XH-A).
-XH = [(str(i + 1), -3.75 + 2.5 * i, 1.25, 1.2, 5.5) for i in range(4)] + [("MP", s * 6.85, -2.5, 1.5, 3.0) for s in (-1, 1)]
+XH = [(str(i + 1), -3.75 + 2.5 * i, 1.25, 1.2, 5.5) for i in range(4)] + [("", s * 6.85, -2.5, 1.5, 3.0) for s in (-1, 1)]     # solder tabs: no pin number
 
 FPS = {  # name: (pads, courtyard x0 y0 x1 y1, fab x0 y0 x1 y1, type)
-    "LED_WS2812B-4020_Side": (LED_PADS, (-2.0, -0.86, 2.0, 1.355), (-1.99, -0.825, 1.99, 0.825), "smd"),
+    "LED_WS2812B-4020_Side": (LED_PADS, (-2.0, -0.86, 2.0, 1.13), (-1.99, -0.825, 1.99, 0.825), "smd"),
     "C_0402": (C0402, (-0.93, -0.47, 0.93, 0.47), (-0.5, -0.25, 0.5, 0.25), "smd"),
     "R_0402": (C0402, (-0.93, -0.47, 0.93, 0.47), (-0.5, -0.25, 0.5, 0.25), "smd"),
     "C_0805": (C0805, (-1.7, -0.98, 1.7, 0.98), (-1.0, -0.625, 1.0, 0.625), "smd"),
     "XH_4P_SMD_Vertical_C3029469": (XH, (-7.85, -4.95, 7.85, 4.25), (-7.5, -4.7, 7.5, 1.0), "smd"),
 }
+
+
+# plain box bodies so the renders and the STEP show real volumes: x, y (footprint coords, y down), height
+BODY = {"LED_WS2812B-4020_Side": (-1.99, -0.825, 1.99, 0.825, 2.0, (0.85, 0.85, 0.8)),
+        "C_0402": (-0.5, -0.25, 0.5, 0.25, 0.5, (0.55, 0.4, 0.3)),
+        "R_0402": (-0.5, -0.25, 0.5, 0.25, 0.35, (0.1, 0.1, 0.1)),
+        "C_0805": (-1.0, -0.625, 1.0, 0.625, 1.25, (0.55, 0.4, 0.3)),
+        "XH_4P_SMD_Vertical_C3029469": (-7.5, -4.7, 7.5, 1.0, 7.9, (0.9, 0.85, 0.7))}
+
+
+def step_box(x0, y0, z0, x1, y1, z1, rgb):
+    """A minimal AP214 STEP file holding one solid box."""
+    ent = []
+
+    def add(t):
+        ent.append(t)
+        return f"#{len(ent)}"
+
+    pt = lambda p: add("CARTESIAN_POINT('',(%.4f,%.4f,%.4f))" % p)
+    dr = lambda p: add("DIRECTION('',(%.1f,%.1f,%.1f))" % p)
+    P = [(x, y, z) for z in (z0, z1) for y in (y0, y1) for x in (x0, x1)]
+    V_ = [add(f"VERTEX_POINT('',{pt(p)})") for p in P]
+    edges = {}
+
+    def edge(a, b):
+        key = (min(a, b), max(a, b))
+        if key not in edges:
+            d = np.subtract(P[key[1]], P[key[0]])
+            n = float(np.linalg.norm(d))
+            line_ = add(f"LINE('',{pt(P[key[0]])},{add(f'VECTOR({chr(39)*2},{dr(tuple(d / n))},1.0)')})")
+            edges[key] = add(f"EDGE_CURVE('',{V_[key[0]]},{V_[key[1]]},{line_},.T.)")
+        return add(f"ORIENTED_EDGE('',*,*,{edges[key]},{'.T.' if a == key[0] else '.F.'})")
+
+    faces = []
+    for loop, n, ref in (((0, 2, 3, 1), (0, 0, -1), (1, 0, 0)), ((4, 5, 7, 6), (0, 0, 1), (1, 0, 0)),
+                         ((0, 1, 5, 4), (0, -1, 0), (1, 0, 0)), ((2, 6, 7, 3), (0, 1, 0), (1, 0, 0)),
+                         ((0, 4, 6, 2), (-1, 0, 0), (0, 1, 0)), ((1, 3, 7, 5), (1, 0, 0), (0, 1, 0))):
+        oe = [edge(a, b) for a, b in zip(loop, loop[1:] + loop[:1])]
+        el = add("EDGE_LOOP('',(%s))" % ",".join(oe))
+        bound = add(f"FACE_OUTER_BOUND('',{el},.T.)")
+        ax = add(f"AXIS2_PLACEMENT_3D('',{pt(P[loop[0]])},{dr(n)},{dr(ref)})")
+        faces.append(add(f"ADVANCED_FACE('',({bound}),{add(f'PLANE({chr(39)*2},{ax})')},.T.)"))
+    shell = add("CLOSED_SHELL('',(%s))" % ",".join(faces))
+    solid = add(f"MANIFOLD_SOLID_BREP('body',{shell})")
+    mm = add("(LENGTH_UNIT() NAMED_UNIT(*) SI_UNIT(.MILLI.,.METRE.))")
+    rad = add("(NAMED_UNIT(*) PLANE_ANGLE_UNIT() SI_UNIT($,.RADIAN.))")
+    sr = add("(NAMED_UNIT(*) SI_UNIT($,.STERADIAN.) SOLID_ANGLE_UNIT())")
+    unc = add(f"UNCERTAINTY_MEASURE_WITH_UNIT(LENGTH_MEASURE(1.E-05),{mm},'distance_accuracy_value','')")
+    ctx = add(f"(GEOMETRIC_REPRESENTATION_CONTEXT(3) GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT(({unc})) "
+              f"GLOBAL_UNIT_ASSIGNED_CONTEXT(({mm},{rad},{sr})) REPRESENTATION_CONTEXT('',''))")
+    origin = add(f"AXIS2_PLACEMENT_3D('',{pt((0.0, 0.0, 0.0))},{dr((0, 0, 1))},{dr((1, 0, 0))})")
+    rep_ = add(f"ADVANCED_BREP_SHAPE_REPRESENTATION('',({origin},{solid}),{ctx})")
+    app = add("APPLICATION_CONTEXT('automotive_design')")
+    prod_ctx = add(f"PRODUCT_CONTEXT('',{app},'mechanical')")
+    prod = add(f"PRODUCT('body','body','',({prod_ctx}))")
+    form = add(f"PRODUCT_DEFINITION_FORMATION('','',{prod})")
+    pdc = add(f"PRODUCT_DEFINITION_CONTEXT('part definition',{app},'design')")
+    pd = add(f"PRODUCT_DEFINITION('design','',{form},{pdc})")
+    pds = add(f"PRODUCT_DEFINITION_SHAPE('','',{pd})")
+    add(f"SHAPE_DEFINITION_REPRESENTATION({pds},{rep_})")
+    col = add("COLOUR_RGB('',%.2f,%.2f,%.2f)" % rgb)
+    fc = add(f"FILL_AREA_STYLE_COLOUR('',{col})")
+    fas = add(f"FILL_AREA_STYLE('',({fc}))")
+    ssfa = add(f"SURFACE_STYLE_FILL_AREA({fas})")
+    sss = add(f"SURFACE_SIDE_STYLE('',({ssfa}))")
+    ssu = add(f"SURFACE_STYLE_USAGE(.BOTH.,{sss})")
+    psa = add(f"PRESENTATION_STYLE_ASSIGNMENT(({ssu}))")
+    si = add(f"STYLED_ITEM('color',({psa}),{solid})")
+    add(f"MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION('',({si}),{ctx})")
+    return ("ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION((''),'2;1');\nFILE_NAME('body.step','',(''),(''),'','','');\n"
+            "FILE_SCHEMA(('AUTOMOTIVE_DESIGN'));\nENDSEC;\nDATA;\n"
+            + "".join(f"#{i + 1}={t};\n" for i, t in enumerate(ent)) + "ENDSEC;\nEND-ISO-10303-21;\n")
+
+
+(HERE / "3d").mkdir(exist_ok=True)
+for n_, (x0, y0, x1, y1, h, rgb) in BODY.items():      # model y axis points up, footprint y down
+    (HERE / "3d" / f"{n_}.step").write_text(step_box(x0, -y1, 0.0, x1, -y0, h, rgb), newline="\n")
 
 
 def mod_text(name):
@@ -57,6 +136,8 @@ def mod_text(name):
         o.append('  (fp_circle (center 1.6 0.25) (end 1.8 0.25) (stroke (width 0.1) (type solid)) (fill yes) (layer "F.Fab"))')
     for num, x, y, w, h in pads:
         o.append(f'  (pad "{num}" smd rect (at {x:g} {y:g}) (size {w:g} {h:g}) (layers "F.Cu" "F.Paste" "F.Mask"))')
+    if name in BODY:
+        o.append(f'  (model "${{KIPRJMOD}}/3d/{name}.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))')
     return "\n".join(o) + "\n)\n"
 
 
@@ -146,12 +227,12 @@ for k, gi in enumerate(mouse_order):
     leds.append(("M", k, *led_frame(G["leds_mouse"][gi], False)))
 
 
-# H1 sits over the existing shell pin at (25.5, -6.2), only 3.6 mm from the cutout: an LED cannot pass between
-# them with a 4.6 mm head on that pin, and the dummy even had one LED's pads inside the hole. H1 therefore
-# gets no head (trim that pin); the LEDs there only have to clear the drilled hole and are slid to do so.
+# H1 passes one of the reader's existing heat-stake pins (25.5, -6.2). It stakes the reader above this board, so
+# no head sits on the board there. The pin is only 3.6 mm from the cutout and the dummy had one LED's pads
+# inside the hole, so the LEDs nearby are slid along the cutout until they clear the drilled hole.
 def led_area(c, e, u):
     R = lambda x0, x1, y0, y1: Polygon([c + u * x + e * y for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))])
-    return shapely.union_all([R(-1.99, 1.99, -0.825, 0.825), R(-1.95, 1.93, -1.325, 0)])
+    return shapely.union_all([R(-1.99, 1.99, -0.825, 0.825), R(-1.95, 1.93, -1.1, 0)])
 
 
 def on_path(c, ds, sink):
@@ -213,8 +294,8 @@ place("R1", "R_0402", "330", 1.25, 21.3, 90, {"1": "J_OUTER", "2": "DO0"}, "C251
 place("R2", "R_0402", "330", -1.25, 21.3, 90, {"1": "J_MOUSE", "2": "DM0"}, "C25104")
 # pad 1 of a footprint turned 90 deg is at the bottom (-y); turn so the connector side is pad 1
 parts[-2]["rot"], parts[-1]["rot"] = 270.0, 270.0
-place("C73", "C_0805", "22uF", 5.6, 21.3, 0, {"1": "+5V", "2": "GND"}, "C45783")
-place("C74", "C_0805", "22uF", -5.8, 21.3, 0, {"1": "+5V", "2": "GND"}, "C45783")
+place("C73", "C_0805", "22uF", 4.75, 21.3, 0, {"1": "+5V", "2": "GND"}, "C45783")
+place("C74", "C_0805", "22uF", 4.75, 19.3, 0, {"1": "+5V", "2": "GND"}, "C45783")
 
 # ---------------- power copper ----------------
 # Two concentric pairs on the bottom layer, each a tree that is open at 6 o'clock (no closed loop).
@@ -281,9 +362,10 @@ def v(net, *pts):
 
 # plug pads down to the trunks, two vias each
 for net, x in (("GND", -3.75), ("+5V", 3.75)):
-    t(net, "F", 1.2, (x, 24.0), (x, 21.9))
-    v(net, (x, 22.55), (x, 21.9))
-    t(net, "B", 1.2, (x, 22.55), (x, 21.9))
+    t(net, "F", 1.2, (x, 24.0), (x, 22.55))
+    v(net, (x - 0.3, 22.55), (x + 0.3, 22.55))      # side by side in the gap between J1's and C73's pads
+    for layer in "FB":
+        t(net, layer, 0.5, (x - 0.3, 22.55), (x, 22.55), (x + 0.3, 22.55))
 # outer GND trunk, up beside the top stake hole
 top_y = math.sqrt(OUT_GND_R ** 2 - 2.8 ** 2)
 t("GND", "B", 1.5, (-3.75, 22.55), (-3.75, 29.0), (-2.8, 33.5), (-2.8, 36.6))
@@ -312,7 +394,15 @@ hop = np.array([hx, pg[1] + 1.2])
 t("+5V", "B", 1.2, (3.75, 22.55), (hx, 20.0), hop)
 t("+5V", "F", 0.6, hop, p5)
 v("+5V", hop, p5)
-joins = {("O", "GND"): [(-2.8, top_y)], ("O", "+5V"): [(0, OUT_5V_R)], ("M", "GND"): [g_low], ("M", "+5V"): [p5]}
+joins = {("O", "GND"): [(-2.8, top_y)], ("O", "+5V"): [(0, OUT_5V_R)], ("M", "GND"): [g_low, at_x(rails["M", "GND"], 5.7, 15)], ("M", "+5V"): [p5]}
+# bulk caps: both on the right of the plug, wide into the 5V pin and down to the mouse GND rail
+t("+5V", "F", 1.0, (3.75, 22.55), (3.8, 21.3), (3.8, 19.3))
+g_bulk = at_x(rails["M", "GND"], 5.7, 15)
+t("GND", "F", 1.0, (5.7, 21.3), (5.7, 19.3), (5.7, 18.0))
+v("GND", (5.7, 18.0), (5.7, 17.3))
+t("GND", "F", 0.6, (5.7, 18.0), (5.7, 17.3))
+t("GND", "B", 0.6, (5.7, 18.0), (5.7, 17.3), g_bulk)
+
 # rail copper: from the first tap to the last, with the trunk joints as vertices
 for key, rail in rails.items():
     used = taps[key]
@@ -348,6 +438,40 @@ obst = shapely.union_all([courtyard(p) for p in parts if not p["fp"].startswith(
                          + [Point(p).buffer(k) for p, k in zip(holes, KEEP)]
                          + [LineString(p).buffer(w / 2 + 0.15) for n, l, w, p in tracks if l == "F"])
 inside = board.buffer(-0.3)
+
+# reserve a way out for every LED data pad (a short top-layer stub and a free via site) before placing caps,
+# so that no cap walls a pad in where the two LED rows are tight
+padlist = [(p["ref"], n, p["nets"].get(n), q) for p in parts for n, q in pad_polys(p)]
+padtree = shapely.STRtree([q for *_, q in padlist])
+rail_lines = shapely.union_all([LineString(pts) for n, l, w, pts in tracks if l == "B"])
+f_tracks = shapely.union_all([LineString(pts).buffer(w / 2) for n, l, w, pts in tracks if l == "F"])
+hole_area = shapely.union_all([Point(p).buffer(DRILL / 2 + 0.2 + VIA / 2) for p in holes])
+reserved, spots = [], Polygon()
+offsets = sorted(((dx, dy) for dx in np.arange(-3, 3.01, 0.2) for dy in np.arange(-3, 3.01, 0.2)), key=lambda d: math.hypot(*d))
+for ref, num, netname, poly in padlist:
+    if not (ref.startswith("D") and num in "13") or netname.startswith("unconnected"):
+        continue
+    c0 = np.array(poly.centroid.coords[0])
+    for off in offsets:
+        q = Point(c0 + off)
+        if (rail_lines.distance(q) < VIA / 2 + W_RAIL / 2 + 0.16 or hole_area.intersects(q) or not board.buffer(-0.56).contains(q)
+                or spots.distance(q) < VIA / 2 + 0.17 or f_tracks.distance(q) < VIA / 2 + 0.16
+                or any(math.dist(q.coords[0], (x, y)) < VIA + 0.17 for _, x, y in vias)):
+            continue
+        near = [j for j in padtree.query(q.buffer(1.0)) if padlist[j][2] != netname]
+        if any(padlist[j][3].distance(q) < VIA / 2 + 0.16 for j in near) or poly.distance(q) < VIA / 2 + 0.06:
+            continue
+        stub = LineString([c0, q.coords[0]])
+        if (any(padlist[j][3].distance(stub) < 0.26 for j in padtree.query(stub.buffer(0.3)) if padlist[j][2] != netname)
+                or any(Point(x, y).distance(stub) < VIA / 2 + 0.26 for n, x, y in vias if n != netname)
+                or spots.distance(stub) < 0.26 or f_tracks.distance(stub) < 0.26):
+            continue
+        reserved.append(q.buffer(VIA / 2 + 0.15).union(stub.buffer(0.1 + 0.15)))
+        spots = spots.union(q.buffer(VIA / 2).union(stub.buffer(0.1)))
+        break
+    else:
+        print("no escape for", ref, num)
+obst = shapely.union_all([obst] + reserved)
 cands = []
 for lx in np.arange(-4.0, 4.01, 0.1):
     for ly in np.arange(0.9, -3.81, -0.1):
@@ -461,8 +585,6 @@ SYMS = {
     "C": ("C", [("passive", 0, 3.81, 270, "1", "~"), ("passive", 0, -3.81, 90, "2", "~")], (-1.27, 1.27)),
     "R": ("R", [("passive", 0, 3.81, 270, "1", "~"), ("passive", 0, -3.81, 90, "2", "~")], (-1.27, 1.27)),
     "Conn4": ("J", [("passive", -5.08, 3.81 - 2.54 * i, 0, str(i + 1), "~") for i in range(4)], (-2.54, 5.08)),
-    "Conn4MP": ("J", [("passive", -5.08, 3.81 - 2.54 * i, 0, str(i + 1), "~") for i in range(4)]
-                + [("passive", 0, -7.62, 90, "MP", "MP")], (-2.54, 5.08)),
     "Hole": ("H", [], (-1.27, 1.27)),
     "PWR_FLAG": ("#FLG", [("power_out", 0, 0, 90, "1", "pwr")], (-1.27, 3.81)),
 }
@@ -513,7 +635,7 @@ for p in parts:
     elif ref.startswith("R"):
         sym, x, y = "R", 10 + 10 * i, 150
     elif ref == "J1":
-        sym, x, y = "Conn4MP", 50, 150
+        sym, x, y = "Conn4", 50, 150
     elif ref == "J2":
         sym, x, y = "Conn4", 70, 150
     else:
