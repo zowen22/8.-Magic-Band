@@ -50,3 +50,13 @@ Colour order GRB, 12 mA per channel: about 2.6 A full white, 1.0 A at the firmwa
 
 - `geometry.json`: outline, LED positions, holes (from `make_dummy.py`, which still needs the scratch shell model).
 - `scripts/design.py` (schematic, footprints, placement, power copper) → `build_pcb.py` (KiCad python) → `route_board.py` (KiCad python) → `verify.py` → `export_fab.py`. `design.py` needs numpy and shapely.
+
+## Review loop
+
+- [x] 1. Independent check (2026-12-26): DRC with parity and ERC rerun, 0 findings; verify.py passes; separate pcbnew script confirms both data chains, 5V/GND pins on all 72 LEDs, plug and backup nets, nothing on the bottom, no zones; top render matches the dummy. Note: verify.py's copper-loop test ignores loops under 3 mm2.
+- [ ] 2. Footprint, emit direction, CPL rotation, cable pin order
+- [ ] 3. Antenna
+- [ ] 4. Power, capacitors, data, thermal
+- [ ] 5. Manufacturability
+- [ ] 6. Mechanical fit
+- [ ] 7. Firmware
