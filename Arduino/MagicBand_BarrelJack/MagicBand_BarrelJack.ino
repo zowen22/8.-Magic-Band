@@ -349,13 +349,14 @@ uint32_t wheelInner(uint8_t pos) {
 
 // Draws one rainbow frame at the current rainbowJ phase on both rings --
 // inner ring offset 128 steps (half the wheel) ahead of outer, so the two
-// rings are always complementary hues.
+// rings start on complementary hues. The inner index is mirrored so its colors
+// travel against the outer ring's, for more glisten (2026-12-26).
 void drawRainbowFrame() {
   for (uint16_t i = 0; i < ledsOuter.numPixels(); i++) {
     ledsOuter.setPixelColor(i, wheelOuter((i * 256 / ledsOuter.numPixels() + rainbowJ) & 255));
   }
   for (uint16_t i = 0; i < ledsInner.numPixels(); i++) {
-    ledsInner.setPixelColor(i, wheelInner((i * 256 / ledsInner.numPixels() + rainbowJ + 128) & 255));
+    ledsInner.setPixelColor(i, wheelInner(((ledsInner.numPixels() - 1 - i) * 256 / ledsInner.numPixels() + rainbowJ + 128) & 255));
   }
   ledsOuter.show();
   ledsInner.show();
