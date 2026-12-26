@@ -104,7 +104,7 @@ J6 is already fab-placed (JST B3B-PH-KL, keyed) — nothing to solder to the boa
 
 ## Step 5a — Second LED strip (inner ring, bodge wiring, not a designed connector)
 
-*(Added 2026-10-13 — second strip is a late addition on the already-fabricated rev 1 board, no header for it exists. Rev 2 should give this its own proper connector — see Work Packages WP4.3.)* Two separate points of soldering, not one:
+*(Added 2026-10-13 — second strip is a late addition on the already-fabricated rev 1 board, no header for it exists. Mk2 should give this its own proper connector — see Work Packages WP4.3.)* Two separate points of soldering, not one:
 
 **Data line** — bodge a wire directly to U1's own DIP leg, not to any existing connector:
 - U1 is a 28-pin DIP. With the pin-1 notch/dot oriented up, pin 1 is the top-left pin; numbering runs down the left column, then back up the right.

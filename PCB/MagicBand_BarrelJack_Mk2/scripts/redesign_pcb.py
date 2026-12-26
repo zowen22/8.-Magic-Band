@@ -1,4 +1,4 @@
-"""Lays out the 2026-12-26 board: reader outline 39.12 x 60 mm, stake-head clearances, new J6/J12/J14, silk.
+"""Lays out the 2026-12-26 board: reader outline 39.12 x 60 mm, new J6/J12/J14, silk.
 Run with KiCad's python; it can be re-run (removes all copper, outline and silk text first).
 Follow with route_board.py. Coordinates below are board-local: x 0..60 (header end = LEFT), y 0..39.12.
 Reader (antenna module) coordinates map as  x = reader_y + 30,  y = reader_x + 19.56."""
@@ -178,7 +178,7 @@ mid("J11", 4.0, 31.9, 90)
 mid("J9", 27.6, 33.9, 90)
 
 
-# ---- outline with stake-head notches and holes ----
+# ---- outline (no stake cutouts: the reader is staked before this board goes on) ----
 def line(a, c):
     s = pcbnew.PCB_SHAPE(b, pcbnew.SHAPE_T_SEGMENT)
     s.SetStart(V(*a))
@@ -196,29 +196,11 @@ def arc(a, m_, c):
     b.Add(s)
 
 
-l, r = NOTCH_X - R_HOLE, NOTCH_X + R_HOLE
-line((0, 0), (l, 0))
-line((l, 0), (l, NOTCH_Y[0]))
-arc((l, NOTCH_Y[0]), (NOTCH_X, NOTCH_Y[0] + R_HOLE), (r, NOTCH_Y[0]))
-line((r, NOTCH_Y[0]), (r, 0))
-line((r, 0), (W, 0))
-line((W, 0), (W, H))
-line((W, H), (r, H))
-line((r, H), (r, NOTCH_Y[1]))
-arc((r, NOTCH_Y[1]), (NOTCH_X, NOTCH_Y[1] - R_HOLE), (l, NOTCH_Y[1]))
-line((l, NOTCH_Y[1]), (l, H))
-line((l, H), (0, H))
-line((0, H), (0, 0))
-for x, y in HOLES:
-    s = pcbnew.PCB_SHAPE(b, pcbnew.SHAPE_T_CIRCLE)
-    s.SetCenter(V(x, y))
-    s.SetEnd(V(x + R_HOLE, y))
-    s.SetLayer(pcbnew.Edge_Cuts)
-    s.SetWidth(MM(0.05))
-    b.Add(s)
+for seg in (((0, 0), (W, 0)), ((W, 0), (W, H)), ((W, H), (0, H)), ((0, H), (0, 0))):
+    line(*seg)
 
 
-# ---- keepouts: no copper under a melted stake head, none at the RF module's antenna pin ----
+# ---- keepouts: no copper at the RF module's antenna pin ----
 def keepout(name, x0, y0, x1, y1):
     z = pcbnew.ZONE(b)
     z.SetIsRuleArea(True)
@@ -239,11 +221,6 @@ def keepout(name, x0, y0, x1, y1):
     b.Add(z)
 
 
-k = R_HOLE + 0.5
-for x, y in HOLES:
-    keepout("stake head", x - k, y - k, x + k, y + k)
-keepout("stake head", NOTCH_X - k, 0, NOTCH_X + k, NOTCH_Y[0] + k)
-keepout("stake head", NOTCH_X - k, NOTCH_Y[1] - k, NOTCH_X + k, H)
 keepout("RF antenna pin", 57.8 - 2.0, 17.0 - 7.54, W, 17.0 - 3.94)
 
 

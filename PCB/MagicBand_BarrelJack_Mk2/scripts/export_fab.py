@@ -8,7 +8,7 @@ import tempfile
 import zipfile
 
 here = pathlib.Path(__file__).resolve().parent.parent
-pcb, name = here / "MagicBand_BarrelJack.kicad_pcb", "MagicBand_BarrelJack_Rev2"
+pcb, name = here / "MagicBand_BarrelJack.kicad_pcb", "MagicBand_BarrelJack_Mk2"
 cli = os.path.expanduser("~/.local/bin/kicad-cli")
 FITTED_OFF = {"J2", "J3", "J11", "J12", "J15", "U4"}
 # degrees added to KiCad's rotation for JLCPCB (public correction table; rev1 checks for Q1, J9)

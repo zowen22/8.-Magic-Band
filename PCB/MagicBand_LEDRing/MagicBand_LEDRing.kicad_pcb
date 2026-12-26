@@ -2079,7 +2079,7 @@
 		)
 		(fp_line
 			(start -1.6 -0.6)
-			(end 1.6 -0.599998)
+			(end 1.6 -0.599997)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -5565,7 +5565,7 @@
 		)
 		(fp_line
 			(start -1.6 -0.6)
-			(end 1.6 -0.599998)
+			(end 1.6 -0.599997)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -6418,7 +6418,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 0 1.000002 261.301)
+			(at 0 1.000003 261.301)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "024b3a70-f461-48ef-97e1-1504af84232a")
@@ -13653,7 +13653,7 @@
 			(uuid "65835278-9350-4568-bb0f-ac6a1e26939b")
 		)
 		(fp_line
-			(start -1.599998 -0.6)
+			(start -1.599997 -0.6)
 			(end 1.6 -0.6)
 			(stroke
 				(width 0.15)
@@ -17286,7 +17286,7 @@
 			)
 		)
 		(property "Value" "WS2812B-4020-V6"
-			(at 0 1.000002 81.301)
+			(at 0 1.000003 81.301)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "6b1979b1-441e-46cd-9400-b2f0046b5bac")
@@ -17498,7 +17498,7 @@
 			(uuid "122e845f-cf1d-4652-8ce9-81cdeef27899")
 		)
 		(fp_line
-			(start -1.6 -0.599998)
+			(start -1.6 -0.599997)
 			(end 1.6 -0.6)
 			(stroke
 				(width 0.15)
@@ -17798,7 +17798,7 @@
 			(uuid "a322cc8f-9a2c-42b2-8bd1-c01688253bc7")
 		)
 		(fp_line
-			(start -1.6 -0.599998)
+			(start -1.6 -0.599997)
 			(end 1.6 -0.6)
 			(stroke
 				(width 0.15)
@@ -27746,7 +27746,7 @@
 			)
 		)
 	)
-	(gr_text "RING REV A"
+	(gr_text "RING Mk1"
 		(at 171.5 124.75 -45)
 		(layer "F.SilkS")
 		(uuid "a3d534b7-78d8-4576-bbb1-ba905d32b456")

@@ -1,16 +1,16 @@
-# Build Instructions: Barrel-Jack Rev2
+# Build Instructions: Barrel-Jack Mk2
 
-*Board: `PCB/MagicBand_BarrelJack_Rev2/`, 39.12 x 60 mm (the RC522 reader's outline), redesigned 2026-12-26. Never built or powered. Build one and test it fully before the rest.*
+*Board: `PCB/MagicBand_BarrelJack_Mk2/`, 39.12 x 60 mm (the RC522 reader's outline), redesigned 2026-12-26. Never built or powered. Build one and test it fully before the rest.*
 
 Directions below are as in `board_top.png`: **LEFT** is the reader header edge, **TOP** points to the ornament's 12 o'clock. The same words are printed on the board.
 
 ## 0. Before ordering
 1. **Measure your reader module** against these (from the STEP model, not from your part): PCB 39.1 x 60 mm; header row 28.14 mm from the reader's centre, pin 1 (SDA) 9.69 mm to the SDA side of centre (the row sits 0.8 mm off centre; our board copies that); stake holes at (±12.67, 23.04) and (±17.2, -14.55) from centre, the header being at -28.14.
-2. Print or lay the board outline over the reader and shell (`MagicBand_BarrelJack_Rev2.step`).
+2. Print or lay the board outline over the reader and shell (`MagicBand_BarrelJack_Mk2.step`).
 3. Do the section 1 preview check.
 
 ## 1. Order (JLCPCB)
-- Files: `MagicBand_BarrelJack_Rev2_Gerbers.zip`, `..._BOM.csv`, `..._CPL.csv`. 2 layers, **1.6 mm**, 1 oz. Assembly: top side only (SMD plus through-hole J8, J9).
+- Files: `MagicBand_BarrelJack_Mk2_Gerbers.zip`, `..._BOM.csv`, `..._CPL.csv`. 2 layers, **1.6 mm**, 1 oz. Assembly: top side only (SMD plus through-hole J8, J9).
 - F1, D2, D3, U5, J6 and J14 are "extended" parts (a loading fee each). Recheck stock on the day, U3 above all (203 on 2026-12-26).
 - Not fitted by JLCPCB: J2 (reader), J3 (RF module), J11 (switch holes), J12 (spare holes), J15 (speaker holes), U4 (optional flash).
 - **J14 on 1.6 mm:** the maker recommends a 0.8 mm board. On 1.6 mm its four shell legs end inside the holes. The holes have paste openings so solder can fill them, but if a joint looks empty, add solder from the top or the reader side **before the reader goes on**. 1.6 mm was kept for stiffness (the board hangs from the reader pins and takes plug force).
@@ -95,7 +95,7 @@ All of these go in from the top (back) side; their joints end up on the reader s
   - Check no tail touches anything on the reader; lay Kapton tape over them.
 
 ## 3a. Mechanical
-- The four stake-head clearances (two 5.5 mm holes near the right end, two 5.5 mm notches in the top and bottom edges) line up with the shell pins within 0.35 mm in the model. In the model the pins stop 3.5 mm short of our board, so nothing on our board is staked.
+- No stake cutouts: the reader is staked to the shell first, then this board goes onto its pins, so the staking tool never passes this board. In the model the stake pins stop 3.5 mm short of it.
 - **Mounting:** the reader is heat-staked inside the front shell and the board hangs from the reader's pins only (8-pin header at one end; the far end is unsupported, about 55 mm away). **Hold the board while pushing any plug.** A spacer or a dab of hot glue at the right end is worth considering.
 - Depth from the shell's front face, in the model with a 5 mm gap: board back 12.1 mm, tallest fitted part (J9) 22.8 mm.
 - All plugs go in from behind. Plug bodies were modelled as assumed boxes and clear the front shell; the back shell, cable bends and the speaker are not in the model.

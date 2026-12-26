@@ -19,19 +19,19 @@
        the smoke-incident findings in WP4.3
      Inner ring -> D2  |  34px (corrected 2026-10-18, was 35px), NEW -- bodged directly to U1's DIP leg (no
        designed connector exists on rev 1; see "Build Instructions - Barrel-Jack
-       Variant.md" Step 5a for the physical solder points). Rev 2 should give
+       Variant.md" Step 5a for the physical solder points). Mk2 should give
        this its own connector -- see Work Packages WP4.3.  |  driven at ~10.6%
        brightness (100% -> 50% -> ~42% -> ~21% -> ~10.6%, 2026-11-29)
      Both strips' VCC wired directly to +5V, no gating -- always powered
-     Rev2 boards: no strips. One cable from J6 to the LED ring board
+     Mk2 boards: no strips. One cable from J6 to the LED ring board
      (PCB/MagicBand_LEDRing): 1 +5V, 2 D5 (outer), 3 D2 (mouse/inner), 4 GND.
 
-   Momentary switch (Rev2 boards, J11):
+   Momentary switch (Mk2 boards, J11):
      SWITCH -> D3, other leg -> GND  |  internal pull-up, debounced. A press
      does exactly what a card tap does. Rev 1 boards leave D3 unconnected, so
      the pull-up holds it high and nothing changes there.
 
-   Sound chip (Rev2, U3 WT2003H4-16S-A21, one-way serial):
+   Sound chip (Mk2, U3 WT2003H4-16S-A21, one-way serial):
      TXD (D1) -> 10k/15k divider -> chip RXD. The chip plays file number 1 from
      its own flash (loaded over USB-C) on every tap or switch press. No reply
      line, so the MCU cannot tell whether it played. Rev 1 has no sound chip.
@@ -160,13 +160,13 @@ const uint8_t RST_PIN = 9;
 const uint8_t SS_PIN  = 4;
 MFRC522 mfrc522(SS_PIN, RST_PIN);
 
-// -- Momentary switch (Rev2 J11) ------------------------------------------
+// -- Momentary switch (Mk2 J11) ------------------------------------------
 const uint8_t PIN_SWITCH = 3;
 const uint8_t SWITCH_DEBOUNCE_MS = 25;
 bool switchDown = true;  // last debounced state; starts "down" so a switch held
                          // (or shorted) at power-up doesn't fire until released
 
-// -- Sound chip (Rev2) -----------------------------------------------------
+// -- Sound chip (Mk2) -----------------------------------------------------
 // 0 = send at both baud rates. Once a real board shows which one plays, set
 // 115200 or 9600 here to send only that.
 #define SOUND_BAUD 0
@@ -583,7 +583,7 @@ void setup() {
   pinMode(PIN_SWITCH, INPUT_PULLUP);
 
   ledsOuter.begin();
-  // HARDWARE LIMIT: never exceed setBrightness(102) (40%) on either ring. On Rev2 the
+  // HARDWARE LIMIT: never exceed setBrightness(102) (40%) on either ring. On Mk2 the
   // LED board draws about 1.0A at 40% white and the input fuse F1 holds 1.5A.
   ledsOuter.setBrightness(14);  // outer ring at ~5.5% (halved again 2026-11-29, from 27 -- brought down to match the rainbow hold's effective level) -- also eases current draw on the +5V rail
   ledsInner.begin();

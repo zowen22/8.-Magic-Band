@@ -1,8 +1,8 @@
-# Rev2 Board Plan
+# Mk2 Board Plan
 
 **Status:** In Progress
-**Priority:** Top (2026-12-24: big order in, no boards left; the next JLCPCB order is Rev2, not a Rev1 reorder)
-**Source of requirements:** `3. Work Packages.md` WP4.3. Files: `PCB/MagicBand_BarrelJack_Rev2/`. Rev1 stays frozen.
+**Priority:** Top (2026-12-24: big order in, no boards left; the next JLCPCB order is Mk2, not a Rev1 reorder)
+**Source of requirements:** `3. Work Packages.md` WP4.3. Files: `PCB/MagicBand_BarrelJack_Mk2/`. Rev1 stays frozen.
 
 ## How to resume
 Do the first unchecked @claude step that isn't waiting on a @user answer. After each step: verify, tick it, add a one-line result, commit and push `main`. A usage limit or closed session loses nothing that is committed.
@@ -30,8 +30,8 @@ Subagents and both Windows and WSL2 are fine. Hardware may change on and off the
 - [x] 10. Independent design review of schematic and layout; fix findings (2026-12-24: no certain electrical fault found. Added D1 SMF5.0A TVS (C151296) and C9 47uF 10V 1206 (C96123) on +5V after Q1; J12 became four bare SMD pads to make room; LCSC fields on every fitted part; reader note on silk and @user item below. TVS clamps about 9V at full pulse, above the MCP1700 6.5V limit: it cuts spikes, it does not survive a 9V/12V adapter)
 - [x] 11. Firmware: J11 button acts like a card tap; compile for TQFP board (2026-12-24: D3 INPUT_PULLUP, debounced, one action per press, shares the card's 1s lockout; Rev1 unaffected; compiles, 12206 bytes/39%. Not tested on hardware)
 - [x] 12. Route headlessly (pcbnew DSN export, FreeRouting, SES import); GUI handoff only if nets remain (2026-12-24: 0 unconnected, DRC 12 lib_footprint_mismatch warnings only. FreeRouting left gaps and thinned the GND pour, so wide locked bottom GND tracks were added and crossing signals rerouted by script. Narrowest point from Q1 to J6/J10 about 1.3mm; GND back to J8 2.4mm; antenna keepout clear)
-- [x] 13. After routing: FreeRouting, DRC, Gerbers, BOM with JLCPCB part numbers, CPL (check rotations) (2026-12-24: `MagicBand_BarrelJack_Rev2_Gerbers.zip`, `_BOM.csv`, `_CPL.csv`, `board_top.png`, `board_bottom.png` in the Rev2 folder. Y as kicad-cli gives it. Rotations only partly verified, see build instructions)
-- [x] 14. Rev2 build instructions, including fuse write and flash (2026-12-24: `Build Instructions - Rev2 Barrel-Jack.md`)
+- [x] 13. After routing: FreeRouting, DRC, Gerbers, BOM with JLCPCB part numbers, CPL (check rotations) (2026-12-24: `MagicBand_BarrelJack_Mk2_Gerbers.zip`, `_BOM.csv`, `_CPL.csv`, `board_top.png`, `board_bottom.png` in the Mk2 folder. Y as kicad-cli gives it. Rotations only partly verified, see build instructions)
+- [x] 14. Mk2 build instructions, including fuse write and flash (2026-12-24: `Build Instructions - Mk2 Barrel-Jack.md`)
 
 ## @user items
 - [x] MFRC522 module: piggybacks on J2 pins behind the shell face (2026-12-25 answer). Goes on the board bottom side; see build instructions section 3
@@ -39,11 +39,11 @@ Subagents and both Windows and WSL2 are fine. Hardware may change on and off the
 - [ ] LED strip pad order, and confirm red lands on the R end of J6/J10 (build instructions section 4)
 - [ ] How many boards, and the date they are needed
 - [ ] KiCad GUI only if autorouting leaves nets unfinished; look over the routing either way
-- [x] Ornament mounting: the 4.2mm holes are not needed (2026-12-24, by voice); MH1-MH3 removed from Rev2
+- [x] Ornament mounting: the 4.2mm holes are not needed (2026-12-24, by voice); MH1-MH3 removed from Mk2
 - [ ] Review 3D view and JLCPCB placement preview, place the order
 
 ## Known risk
-Rev2 is unbuilt: new MCU package, new connectors, much smaller outline. A fault would show up only after boards arrive.
+Mk2 is unbuilt: new MCU package, new connectors, much smaller outline. A fault would show up only after boards arrive.
 
 ## @user answers 2026-12-25
 - RFID module sits on the back of the ornament shell's front face; our board piggybacks on it, held by the module's own header pins. Clearance to be checked (which board side faces the module) before ordering.
@@ -51,7 +51,7 @@ Rev2 is unbuilt: new MCU package, new connectors, much smaller outline. A fault 
 - DONE 2026-12-25: pigtails are 1.25mm friction-fit MX1.25 / PicoBlade, so J6/J10/J11 are now Molex PicoBlade 53398 (C293633, C17617036, C122410, genuine, in stock at JLCPCB that day). 0 unconnected, DRC 12 footprint-library warnings, ERC 135 (134 off-grid + 1 label). Unverified: CPL rotations for the three, which plug edge is circuit 1.
 
 ## Overnight loop (2026-12-25)
-Speaker goes into Rev2 itself. Last no-speaker version: commit 7d2d099.
+Speaker goes into Mk2 itself. Last no-speaker version: commit 7d2d099.
 - [x] @claude 1. Check PicoBlade swap (DRC 0 unconnected, 12 library warnings, pushed)
 - [x] @claude 2. Pick sound chip (2026-12-25: Waytronic WT2003H4-16S-A21, JLCPCB C55213603, 203 in stock, $1.10. Audio goes in its internal flash over USB; built-in 0.5W amp. Details in Speaker Add-on.md)
 - [x] @claude 3. Add speaker circuit, route, DRC (2026-12-25: board now 37x39.5mm, grown upward; existing parts and copper unmoved. 0 unconnected, 0 parity, DRC 12 library + 2 silk-at-edge warnings at J14, ERC 135 as before. Fab files regenerated by `scripts/export_fab.py`. For steps 4 to 7: J11 and J13 are the same connector, a switch in J13 would short the amp; J14 pegs and J15 leads protrude on the reader side; J14 CPL position and rotation unseen in JLC preview; play command `7E 05 9D 00 01 A3 EF` on PD1 at 9600)
@@ -61,13 +61,13 @@ Speaker goes into Rev2 itself. Last no-speaker version: commit 7d2d099.
   - Audio VCC is near its limit on a high adapter (5.25V in gives about 5.0V at the chip; max 5.0 to 5.2V). Meter the adapter
   - Inherited from Rev1, not changed: 5V logic drives the 3.3V reader inputs; reflashing with the reader soldered on may fail (SPI shared); brown-out detect is off
   - Size: 37x25 is not reachable without parts on the bottom (where the reader sits). Dropping U4 and J15 and re-laying the top might gain a few mm; not done
-- [x] @claude 5. Verify BOM, regenerate fab files (2026-12-25: all 21 BOM lines exist, in stock, package matches; U3 lowest at 203; table in Rev2 README. BOM/CPL/board agree. Rotations unverified except Q1, J9: list in build instructions section 1. EasyEDA footprints not compared, site refused)
+- [x] @claude 5. Verify BOM, regenerate fab files (2026-12-25: all 21 BOM lines exist, in stock, package matches; U3 lowest at 203; table in Mk2 README. BOM/CPL/board agree. Rotations unverified except Q1, J9: list in build instructions section 1. EasyEDA footprints not compared, site refused)
 - [x] @claude 6. Mechanical check, fix silk (2026-12-25: silk now "READER THIS SIDE", DRC unchanged, Gerbers and renders regenerated. Build instructions 3a/3b: reader overhangs 23mm right, 7mm bottom; set about 5mm gap; antenna overlaps our board over about 38% of the loop; options listed, no re-layout. From a generic module drawing: measure yours)
 - [x] @claude 7. Firmware chime and build instructions (2026-12-25: chime on tap and switch, 9D command at 115200 then 9600, debug prints off; compiles 12040 bytes/39%, untested on hardware. Build instructions 2a covers audio loading; section 5 the sound checks and adapter limit 5.2V)
 
 ## 2026-12-25 status
 
-- @user: initial demand for the big order is covered by ordering the old (rev1) board. Rev2 is no longer the urgent order.
+- @user: initial demand for the big order is covered by ordering the old (rev1) board. Mk2 is no longer the urgent order.
 - @user: next step is checking the speaker fit when the speakers arrive.
 - [x] @claude - Compare new-part footprints pad by pad with maker drawings (2026-12-25: no clear error, board unchanged. PicoBlade J6/J10/J13 NOT verified. Per part below)
 
@@ -89,12 +89,12 @@ Maker datasheets, most as hosted by LCSC, against the pads in the .kicad_pcb. "V
 
 ## Adversarial review 2026-12-25
 - [x] @claude - Firmware fixes (commit 7d3f028)
-- [x] @claude - Board fixes: ground, power copper, fuse, silicon diodes, level dividers, protection; re-routed by `scripts/route_board.py`, now 40x39.5mm. Findings and disposition: `Audits/2026-12-25 Rev2 adversarial review.md`
+- [x] @claude - Board fixes: ground, power copper, fuse, silicon diodes, level dividers, protection; re-routed by `scripts/route_board.py`, now 40x39.5mm. Findings and disposition: `Audits/2026-12-25 Mk2 adversarial review.md`
 - [x] @claude - Documentation fixes
 - [ ] @user - Placement preview (new: D2, D3, D4, U5, F1), then bare-board test before soldering the reader
 - [x] @claude - Round 2 review cleanup (no Critical/Major): J8 top silk, fuse test and switch test in build instructions
 
-## Later revision idea: one USB-C port for code and chime (reviewed 2026-12-25, not for Rev2)
+## Later revision idea: one USB-C port for code and chime (reviewed 2026-12-25, not for Mk2)
 
 Needs a USB serial chip (CH340C type), a USB hub or a data-line selector, USB power to the ATmega, a bootloader (one ISP touch per new board still required) and a new review and test batch. PD1 (TX) is shared with the sound chip. Only worth it if finished units need reflashing often.
 
@@ -110,7 +110,7 @@ Needs a USB serial chip (CH340C type), a USB hub or a data-line selector, USB po
 - J14: vertical USB-C, so the chime can be loaded with the board installed.
 - J2: center the reader pin row on the board along the row's axis (now 7.25mm off toward the bottom edge in board_top view). @user to confirm that is the axis meant.
 - Silk: remove the "Front" / "Right" texts.
-- Do not order the current Rev2 files.
+- Do not order the current Mk2 files.
 
 ## Reader-outline redesign: stopped, does not fit (2026-12-25)
 
@@ -123,7 +123,7 @@ Requested batch: board = reader outline (39.12x60), antenna area left empty, ver
 - Ready to use: `MagicBand.pretty/USB_C_Receptacle_SHOUHAN_TYPE-C-16PLT-H6.5_Vertical.kicad_mod` (C3151748, 47k in JLCPCB stock that day). Maker recommends a 0.8mm board; on 1.6mm the shell pins do not come through.
 - J2 at reader coordinates: row y=-28.14, pin 1 x=-9.69 (2.54mm pitch centred on the model's row; the model is drawn at 2.50mm, check the real module).
 
-Coordinator check 2026-12-25: rev1 (40x40, proven working, B.Cu ground pour) reaches reader y about +7.9, slightly more than current Rev2 (+6.9). So that much antenna overlap is known to work. Options for @user: (A) D-shaped board extending past the header end, no overlap; (B, recommended) reader width 39.1mm by about 40mm, same overlap as rev1, header centred (parts fit not yet proven with 4 clearance holes); full reader outline is ruled out.
+Coordinator check 2026-12-25: rev1 (40x40, proven working, B.Cu ground pour) reaches reader y about +7.9, slightly more than current Mk2 (+6.9). So that much antenna overlap is known to work. Options for @user: (A) D-shaped board extending past the header end, no overlap; (B, recommended) reader width 39.1mm by about 40mm, same overlap as rev1, header centred (parts fit not yet proven with 4 clearance holes); full reader outline is ruled out.
 
 ## 2026-12-25 shell optimization notes
 
@@ -151,3 +151,4 @@ Coordinator check 2026-12-25: rev1 (40x40, proven working, B.Cu ground pour) rea
 - [ ] @user - Before ordering: measure the reader (build instructions section 0), check the JLCPCB placement preview, check the RF module fits
 - [ ] @user - Meter the XH cable before powering the LED board
 
+- 2026-12-26 @user: boards are named by Mk, not Rev (main board Mk2, LED ring Mk1; the old board is Mk1). Stake cutouts removed: the reader is heat-staked before this board is fitted, so no tool clearance is needed. Older notes that mention stake clearances are superseded.

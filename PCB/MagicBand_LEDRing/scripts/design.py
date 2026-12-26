@@ -562,7 +562,7 @@ d1, d39 = parts[0], parts[38]
 text("OUT0 >", d1["x"] + 1.5, d1["y"] - 3.0, 1.0)
 text("MSE0 >", d39["x"] + 1.0, d39["y"] + 3.2, 1.0)
 text("MAGICBAND LED", -18, -30, 1.0, 45, 16)
-text("RING REV A", 18, -30, 1.0, -45, 16)
+text("RING Mk1", 18, -30, 1.0, -45, 16)
 text("REVERSED XH CABLE", 17, 29, 1.0, 0, 12)
 
 json.dump(dict(parts=parts, vias=[(n, round(float(x), 4), round(float(y), 4)) for n, x, y in vias],

@@ -1,4 +1,4 @@
-# LED ring board (Rev A, not yet built)
+# LED ring board (Mk1, not yet built)
 
 One board between the shell's outer circle and the mouse outline: 38 side-emitting LEDs facing out, 34 facing into the cutout, one XH 4-pin plug at 12 o'clock. Replaces the LED Host part and both strips. 0.8 mm, 2 layers, all parts on top, no copper pours.
 
