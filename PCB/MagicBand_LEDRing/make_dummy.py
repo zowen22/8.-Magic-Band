@@ -19,7 +19,7 @@ def rect(c,t):  # 4 long along t, 2 deep
 outer=[]
 rc=np.sqrt(R**2-4)-1
 for i in range(38):
-    a=2*np.pi*(i+0.5)/38;u=np.array([np.cos(a),np.sin(a)]);outer.append(rect(C+rc*u,np.array([-u[1],u[0]])))
+    a=2*np.pi*i/38;u=np.array([np.cos(a),np.sin(a)]);outer.append(rect(C+rc*u,np.array([-u[1],u[0]])))
 path=cut.buffer(1.0).exterior;L=path.length;inner=[];moved=0
 for i in range(34):
     best=None
@@ -39,16 +39,24 @@ leds=outer+inner
 ov=[(i,j) for i in range(len(leds)) for j in range(i) if leds[i].intersection(leds[j]).area>0.01]
 pinA=np.array([153.51,121.84]);pins=[pinA]
 allled=shapely.union_all(leds)
-free=board.difference(allled.buffer(0.4)).buffer(-0.2)
-xs=np.arange(88,168,0.25);X,Y=np.meshgrid(xs,xs);pts=shapely.points(X.ravel(),Y.ravel())
-free_b=board.buffer(-2.2).difference(allled.buffer(1.6))  # 3.1 hole plus stake head
-cand=np.c_[X.ravel(),Y.ravel()][shapely.contains(free_b,pts)]
-print("stake candidates",len(cand))
-while len(pins)<4 and len(cand):
-    d=np.min([np.linalg.norm(cand-p,axis=1) for p in pins],axis=0);k=d.argmax()
-    if d[k]<15: break
-    pins.append(cand[k])
-pins=[np.array([128.0,p[1]]) if p[1]-128>30 else p for p in pins]
+def clear(c):  # worst gap from a stake head (4.6 dia) to LEDs, board edge, existing pin
+    pt=Point(c)
+    return min(pt.distance(allled)-2.3, pt.distance(board.exterior)-2.3, min(pt.distance(Point(q)) for q in [pinA])-4.6,
+               *[pt.distance(h) for h in board.interiors]) if board.contains(pt) else -9
+def best_on(cands,key):
+    ok=[c for c in cands if key(c)[0]>=0.3]
+    return max(ok,key=lambda c:key(c)[1]) if ok else None
+top=best_on([C+[0,y] for y in np.arange(30,39,0.05)],lambda c:(clear(c),np.linalg.norm(c-C)))
+bot=best_on([C-[0,y] for y in np.arange(26,39,0.05)],lambda c:(clear(c),clear(c)))
+pairs=[(x,y) for x in np.arange(20,39,0.1) for y in np.arange(-12,12.01,0.25)]
+m=lambda q:min(clear(C+[q[0],q[1]]),clear(C+[-q[0],q[1]]))
+good=[q for q in pairs if m(q)>=0.5]
+print("pair options",len(good),"best gap",round(max(map(m,pairs)),2))
+lvl=min(good,key=lambda q:(abs(q[1]),-m(q))) if good else max(pairs,key=m)
+left,right=C+[-lvl[0],lvl[1]],C+[lvl[0],lvl[1]]
+for n,q in (("top",top),("bottom",bot),("left",left),("right",right)):
+    print(n,None if q is None else np.round(q-C,2).tolist(),None if q is None else "gap %.2f"%clear(q))
+pins=[pinA]+[q for q in (top,bot,left,right) if q is not None]
 holes=shapely.union_all([Point(p).buffer(1.55,quad_segs=24) for p in pins])
 b=board.difference(holes)
 def extr(poly,z,h):
