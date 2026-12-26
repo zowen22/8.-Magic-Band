@@ -13,12 +13,13 @@ import pcbnew
 BOARD = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "MagicBand_BarrelJack.kicad_pcb")
 R, END, PAIR = 0.05, 2.0, 1.5
 CHECKS = [  # net, from, to, required width mm
-    *[("GND", "J8.2", t, 1.0) for t in ("U1.3", "U1.5", "U1.21", "U2.1", "J3.3", "J2.6", "C9.2", "D1.2", "J6.2", "J10.2")],
+    *[("GND", "J8.2", t, w) for t, w in (("J6.4", 1.0), ("C9.2", 1.0), ("D1.2", 0.8), ("U2.1", 0.6), ("J3.3", 0.8),
+                                        ("J2.6", 0.8), ("U1.3", 0.4), ("U1.5", 0.4), ("U1.21", 0.4))],
     ("PWR_RAW", "J8.1", "F1.1", 1.5),
     ("PWR_FUSED", "F1.2", "Q1.3", 1.5),
     ("+5V", "Q1.2", "C9.1", 1.0),
-    # short necks at the SOT-23 and PicoBlade pads are narrower than the 1.5mm trunk
-    ("+5V", "Q1.2", "J6.1", 0.7), ("+5V", "Q1.2", "J10.1", 0.9), ("+5V", "Q1.2", "D1.1", 0.75),
+    # short necks at the SOT-23 and XH pads are narrower than the trunk
+    ("+5V", "Q1.2", "J6.1", 1.0), ("+5V", "Q1.2", "D1.1", 0.75),
 ]
 m = pcbnew.ToMM
 L = [pcbnew.F_Cu, pcbnew.B_Cu]
@@ -213,4 +214,32 @@ thin = [(t.GetNetname(), pt(t.GetStart())) for t in b.GetTracks()
         if t.GetClass() != "PCB_VIA" and t.GetNetname() in ("GND", "+5V") and m(t.GetWidth()) < 0.399]
 bad += bool(thin)
 print(f"{'FAIL' if thin else 'ok  '} GND/+5V segments under 0.4 mm: {len(thin)}")
+
+# The reader antenna lies right of x = 18 mm (board-local). Report ground copper (both layers projected, so this
+# errs on the large side) that closes a ring round board area there.
+G = [bytearray(W * H) for _ in (0, 1)]
+g0, g1 = build("GND")[0]
+both = bytearray(x | y for x, y in zip(g0, g1))
+seen = bytearray(W * H)
+rings = []
+for start in range(W * H):
+    if both[start] or seen[start]:
+        continue
+    stack, cells_, open_ = [start], [], False
+    seen[start] = 1
+    while stack:
+        i = stack.pop()
+        cells_.append(i)
+        x, y = i % W, i // W
+        if x in (0, W - 1) or y in (0, H - 1):
+            open_ = True
+        for j in (i - 1 if x else -1, i + 1 if x < W - 1 else -1, i - W, i + W):
+            if 0 <= j < W * H and not seen[j] and not both[j]:
+                seen[j] = 1
+                stack.append(j)
+    if not open_:
+        area = sum(1 for i in cells_ if (i % W) * R > 18.0) * R * R
+        if area > 3:
+            rings.append(round(area, 1))
+print("info: antenna-area mm2 enclosed by ground copper:", sorted(rings, reverse=True)[:10] or "none above 3 mm2")
 sys.exit(1 if bad else 0)

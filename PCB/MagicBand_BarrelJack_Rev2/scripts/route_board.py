@@ -1,5 +1,6 @@
 """Routes the whole board: two-layer grid router with rip-up and reroute (PathFinder style), per-connection
-widths with neck-down only at pads, GND pours on both layers, GND vias at every SMD ground pad and stitching.
+widths with neck-down only at pads. GND pours on both layers ONLY left of POUR_X (the reader antenna lies under
+the rest); right of it ground is a tree of tracks that enters the pour once, so it forms no loop round the antenna.
 Run with KiCad's python; removes all existing tracks and copper pours first. Then refill zones with
 `kicad-cli pcb drc --refill-zones --save-board` and check with check_power.py."""
 import heapq
@@ -10,7 +11,9 @@ import sys
 import pcbnew
 
 BOARD = sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent.parent / "MagicBand_BarrelJack.kicad_pcb")
-SEED = int(sys.argv[2]) if len(sys.argv) > 2 else 5
+SEED = int(sys.argv[2]) if len(sys.argv) > 2 else 6
+POUR_X = 18.0       # board-local mm from the left edge: pour ends here
+VIA_X = 17.0        # SMD ground pads left of this get a via into the pour, the rest are tracked
 STEP, CLEAR, EDGE, VIA, DRILL = 0.125, 0.2, 0.5, 0.6, 0.3
 NECK = 1.8          # radius round a pad inside which a wide track may narrow to fit it
 m, MM = pcbnew.ToMM, pcbnew.FromMM
@@ -26,7 +29,7 @@ for z in zones:
 keepouts = []
 for z in b.Zones():
     r = z.GetBoundingBox()
-    keepouts.append((m(r.GetLeft()), m(r.GetTop()), m(r.GetRight()), m(r.GetBottom())))
+    keepouts.append((m(r.GetLeft()) - 0.03, m(r.GetTop()) - 0.03, m(r.GetRight()) + 0.03, m(r.GetBottom()) + 0.03))
 corners = [p for d in b.GetDrawings() if d.GetLayer() == pcbnew.Edge_Cuts for p in (d.GetStart(), d.GetEnd())]
 X0, Y0 = m(min(p.x for p in corners)), m(min(p.y for p in corners))
 X1, Y1 = m(max(p.x for p in corners)), m(max(p.y for p in corners))
@@ -47,17 +50,17 @@ def sig(name, *pads, w=0.2):
 
 net_job("PWR_RAW", ("J8", "1", 1.8, 1.6), ("F1", "1", 1.8, 1.6))
 net_job("PWR_FUSED", ("F1", "2", 1.8, 1.6), ("Q1", "3", 1.8, 0.7))
-net_job("+5V", ("Q1", "2", 1.5, 0.7), ("C9", "1", 1.5, 1.2), ("J6", "1", 1.5, 0.8), ("J10", "1", 1.5, 0.8),
-        ("D1", "1", 1.0, 1.0), ("D2", "2", 1.0, 0.8), ("C5", "1", 0.8, 0.8), ("U2", "3", 0.8, 0.6),
-        ("C6", "1", 0.8, 0.8), ("C4", "1", 0.8, 0.8), ("U1", "18", 0.5, 0.4), ("C3", "1", 0.6, 0.6),
-        ("U1", "4", 0.5, 0.4), ("U1", "6", 0.5, 0.4), ("R1", "1", 0.5, 0.5), ("J9", "2", 0.5, 0.5))
+net_job("+5V", ("Q1", "2", 1.5, 0.7), ("C9", "1", 1.5, 1.2), ("J6", "1", 1.8, 1.0), ("D1", "1", 1.0, 1.0),
+        ("D2", "2", 1.0, 0.8), ("C6", "1", 0.8, 0.8), ("C5", "1", 0.8, 0.8), ("U2", "3", 0.8, 0.6),
+        ("C4", "1", 0.8, 0.8), ("U1", "18", 0.5, 0.4), ("C3", "1", 0.6, 0.6), ("U1", "4", 0.5, 0.4),
+        ("U1", "6", 0.5, 0.4), ("R1", "1", 0.5, 0.5), ("J9", "2", 0.5, 0.5))
 sig("+3V3", "U2.2", "C7.1", "J2.8", "J3.2", "R15.2", w=0.5)
 sig("SPK_P", "U3.13", "J13.1", "J15.1", w=0.5)
 sig("SPK_N", "U3.14", "J13.2", "J15.2", w=0.5)
 net_job("SND_VCC", ("U3", "11", 0.8, 0.5), ("C11", "1", 0.8, 0.8), ("C10", "1", 0.8, 0.8), ("D2", "1", 0.8, 0.8),
         ("D3", "1", 0.8, 0.8))
 sig("SND_3V3", "U3.10", "C12.1", "C13.1", "U4.8", "U4.7", "U4.3", w=0.4)
-net_job("VBUS", ("J14", "A4", 0.5, 0.4), ("J14", "A9", 0.5, 0.4), ("U5", "5", 0.5, 0.4), ("R21", "1", 0.5, 0.5))
+net_job("VBUS", ("J14", "A4", 0.5, 0.3), ("J14", "A9", 0.5, 0.3), ("J14", "B4", 0.5, 0.3), ("J14", "B9", 0.5, 0.3), ("U5", "5", 0.5, 0.4), ("R21", "1", 0.5, 0.5))
 sig("VBUS_F", "R21.2", "D3.2", w=0.5)
 sig("USB_DM", "J14.A7", "J14.B7", "U5.1", "U5.6", "U3.4")
 sig("USB_DP", "J14.A6", "J14.B6", "U5.3", "U5.4", "U3.5")
@@ -82,30 +85,36 @@ for name, terms in P.items():
     listed = {where((r, p)) for r, p, _, _ in terms}
     assert listed == {where(x) for x in pads_by_net[name]}, (name, pads_by_net[name])
 
-# Ground does not rely on the pours alone: a wide tree from the power-in pin to every part that matters.
-net_job("GND", ("J8", "2", 1.0, 1.0), ("C9", "2", 1.0, 1.0), ("D1", "2", 1.0, 1.0), ("J6", "2", 1.0, 0.7),
-        ("J10", "2", 1.0, 0.7), ("U2", "1", 1.0, 0.6), ("J3", "3", 1.0, 1.0), ("J2", "6", 1.0, 1.0),
-        ("U1", "21", 1.0, 0.4), ("U1", "3", 1.0, 0.4), ("U1", "5", 1.0, 0.4), ("U5", "2", 0.6, 0.4), ("R5", "2", 0.4, 0.4))
+# Ground: pads well inside the pour area get their own via; every other ground pad is on one tree of tracks.
+def local_x(p):
+    return m(p.GetPosition().x) - X0
 
-# GND: a short stub from each SMD pad to its own via(s); the pours do the rest
-BIG = {("C9", "2"): 2, ("D1", "2"): 2, ("J6", "2"): 2, ("J10", "2"): 3, ("U2", "1"): 2, ("C6", "2"): 2, ("U5", "2"): 1}
-GNDJOBS = []
-seen_pos = set()
+
+pads_of = {}           # (ref, key) -> pad; same-numbered pads (USB shell legs) get separate keys
 for f in b.GetFootprints():
     for p in f.Pads():
-        if p.GetNetname() == "GND" and not p.HasHole():
-            key = (f.GetReference(), p.GetNumber())
-            where_ = (round(m(p.GetPosition().x), 2), round(m(p.GetPosition().y), 2))
-            if where_ in seen_pos:
-                continue
-            seen_pos.add(where_)
-            if key[0] == "U1":
-                w, n = 0.4, 0.4
-            elif key in BIG:
-                w, n = 1.0, 0.6
-            else:
-                w, n = 0.5, 0.4
-            GNDJOBS.append((*key, w, n, BIG.get(key, 1)))
+        if p.GetNetname() == "GND":
+            key, i = p.GetNumber(), 0
+            while (f.GetReference(), key) in pads_of:
+                i += 1
+                key = f"{p.GetNumber()}#{i}"
+            pads_of[f.GetReference(), key] = p
+TREE_W = {"J8": (1.8, 1.6), "J6": (1.8, 1.0), "C9": (1.5, 1.0), "D1": (1.0, 0.8), "U2": (0.8, 0.6),
+          "J3": (0.8, 0.8), "J9": (0.5, 0.5), "J14": (0.4, 0.4), "U1": (0.8, 0.4), "U5": (0.5, 0.4)}
+tree = [k for k, p in pads_of.items() if local_x(p) >= VIA_X]
+first = [("J8", "2"), ("J6", "4"), ("C9", "2"), ("D1", "2")]
+rest = sorted((k for k in tree if k not in first), key=lambda k: math.dist(
+    (m(pads_of[k].GetPosition().x), m(pads_of[k].GetPosition().y)),
+    (m(pads_of["J8", "2"].GetPosition().x), m(pads_of["J8", "2"].GetPosition().y))))
+terms = [(r, n, *TREE_W.get(r, (0.5, 0.4))) for r, n in first + rest]
+net_job("GND", *terms, ("J2", "6", 1.0, 1.0))    # last: the one place the tree meets the pour
+
+BIG = {("U2", "1"): 2, ("C6", "2"): 2, ("U1", "21"): 2}
+GNDJOBS = []
+for (ref, num), p in pads_of.items():
+    if not p.HasHole() and local_x(p) < VIA_X:
+        w, n = (0.4, 0.4) if ref == "U1" else (1.0, 0.6) if (ref, num) in BIG else (0.5, 0.4)
+        GNDJOBS.append((ref, num, w, n, BIG.get((ref, num), 1)))
 
 PAIRED = {"GND", "+5V", "PWR_RAW", "PWR_FUSED"}  # their wide layer changes use two vias
 PAIR_FROM = 0.8                                     # track width from which that applies
@@ -163,7 +172,7 @@ for f in b.GetFootprints():
         npth = p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH
         lay = (F, B) if th else (F,)
         margin = 0.012 if min(r[2] - r[0], r[3] - r[1]) > 0.75 else 0.0  # diagonals pass corners closer than their ends
-        obst.append((r, -1 if npth else CODE.get(p.GetNetname(), -1), lay, 0.25 if npth else CLEAR + margin))
+        obst.append((r, -1 if npth else CODE.get(p.GetNetname(), -1), lay, 0.53 if npth else CLEAR + margin))
         c = (m(p.GetPosition().x), m(p.GetPosition().y))
         if th:
             d = p.GetDrillSize()
@@ -172,6 +181,10 @@ for f in b.GetFootprints():
             smd.append(r)
         if not npth:
             padinfo.setdefault((f.GetReference(), p.GetNumber()), []).append((r, c, lay))
+for k, p in pads_of.items():
+    bb = p.GetBoundingBox()
+    padinfo[k] = [((m(bb.GetLeft()), m(bb.GetTop()), m(bb.GetRight()), m(bb.GetBottom())),
+                   (m(p.GetPosition().x), m(p.GetPosition().y)), (F, B) if p.HasHole() else (F,))]
 
 own = {}               # width -> [layer][cell]: 0 free, net code: only that net, -1 nobody
 for w in WIDTHS:
@@ -431,7 +444,8 @@ def route_net(name, pres):
     for ref, num, w, nk in terms[1:]:
         sources = pad_states(ref, num)
         goals = {s for s, gw in tree.items() if gw >= w - 1e-9} or set(tree)
-        necks = neck_map(done + [(ref, num, nk)], w)
+        # ground has many terminals: letting it neck at all of them would thin the whole tree
+        necks = neck_map(([] if name == "GND" else done) + [(ref, num, nk)], w)
         paired = name in PAIRED and w >= PAIR_FROM
         path = search(code, sources, goals, w, necks, False, pres, ownholes, paired)
         nv = len(rt.vias)
@@ -676,7 +690,7 @@ stitched = 0
 y = Y0 + 1.0
 while y < Y1 - 0.9:
     x = X0 + 1.0
-    while x < X1 - 0.9:
+    while x < X0 + POUR_X - 0.5:
         k = round((y - Y0) / STEP) * NX + round((x - X0) / STEP)
         p = xy(k)
         if (not no_via[k] and own[1.0][F][k] in (0, code) and own[1.0][B][k] in (0, code) and not cnt[VIA][F][k]
@@ -692,7 +706,7 @@ for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
     z.SetNet(gnd)
     ol = z.Outline()
     ol.NewOutline()
-    for p in ((X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1)):
+    for p in ((X0, Y0), (X0 + POUR_X, Y0), (X0 + POUR_X, Y1), (X0, Y1)):
         ol.Append(MM(p[0]), MM(p[1]))
     z.SetLocalClearance(MM(0.2))
     z.SetMinThickness(MM(0.25))
@@ -701,12 +715,6 @@ for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
     z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
     z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
     b.Add(z)
-# the ground pads of the USB socket join the pour solidly (two thermal spokes do not fit)
-for f in b.GetFootprints():
-    if f.GetReference() == "J14":
-        for p in f.Pads():
-            if p.GetNetname() == "GND":
-                p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 # drop stitching vias that landed where a pour cannot reach, or in a pour fragment that nothing grounds
 pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 pieces = []
