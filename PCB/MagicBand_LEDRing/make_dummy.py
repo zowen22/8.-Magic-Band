@@ -88,7 +88,7 @@ u=np.array([np.cos(best[2]),np.sin(best[2])])
 jp=[best[1]+u*2.54*k for k in (-1.5,-0.5,0.5,1.5)]
 b=b.difference(shapely.union_all([Point(p).buffer(0.5,quad_segs=12) for p in jp]))
 print("backup holes rel axis",[np.round(p-C,2).tolist() for p in jp])
-parts=extr(b,2.0,0.8)+[m for r in leds for m in extr(r,2.75,1.75)]
+parts=extr(b,2.0,0.8)+[m for r in leds for m in extr(r,2.75,2.05)]
 if con is not None: parts+=extr(con,2.75,7.05)
 print("open parts",[i for i,m in enumerate(parts) if not m.is_watertight])
 mesh=trimesh.util.concatenate(parts)
