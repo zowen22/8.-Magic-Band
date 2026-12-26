@@ -62,7 +62,28 @@ def extr(poly,z,h):
         V,inv=np.unique(np.round(V,5),axis=0,return_inverse=True)
         m=trimesh.creation.extrude_triangulation(V,inv.reshape(-1,3),h);m.apply_translation([0,0,z]);out.append(m)
     return out
+# CONNECTOR: JST PH 4-pin (about 10 x 5 x 6 mm) clear of reader, LEDs and holes
+ang=np.radians(-75);M=np.array([[np.cos(ang),-np.sin(ang)],[np.sin(ang),np.cos(ang)]])
+reader=Polygon([C+M@np.array(q) for q in [(-19.56,-30),(19.56,-30),(19.56,30),(-19.56,30)]])
+def box(c,a,l,w):
+    u=np.array([np.cos(a),np.sin(a)]);n=np.array([-u[1],u[0]])
+    return Polygon([c+u*l/2+n*w/2,c-u*l/2+n*w/2,c-u*l/2-n*w/2,c+u*l/2-n*w/2])
+keep=shapely.union_all([allled.buffer(0.8),holes.buffer(1.5)])
+area=board.difference(keep).difference(reader.buffer(1.0))
+best=None
+for x in np.arange(92,164,0.5):
+    for y in np.arange(92,164,0.5):
+        c=np.array([x,y])
+        if not area.contains(Point(c)): continue
+        for a in np.radians(np.arange(0,180,15)):
+            r=box(c,a,10,5)
+            if area.contains(r):
+                m=min(r.distance(keep),3)+min(r.distance(reader),8)+min(r.distance(board.exterior),3)
+                if best is None or m>best[0]: best=(m,r,c,a)
+con=best[1] if best else None
+print("connector at rel axis",None if con is None else (np.round(best[2]-C,1).tolist(),round(np.degrees(best[3])),"gap to reader",round(con.distance(reader),1)))
 parts=extr(b,2.0,0.8)+[m for r in leds for m in extr(r,2.75,1.75)]
+if con is not None: parts+=extr(con,2.75,6.05)
 print("open parts",[i for i,m in enumerate(parts) if not m.is_watertight])
 mesh=trimesh.util.concatenate(parts)
 try:
@@ -78,6 +99,8 @@ for g in ([b] if b.geom_type=="Polygon" else b.geoms):
     ax.fill(*g.exterior.xy,color="#2e7d32")
     for h in g.interiors: ax.fill(*h.xy,color="white")
 for i,r in enumerate(leds): ax.fill(*r.exterior.xy,color="#ffb300" if i<38 else "#29b6f6")
+if con is not None: ax.fill(*con.exterior.xy,color="#e53935")
+ax.plot(*reader.exterior.xy,color="k",lw=1)
 ax.plot(*wall.exterior.xy,"k--",lw=.8);ax.add_patch(plt.Circle(C,Ri,fill=False,ls="--"))
-ax.set_aspect("equal");ax.axis("off");ax.set_title("LED board dummy, seen from inside the ornament\nyellow: 38 outer, blue: 34 mouse, dashed: clear walls")
+ax.set_aspect("equal");ax.axis("off");ax.set_title("LED board dummy, seen from inside the ornament\nyellow: 38 outer, blue: 34 mouse, red: plug, black box: reader, dashed: clear walls")
 plt.tight_layout();plt.savefig(OUT+"/LED_board_dummy.png",dpi=110)
