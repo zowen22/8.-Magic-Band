@@ -55,7 +55,7 @@ Colour order GRB, 12 mA per channel: about 2.6 A full white, 1.0 A at the firmwa
 
 - [x] 1. Independent check (2026-12-26): DRC with parity and ERC rerun, 0 findings; verify.py passes; separate pcbnew script confirms both data chains, 5V/GND pins on all 72 LEDs, plug and backup nets, nothing on the bottom, no zones; top render matches the dummy. Note: verify.py's copper-loop test ignores loops under 3 mm2.
 - [x] 2. Footprint and facing (2026-12-26): read the datasheet page myself. Pin 1..4 drawing is the lead (mounting) face with the lens up, so seen from above pin 1 is at the right with the lens up, as built; pad positions match the lead dimensions within 0.1 mm. All outer lenses face out (scripted); mouse lenses face the cutout (render). Plug pins mirror the main board for the reversed cable. No changes. Still open for @user: CPL rotations in the JLCPCB preview (lens away from the pads), and metering the cable.
-- [ ] 3. Antenna
+- [x] 3. Antenna (2026-12-26): drew 5V and GND copper plus all capacitors (near-shorts at 13.56 MHz) on a 0.1 mm grid: none of four test points over the antenna is enclosed, so there is no shorted turn around it. No pours. Data traces are not power loops. Copper this close to the antenna can still cost range: only a test on a built board will tell.
 - [ ] 4. Power, capacitors, data, thermal
 - [ ] 5. Manufacturability
 - [ ] 6. Mechanical fit
