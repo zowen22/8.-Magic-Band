@@ -11,78 +11,75 @@ for ref in ("J3", "J12"):
 PIN = lambda ref, n: ((pcbnew.ToMM(fp(ref).FindPadByNumber(n).GetPosition().x) - OX),
                       (pcbnew.ToMM(fp(ref).FindPadByNumber(n).GetPosition().y) - OY))
 
+# all text is horizontal, 0.8 mm (edge markers 1.0), aligned in columns and rows
+
 # edge markers, both sides, same physical edges
 for side in (F, Bk):
-    text("TOP", 21.6, 1.3, side, 1.0)
-    text("BOTTOM", 54.6, 37.6, side, 1.0)
-    text("LEFT", 1.2, 4.6, side, 1.0, 90)
-    text("RIGHT", 58.8, 34.0, side, 1.0, 90)
+    text("TOP", 21.6, 1.4, side, 1.0)
+    text("BOTTOM", 55.0, 37.5, side, 1.0)
+    text("LEFT", 3.0, 3.0, side, 1.0)
+    text("RIGHT", 56.8, 32.5, side, 1.0)
 
 # J2 reader header (soldered from the top side, so both sides carry the names)
 names = ("SDA", "SCK", "MOSI", "MISO", "NC", "GND", "RST", "3V3")
-for i, n in enumerate(names):
-    y = PIN("J2", str(i + 1))[1]
-    text(n, 5.1, y, F)
-    text(n, 5.1, y, Bk)
-text("J2 RFID", 4.7, 6.4, F)
-text("J2 RFID", 4.7, 6.4, Bk)
+for side in (F, Bk):
+    for i, n in enumerate(names):
+        text(n, 3.45, PIN("J2", str(i + 1))[1], side, just="L")
+    text("J2 RFID", 1.0, 6.6, side, just="L")
 
 # J11 switch holes
-text("J11 SW", 4.4, 29.9, F)
-text("SW", 2.2, 34.0, F)
-text("GND", 5.7, 34.0, F)
-text("J11 SWITCH", 4.9, 29.9, Bk)
-text("SW", 2.2, 34.0, Bk)
-text("GND", 5.7, 34.0, Bk)
+for side, title in ((F, "J11 SW"), (Bk, "J11 SWITCH")):
+    text(title, 1.0, 29.72, side, just="L")
+    text("SW", PIN("J11", "1")[0], 33.95, side)
+    text("GND", PIN("J11", "2")[0], 33.95, side)
 # J12 spare holes
-for n, s in (("1", "D7"), ("2", "D10"), ("3", "RX"), ("4", "TX")):
-    x = PIN("J12", n)[0]
-    text(s, x, 35.45, F, 0.8)
-    text(s, x, 35.45, Bk, 0.8)
-text("J12", 11.9, 37.0, F, 0.8, 90)
-text("J12", 11.9, 37.0, Bk, 0.8, 90)
+for side in (F, Bk):
+    for n, s in (("1", "D7"), ("2", "D10"), ("3", "RX"), ("4", "TX")):
+        text(s, PIN("J12", n)[0], 35.3, side)
+    text("J12", 12.0, 37.0, side, just="L")
 
 # J9 ISP
-for y, s in ((28.9, "J9 ISP"), (30.3, "1 MISO 2 5V"), (31.7, "3 SCK 4 MOSI"), (33.1, "5 RST 6 GND")):
-    text(s, 14.6, y, F)
-    text(s, 14.6, y, Bk)
+for side, x, just in ((F, 9.3, "L"), (Bk, 17.7, "R")):    # left-aligned as read from either side
+    for y, s in ((29.05, "J9 ISP"), (30.57, "1 MISO 2 5V"), (32.09, "3 SCK 4 MOSI"), (33.61, "5 RST 6 GND")):
+        text(s, x, y, side, just=just)
 text("1", PIN("J9", "1")[0], 28.2, F)
 
 # J6 LED board plug
 for n, s in (("1", "5V"), ("2", "OUT"), ("3", "MSE"), ("4", "GND")):
-    text(s, PIN("J6", n)[0], 9.9, F)
-    text(s, PIN("J6", n)[0], 9.9, Bk)
-text("J6 LED", 21.9, 4.0, F)
-text("BOARD", 21.9, 5.4, F)
+    for side in (F, Bk):                         # narrow letters: the pins are 2.5 mm apart
+        text(s, PIN("J6", n)[0], 10.05, side, width=0.65)
+text("J6 LED", 21.9, 3.9, F)
+text("BOARD", 21.9, 5.5, F)
 text("J6 LED BOARD", 33.0, 11.8, Bk)
 
 # J8 power in: pin 1 = +5V
-text("+", 49.3, PIN("J8", "1")[1], F, 1.0)
-text("-", 49.3, PIN("J8", "2")[1], F, 1.0)
-text("J8 5V DC", 45.2, 9.75, F)
-text("+5V", 48.6, PIN("J8", "1")[1], Bk)
-text("GND", 48.6, PIN("J8", "2")[1], Bk)
-text("J8 5V DC ONLY", 45.0, 11.0, Bk)
+text("+", 48.75, PIN("J8", "1")[1], F, 1.0)
+text("-", 48.75, PIN("J8", "2")[1], F, 1.0)
+text("J8 5V", 45.6, 9.75, F)
+text("+5V", 46.4, PIN("J8", "1")[1], Bk, just="L")
+text("GND", 46.4, PIN("J8", "2")[1], Bk, just="L")
+text("J8 5V DC ONLY", 44.6, 11.0, Bk)
 
 # speaker
-text("J13 SPK", 54.0, 14.0, F)
-text("J15 SPKR", 52.7, 28.9, F)
-text("J13 SPEAKER 8R", 49.0, 16.0, Bk)
-text("J15 SPEAKER 8R", 50.0, 23.7, Bk)
+text("J13 SPK", 51.3, 13.1, F)
+text("J15 SPKR", 51.1, 29.0, F)
+text("J13 SPEAKER 8R", 53.0, 16.0, Bk, just="R")
+text("J15 SPEAKER 8R", 53.0, 23.7, Bk, just="R")
 
-# J3 RF transmitter module
+# J3 RF transmitter module: names in one column left of the pads
 for n, s in (("4", "EN"), ("1", "DATA"), ("2", "3V3"), ("3", "GND")):
     y = PIN("J3", n)[1]
-    text(s, 59.35, y, F, 0.8, 90)
-    text(s, 55.6, y, Bk, 0.8)
-text("ANT", 57.8, 10.3, F, 0.8)
-text("J3 RF", 57.8, 24.6, F, 0.8)
-text("J3 RF", 57.0, 24.6, Bk, 0.8)
-text("ANT", 57.8, 10.3, Bk, 0.8)
+    text(s, 56.75, y, F, just="R")
+    text(s, 56.75, y, Bk, just="R")
+for side in (F, Bk):
+    text("ANT", 57.8, 12.8, side)
+    text("J3 RF", 57.4, 24.4, side)
 
-text("J14 USB", 49.5, 35.0, F, 0.8, 90)
-text("J14 AUDIO LOAD", 43.6, 27.8, Bk)
-text("U4 OPT", 33.0, 25.4, F)
-text("MagicBand Mk2", 31.0, 28.0, F)
+text("J14 USB", 51.0, 35.25, F, just="L")
+text("J14 AUDIO LOAD", 43.6, 28.0, Bk)
+text("U4 OPT", 33.0, 23.4, F)
+text("MagicBand Mk2", 34.0, 27.8, F)
 text("READER THIS SIDE", 30.0, 20.0, Bk, 1.2)
 text("MagicBand Mk2", 30.0, 23.0, Bk, 1.0)
+
+art(here / "art" / "pirate_head.json", 49.6, 0.45, 0.955)

@@ -20,7 +20,7 @@ Directions below are as in `board_top.png`: **LEFT** is the reader header edge, 
 | Part | Must look like |
 |---|---|
 | **D1 (TVS, below J6)** | Cathode band to the **left**. Backwards is a dead short |
-| **D2 (right of J6, lower)** | Cathode band to the **left**. Backwards: no sound on adapter power |
+| **D2 (second row below J6)** | Cathode band to the **left**. Backwards: no sound on adapter power |
 | **D3 (left of U5)** | Cathode band to the **left**. Backwards: board power feeds the USB port |
 | **D4 (top left)** | Cathode band toward the **bottom**. Backwards: the reader is never selected |
 | **J6 (LED board plug)** | Four long pads toward the board centre, two solder tabs toward the top edge, all on their pads |

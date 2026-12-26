@@ -70,8 +70,8 @@ def box(local_x, local_y, w, h, z0, z1):
 
 
 # mated plugs (assumed envelopes, mm above the board top): where each footprint sits in redesign_pcb.py
-PLUGS = {"J6 XH-4 plug": box(33.0, 4.9, 12.4, 5.8, 4.0, 14.0), "J8 XH-2 plug": box(45.2, 4.9, 5.8, 7.4, 3.0, 13.0),
-         "J13 PicoBlade plug": box(52.3, 19.0, 4.0, 4.5, 2.0, 9.0), "J14 USB-C plug": box(43.625, 35.25, 12.5, 6.8, 6.5, 30.0)}
+PLUGS = {"J6 XH-4 plug": box(33.0, 4.9, 12.4, 5.8, 4.0, 14.0), "J8 XH-2 plug": box(44.6, 4.9, 5.8, 7.4, 3.0, 13.0),
+         "J13 PicoBlade plug": box(51.1, 19.0, 4.0, 4.5, 2.0, 9.0), "J14 USB-C plug": box(43.625, 35.25, 12.5, 6.8, 6.5, 30.0)}
 
 shell = [(n, trimesh.Trimesh(v, f, process=True)) for _, n, v, f in pickle.load(open(S + "/data/shell.pkl", "rb"))]
 reader = [(g, trimesh.Trimesh(reader_to_shell(v * 1000), f, process=True))

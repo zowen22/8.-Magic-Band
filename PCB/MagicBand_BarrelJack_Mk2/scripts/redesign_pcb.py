@@ -2,6 +2,7 @@
 Run with KiCad's python; it can be re-run (removes all copper, outline and silk text first).
 Follow with route_board.py. Coordinates below are board-local: x 0..60 (header end = LEFT), y 0..39.12.
 Reader (antenna module) coordinates map as  x = reader_y + 30,  y = reader_x + 19.56."""
+import json
 import math
 import pathlib
 import pcbnew
@@ -112,70 +113,64 @@ def mid(ref, x, y, rot=0):
 
 
 at("J2", 1.86, 9.87)                             # reader header row: the reader's own pin positions
-# level dividers and reader select, beside the header
+# level dividers and reader select: one column beside the header
 mid("D4", 8.2, 7.7, 90)
-mid("R15", 8.2, 11.8, 90)
-mid("R13", 8.2, 15.0, 90)
-mid("R11", 8.2, 18.1, 90)
-mid("R12", 8.2, 21.2, 90)
-mid("R10", 8.2, 24.3, 90)
-mid("R8", 8.2, 27.4, 90)
-mid("R9", 8.2, 30.5, 90)
-# MCU and crystal (pins 9-16 face the header, XTAL pins top left)
+for i, ref in enumerate(("R15", "R13", "R11", "R12", "R10", "R8", "R9")):
+    mid(ref, 8.2, 11.8 + 3.12 * i, 90)
+# row above the MCU: crystal load caps, LED1 and switch resistors (1.9 mm pitch)
+for i, ref in enumerate(("C1", "C2", "R16", "R17", "R20")):
+    mid(ref, 11.7 + 1.9 * i, 8.3, 90)
+# MCU and crystal (pins 9-16 face the header, XTAL pins top left); decoupling caps at their pins
 mid("U1", 16.0, 20.0, 270)
-mid("Y1", 12.7, 12.2)
-mid("C1", 10.4, 8.3, 90)
-mid("C2", 12.2, 8.3, 90)
-mid("R16", 14.2, 8.3, 90)
-mid("R17", 16.0, 8.3, 90)
-mid("C3", 16.6, 12.6, 90)
-mid("C4", 18.9, 27.0, 90)
-mid("C8", 20.8, 27.0, 90)
-mid("R1", 22.7, 19.0, 90)
+mid("Y1", 12.65, 12.2)
+mid("C3", 16.6, 12.2, 90)
+mid("C4", 14.0, 26.75, 90)
+mid("C8", 15.9, 26.75, 90)
+# resistors right of the MCU: two rows, same pitch
 mid("R19", 22.7, 14.4, 90)
-mid("R18", 24.5, 14.4, 90)
-mid("R20", 22.6, 9.5, 90)
-mid("R4", 24.5, 19.0, 90)
-mid("R5", 26.4, 19.0, 90)
+mid("R18", 24.6, 14.4, 90)
+mid("R1", 22.7, 19.0, 90)
+mid("R4", 24.6, 19.0, 90)
+mid("R5", 26.5, 19.0, 90)
 # 3.3 V regulator
-mid("U2", 25.6, 25.6)
-mid("C5", 22.6, 25.6, 90)
-mid("C6", 28.6, 25.6, 90)
-mid("C7", 24.0, 22.6, 180)
-# LED board plug at the top (12 o'clock, beside the LED board's own plug)
+mid("C7", 24.7, 22.6, 180)
+mid("C5", 22.15, 25.6, 90)
+mid("U2", 24.7, 25.6)
+mid("C6", 27.3, 25.6, 90)
+# plugs along the top: LED board (12 o'clock) and power in
 mid("J6", 33.0, 4.9)
-# power in: J8 top right, fuse, reverse protection, TVS, bulk
-mid("J8", 45.2, 4.9, 90)
-mid("F1", 46.6, 11.4)
-mid("Q1", 42.0, 12.0, 180)
-mid("R2", 42.0, 15.2, 180)
-mid("C9", 36.6, 11.7)
-mid("D1", 31.4, 11.7)
-# sound
-mid("U3", 43.6, 23.4, 90)
-mid("U4", 33.0, 21.6)
-mid("C13", 32.0, 17.9)
-mid("C12", 38.3, 17.6, 90)
-mid("D2", 35.0, 15.6)
-mid("C10", 44.5, 17.3, 90)
-mid("C11", 46.3, 17.3, 90)
-mid("J13", 52.3, 19.0, 90)
-mid("J15", 52.7, 26.4, 90)
-# USB
+mid("J8", 44.6, 4.9, 90)
+# power row: TVS, bulk, reverse protection, fuse
+mid("D1", 31.4, 12.0)
+mid("C9", 36.5, 12.0)
+mid("Q1", 41.6, 12.0, 180)
+mid("F1", 46.2, 12.0)
+# second row under it
+mid("D2", 35.0, 15.1)
+for i, (ref, rot) in enumerate((("R2", 180), ("R3", 180), ("R14", 0))):
+    mid(ref, 39.4 + 3.4 * i, 15.1, rot)
+# sound: caps in a row above U3 (C12 at pin 10, C11/C10 at pin 11), optional flash beside it
+mid("C10", 42.8, 17.6, 90)
+mid("C11", 44.5, 17.6, 90)
+mid("C12", 46.2, 17.6, 90)
+mid("C13", 35.6, 19.4)
+mid("U4", 32.8, 23.4)
+mid("U3", 42.75, 23.4, 90)
+mid("J13", 51.1, 19.0, 90)
+mid("J15", 51.1, 26.4, 90)
+# USB: connector, ESD array on its axis, CC resistors either side, D3 over R21
 at("J14", 43.625, 35.25)
-mid("U5", 43.625, 30.2, 90)
-mid("R6", 38.0, 36.0, 90)
-mid("R7", 49.0, 30.2, 90)
-mid("D3", 39.1, 29.2)
+mid("U5", 43.625, 30.15, 90)
+mid("R6", 37.3, 35.25, 90)
+mid("R7", 49.55, 35.25, 90)
+mid("D3", 37.3, 30.2)
 mid("R21", 37.3, 32.4)
 # RF transmitter on the right end; pin 1 = DATA, EN above it, antenna pin above that
 at("J3", 57.8, 17.0)
-mid("R14", 46.9, 14.3)
-mid("R3", 51.0, 12.2, 90)
 # hand-soldered holes along the bottom edge; J9 ISP
 mid("J12", 6.4, 37.0, 90)
 mid("J11", 4.0, 31.9, 90)
-mid("J9", 27.6, 33.9, 90)
+mid("J9", 26.8, 33.9, 90)
 
 
 # ---- outline (no stake cutouts: the reader is staked before this board goes on) ----
@@ -225,16 +220,47 @@ keepout("RF antenna pin", 57.8 - 2.0, 17.0 - 7.54, W, 17.0 - 3.94)
 
 
 # ---- silk ----
-def text(s, x, y, layer=pcbnew.F_SilkS, size=0.8, angle=0):
+def text(s, x, y, layer=pcbnew.F_SilkS, size=0.8, just=None, width=None):
+    """Horizontal silk text centred at (x, y); just "L"/"R": x is its left/right end as seen from the top."""
     t = pcbnew.PCB_TEXT(b)
     t.SetText(s)
     t.SetPosition(V(x, y))
     t.SetLayer(layer)
-    t.SetTextSize(pcbnew.VECTOR2I(MM(size), MM(size)))
+    t.SetTextSize(pcbnew.VECTOR2I(MM(width or size), MM(size)))
     t.SetTextThickness(MM(0.15))
     t.SetMirrored(layer == pcbnew.B_SilkS)
-    t.SetTextAngle(pcbnew.EDA_ANGLE(angle, pcbnew.DEGREES_T))
     b.Add(t)
+    if just:
+        box = t.GetBoundingBox()
+        edge = box.GetLeft() if just == "L" else box.GetRight()
+        t.Move(pcbnew.VECTOR2I(MM(OX + x) - edge, 0))
+
+
+def art(path, x, y, scale):
+    """Filled silk polygons from JSON [{"o": outline, "h": [holes]}] in mm; (x, y) = top left of their extent."""
+    data = json.loads(path.read_text())
+    x0 = min(p[0] for d in data for p in d["o"])
+    y0 = min(p[1] for d in data for p in d["o"])
+    at_ = lambda p: (MM(OX + x + (p[0] - x0) * scale), MM(OY + y + (p[1] - y0) * scale))
+    ps = pcbnew.SHAPE_POLY_SET()
+    for d in data:
+        i = ps.NewOutline()
+        for p in d["o"]:
+            ps.Append(*at_(p), i)
+        for hole in d["h"]:
+            h = ps.NewHole(i)
+            for p in hole:
+                ps.Append(*at_(p), i, h)
+    ps.Fracture()                        # KiCad silk polygons have no holes: cut them into the outline
+    for i in range(ps.OutlineCount()):
+        one = pcbnew.SHAPE_POLY_SET()
+        one.AddOutline(ps.Outline(i))
+        s = pcbnew.PCB_SHAPE(b, pcbnew.SHAPE_T_POLY)
+        s.SetPolyShape(one)
+        s.SetFilled(True)
+        s.SetWidth(0)
+        s.SetLayer(pcbnew.F_SilkS)
+        b.Add(s)
 
 
 exec((here / "scripts" / "silk.py").read_text())

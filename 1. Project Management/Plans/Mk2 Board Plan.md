@@ -152,3 +152,4 @@ Coordinator check 2026-12-25: rev1 (40x40, proven working, B.Cu ground pour) rea
 - [ ] @user - Meter the XH cable before powering the LED board
 
 - 2026-12-26 @user: boards are named by Mk, not Rev (main board Mk2, LED ring Mk1; the old board is Mk1). Stake cutouts removed: the reader is heat-staked before this board is fitted, so no tool clearance is needed. Older notes that mention stake clearances are superseded.
+- 2026-12-26 @claude: layout pass on the main board (parts in rows and columns, horizontal silk labels, pirate head art top right), rerouted (seed 4 + `scripts/tidy_route.py`). DRC 0 unconnected, 0 parity, 13 library warnings; ERC 0 errors; power and shell checks pass; fab files regenerated. Previously exported files are superseded. Not ordered.
