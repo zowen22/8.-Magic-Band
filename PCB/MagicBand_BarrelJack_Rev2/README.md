@@ -20,52 +20,61 @@ Summary as of creation (check WP4.3 directly for current status, don't trust thi
 7. RF antenna/J3 keepout — only fix if board 1/2 testing actually shows reduced 433MHz range, don't fix pre-emptively
 8. Cosmetic-only: R1/Y1 silkscreen overlap, 3 starved-thermal pour-island flags — bundle in only if doing a placement pass anyway
 
-## Status (2026-12-24)
+## Status (2026-12-26): redesigned, routed, never built
 
-Routed, fab files exported, unbuilt. See `1. Project Management/Plans/Rev2 Board Plan.md` and `Build Instructions - Rev2 Barrel-Jack.md`.
+Order, assembly and test: `1. Project Management/Build Instructions - Rev2 Barrel-Jack.md`. History: `Plans/Rev2 Board Plan.md`.
 
-## Changes after the adversarial review (2026-12-25)
-Findings and disposition: `1. Project Management/Audits/2026-12-25 Rev2 adversarial review.md`. Board is now 40x39.5mm (3mm added on the reader-header side), ground poured on both layers, power wired as explicit wide tracks, fuse F1, silicon D2/D3, 3.3V level dividers on the reader and RF data lines.
+- **39.12 x 60 mm**, the RC522 reader's outline; 2 layers, **1.6 mm**, SMD on the side away from the reader.
+- Reader header J2 on the left edge at the reader's own pin positions (the model's row is 0.8 mm off the reader centre). Four 5.5 mm stake-head clearances: two holes, two edge notches.
+- Antenna area (right of x = 18 mm from the left edge): no copper pour; ground there is a track tree.
+- J6: one XH 4-pin (C3029469) to the LED ring board: 1 +5V (after F1 and Q1), 2 outer data (D5), 3 mouse data (D2), 4 GND. R16/R18 are 100R (source termination; the LED board already has 330R per line).
+- J14: vertical USB-C (C3151748). Its maker recommends a 0.8 mm board; on 1.6 mm the shell legs end inside the holes (paste openings added, check the joints). No clearly better part was found by name in a quick JLCPCB search; datasheets of alternatives were not compared.
+- F1 (1.5 A hold) is unchanged: the LED board takes about 1.0 A at the 40% brightness cap, 0.2 A at the firmware's settings.
 
-## Scripts (run with KiCad's python)
-- `scripts/review_parts.py`, `review_sch.py`, `review_pcb.py`: the one-off edits that applied the review to the schematic and placement (history; do not rerun on the finished files).
-- `scripts/route_board.py`: routes the whole board from scratch (several minutes; seed 5 is the default and produced the committed board). Delete nothing by hand first: it removes all tracks and pours itself.
-- `scripts/check_power.py`: run after any layout change. DRC does not see thin or single-via power and ground paths; this does.
-- `scripts/export_fab.py`: Gerbers, CPL, renders. The BOM is edited by hand.
+## Checks (2026-12-26)
+- DRC with schematic parity: 0 unconnected, 0 parity issues. 13 warnings, all "footprint differs from library" (J2, J3, J9, J12, Q1, U2, R1, R2, C3, C4, C6, C7, C8): silk edits on J3 and J12 and attribute/text differences on the others; pads were not edited by the redesign.
+- ERC: 0 errors, 128 warnings (127 off-grid ends, 1 label with one pin: D6, unused).
+- `check_power.py`: all paths pass; ground copper encloses at most 17 mm2 of antenna area (both layers projected).
+- `check_shell.py` (STEP against shell, reader and LED board models, 5 mm gap, plugs as assumed boxes): no collisions; tails 1.8 mm, nearest reader point 3.1 mm from them; highest part 22.8 mm from the front face. Back shell, cable bends, speaker and RF module are not modelled. J14, J6 and most bodies in the STEP are library or plain-box models.
 
-## Part check 2026-12-25
+## Scripts (KiCad's python unless noted)
+- `redesign_pcb.py` (+`silk.py`): outline, placement, keepouts, silk. Re-runnable; removes all copper.
+- `route_board.py`: routes from scratch (10 min or more; default seed 6 produced the committed board). Then `kicad-cli pcb drc --refill-zones --save-board`.
+- `check_power.py`: run after any layout change; DRC does not see thin or single-via power paths.
+- `export_fab.py` (python3): Gerbers, CPL, renders. The BOM is edited by hand. STEP/STL: `kicad-cli pcb export step|stl --subst-models`.
+- `check_shell.py` (Windows python `-I`, needs numpy, trimesh, cascadio, rtree, scipy and model pickles).
+- `usb_model.py`, `redesign_sch.py`, `review_*.py`, `add_speaker_*.py`, `route_speaker.py`: one-off history; do not rerun.
 
-JLCPCB parts search, each C number. Package compared by maker part number or package name; U3 body width checked against the V2.02 manual drawing (SOP16, E1 3.9mm). EasyEDA land patterns could not be fetched (site refused), so JLCPCB's own footprints were not compared pad by pad.
+## Part check 2026-12-26
 
-| Refs | C number | JLCPCB part | Type | Stock |
-|---|---|---|---|---|
-| C1,C2 | C38523 | CL10C120JB8NNNC | basic | 559,905 |
-| C3,C4,C8,C11,C13 | C14663 | CC0603KRX7R9BB104 | basic | 31,461,468 |
-| C5,C7 | C15849 | CL10A105KB8NNNC | basic | 12,018,182 |
-| C6,C10,C12 | C19702 | CL10A106KP8NNNC | basic | 8,315,624 |
-| C9 | C96123 | CL31A476MPHNNNE | basic | 430,452 |
-| D1 | C151296 | SMF5.0A | extended | 72,718 |
-| J10 | C17617036 | 533980471 | extended | 80,153 |
-| J13 | C122410 | 533980271 | extended | 14,277 |
-| J6 | C293633 | 533980371 | extended | 14,267 |
-| J8 | C158012 | B2B-XH-A(LF)(SN) | extended | 240,594 |
-| J9 | C492441 | BH254V-6P | extended | 19,342 |
-| Q1 | C15127 | AO3401A | basic | 1,532,918 |
-| R1,R2,R4,R15,R17,R19 | C25804 | 0603WAF1002T5E | basic | 54,342,014 |
-| U1 | C14877 | ATMEGA328P-AU | extended | 36,648 |
-| U2 | C39051 | MCP1700T-3302E/TT | extended | 29,440 |
-| Y1 | C13738 | X322516MLB4SI | basic | 197,900 |
-| D2,D3 | C18199085 | 1N4001W (SOD-123FL silicon) | extended | 222,531 |
-| R5 | C22809 | 0603WAF1502T5E | basic | 2,878,620 |
-| R6,R7 | C23186 | 0603WAF5101T5E | basic | 11,784,704 |
-| U3 | C55213603 | WT2003H4-16S-A21 | extended | 203 |
-| J14 | C165948 | TYPE-C-31-M-12 | extended | 187,275 |
-| F1 | C883133 | BSMD1206-150-16V PTC, 1.5A hold, 3A trip | extended | 75,902 |
-| U5 | C7519 | USBLC6-2SC6 | extended | 31,421 |
-| D4 | C81598 | 1N4148W | basic | 2,678,117 |
-| R21 | C22936 | 0603WAF100KT5E (1 ohm) | basic | 284,219 |
-| R16,R18 | C23138 | 330 ohm | basic | 3,652,665 |
-| R8,R10,R12,R14,R20 | C21190 | 1k | basic | 31,302,982 |
-| R3,R9,R11,R13 | C22975 | 2k | basic | 7,973,515 |
+JLCPCB parts search, each C number: all found, package names match. EasyEDA footprints were not compared pad by pad.
 
-U3 is the only tight one (203). Recheck stock on the day of ordering.
+| Refs | C number | JLCPCB part | Stock |
+|---|---|---|---|
+| C1,C2 | C38523 | CL10C120JB8NNNC | 548,479 |
+| C3,C4,C8,C11,C13 | C14663 | CC0603KRX7R9BB104 | 30,263,706 |
+| C5,C7 | C15849 | CL10A105KB8NNNC | 11,836,327 |
+| C6,C10,C12 | C19702 | CL10A106KP8NNNC | 8,215,856 |
+| C9 | C96123 | CL31A476MPHNNNE | 422,965 |
+| D1 | C151296 | SMF5.0A | 70,774 |
+| D2,D3 | C18199085 | 1N4001W | 222,431 |
+| D4 | C81598 | 1N4148W | 2,671,214 |
+| F1 | C883133 | BSMD1206-150-16V | 75,819 |
+| J6 | C3029469 | WAFER-XH2.54-4PLB | 2,890 |
+| J8 | C158012 | B2B-XH-A(LF)(SN) | 235,456 |
+| J9 | C492441 | BH254V-6P | 19,325 |
+| J13 | C122410 | 533980271 | 4,157 |
+| J14 | C3151748 | TYPE-C 16PLT-H6.5 | 47,001 |
+| Q1 | C15127 | AO3401A | 1,507,269 |
+| R1,R2,R4,R15,R17,R19 | C25804 | 10k | 53,765,390 |
+| R3,R9,R11,R13 | C22975 | 2k | 7,861,525 |
+| R5 | C22809 | 15k | 2,843,790 |
+| R6,R7 | C23186 | 5.1k | 11,702,092 |
+| R8,R10,R12,R14,R20 | C21190 | 1k | 30,855,145 |
+| R16,R18 | C22775 | 100R | 11,218,062 |
+| R21 | C22936 | 1R | 285,819 |
+| U1 | C14877 | ATMEGA328P-AU | 35,743 |
+| U2 | C39051 | MCP1700T-3302E/TT | 29,284 |
+| U3 | C55213603 | WT2003H4-16S-A21 | **203** |
+| U5 | C7519 | USBLC6-2SC6 | 27,795 |
+| Y1 | C13738 | X322516MLB4SI | 421,383 |

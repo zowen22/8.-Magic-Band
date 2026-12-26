@@ -23,6 +23,8 @@
        this its own connector -- see Work Packages WP4.3.  |  driven at ~10.6%
        brightness (100% -> 50% -> ~42% -> ~21% -> ~10.6%, 2026-11-29)
      Both strips' VCC wired directly to +5V, no gating -- always powered
+     Rev2 boards: no strips. One cable from J6 to the LED ring board
+     (PCB/MagicBand_LEDRing): 1 +5V, 2 D5 (outer), 3 D2 (mouse/inner), 4 GND.
 
    Momentary switch (Rev2 boards, J11):
      SWITCH -> D3, other leg -> GND  |  internal pull-up, debounced. A press
@@ -581,8 +583,8 @@ void setup() {
   pinMode(PIN_SWITCH, INPUT_PULLUP);
 
   ledsOuter.begin();
-  // HARDWARE LIMIT: never exceed setBrightness(102) (40%) on either ring. The LED connectors
-  // are rated 1A per pin and power-in 3A (Rev2 board plan, step 4).
+  // HARDWARE LIMIT: never exceed setBrightness(102) (40%) on either ring. On Rev2 the
+  // LED board draws about 1.0A at 40% white and the input fuse F1 holds 1.5A.
   ledsOuter.setBrightness(14);  // outer ring at ~5.5% (halved again 2026-11-29, from 27 -- brought down to match the rainbow hold's effective level) -- also eases current draw on the +5V rail
   ledsInner.begin();
   ledsInner.setBrightness(27);  // inner ring at ~10.6% (halved again 2026-11-29, from 54 -- brought down to match the rainbow hold's effective level)

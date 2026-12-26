@@ -1,37 +1,42 @@
 # Build Instructions: Barrel-Jack Rev2
 
-*Board: `PCB/MagicBand_BarrelJack_Rev2/` (40x39.5mm). Rev2 has not been built or powered yet. Build one and test it fully before the rest.*
+*Board: `PCB/MagicBand_BarrelJack_Rev2/`, 39.12 x 60 mm (the RC522 reader's outline), redesigned 2026-12-26. Never built or powered. Build one and test it fully before the rest.*
+
+Directions below are as in `board_top.png`: **LEFT** is the reader header edge, **TOP** points to the ornament's 12 o'clock. The same words are printed on the board.
+
+## 0. Before ordering
+1. **Measure your reader module** against these (from the STEP model, not from your part): PCB 39.1 x 60 mm; header row 28.14 mm from the reader's centre, pin 1 (SDA) 9.69 mm to the SDA side of centre (the row sits 0.8 mm off centre; our board copies that); stake holes at (±12.67, 23.04) and (±17.2, -14.55) from centre, the header being at -28.14.
+2. Print or lay the board outline over the reader and shell (`MagicBand_BarrelJack_Rev2.step`).
+3. Do the section 1 preview check.
 
 ## 1. Order (JLCPCB)
-- Files: `MagicBand_BarrelJack_Rev2_Gerbers.zip`, `..._BOM.csv`, `..._CPL.csv`. 2 layers, 1.6mm, 1oz. Assembly: top side only (SMD plus through-hole J8, J9).
-- F1, D2, D3 and U5 are "extended" parts at JLCPCB (a loading fee each). Recheck stock for them and U3 on the day.
-- Not fitted by JLCPCB: J2 (reader), J3 (RF module), J11 (switch holes), J12 (bare pads), J15 (speaker holes), U4 (optional flash).
+- Files: `MagicBand_BarrelJack_Rev2_Gerbers.zip`, `..._BOM.csv`, `..._CPL.csv`. 2 layers, **1.6 mm**, 1 oz. Assembly: top side only (SMD plus through-hole J8, J9).
+- F1, D2, D3, U5, J6 and J14 are "extended" parts (a loading fee each). Recheck stock on the day, U3 above all (203 on 2026-12-26).
+- Not fitted by JLCPCB: J2 (reader), J3 (RF module), J11 (switch holes), J12 (spare holes), J15 (speaker holes), U4 (optional flash).
+- **J14 on 1.6 mm:** the maker recommends a 0.8 mm board. On 1.6 mm its four shell legs end inside the holes. The holes have paste openings so solder can fill them, but if a joint looks empty, add solder from the top or the reader side **before the reader goes on**. 1.6 mm was kept for stiffness (the board hangs from the reader pins and takes plug force).
 
-**Check every item in the placement preview.** Only Q1 and J9 use rotations seen to be right on a real JLCPCB order (rev1). Every other rotation is unverified: it comes from a public correction table (U1, U3, U5) or has no correction at all. Directions are as in `board_top.png`. Polarised parts first, worst consequence first:
+**Check every item in the placement preview.** Only Q1 and J9 use rotation corrections seen to be right on a real JLCPCB order (rev1). The rest are unverified (public correction table for U1, U3, U5; none for the others, including both new connectors). Polarised parts first:
 
-| Part | Unverified | Must look like |
-|---|---|---|
-| **D1 (TVS)** | rotation | Cathode band to the **right**. Backwards is a dead short |
-| **D2** | rotation | Cathode band toward the **bottom** edge. Backwards: no sound on adapter power |
-| **D3** | rotation | Cathode band to the **right**. Backwards: board power feeds the USB port |
-| **D4** | rotation | Cathode band toward the **bottom** edge (left of the reader header). Backwards: the reader is never selected |
-| U5 (USB protection) | rotation | Pin 1 dot bottom-left |
-| F1 (fuse, right edge) | position | No polarity; sits on both pads |
-| U1 | rotation | Pin 1 dot top-left |
-| U3 (sound) | rotation | Pin 1 dot bottom-left |
-| U2 | rotation (SOT-23 offset proven on Q1 only) | Two pins bottom, one top |
-| Q1 | (seen on rev1) | Two pins left, one right |
-| J8 | rotation, position | Body reaches toward the top board edge, pins on the holes. Turned 180 it reverses the plug |
-| J6 | rotation, position | Solder pins toward the bottom edge, side tabs on their pads |
-| J10 | rotation, position | Solder pins to the left, side tabs on their pads |
-| J13 | rotation, position | Side tabs on their pads, pins on the small pads |
-| J14 (USB-C) | position (rotation corrected to 180 after the JLCPCB preview showed it backwards) | Mouth toward the board edge, all pins and shell tabs on pads |
-| J9 | (seen on rev1) | Key slot toward the bottom edge, pins on the holes |
-| Y1 | rotation | Sits on its four pads, not turned 90 degrees |
+| Part | Must look like |
+|---|---|
+| **D1 (TVS, below J6)** | Cathode band to the **left**. Backwards is a dead short |
+| **D2 (right of J6, lower)** | Cathode band to the **left**. Backwards: no sound on adapter power |
+| **D3 (left of U5)** | Cathode band to the **left**. Backwards: board power feeds the USB port |
+| **D4 (top left)** | Cathode band toward the **bottom**. Backwards: the reader is never selected |
+| **J6 (LED board plug)** | Four long pads toward the board centre, two solder tabs toward the top edge, all on their pads |
+| **J14 (USB-C, bottom)** | All pads, legs and both locating pegs seated; long axis left to right |
+| U5 | Pin 1 dot bottom left |
+| U1 | Pin 1 dot **top right** |
+| U3 | Pin 1 dot bottom left |
+| U2 | Two pins on the left, one on the right |
+| Q1 | Two pins on the right, one on the left |
+| F1 | No polarity; on both pads |
+| J8 | Body on its outline, pins in the holes; pin 1 is the lower (+) one. Turned 180 it reverses the plug |
+| J13 | Side tabs on their pads, two small pads under the pins |
+| J9 | Key slot toward the bottom, pins in the holes |
+| Y1 | On its four pads, not turned 90 degrees |
 
-The PicoBlade footprints (J6, J10, J13) have not been compared with Molex's drawing (not obtainable), so look closely at their pads and side tabs. Other new footprints were checked: table in the Rev2 Board Plan.
-
-Part numbers, footprints and stock: table in `PCB/MagicBand_BarrelJack_Rev2/README.md` (checked 2026-12-25).
+J13's PicoBlade footprint has not been compared with Molex's drawing (not obtainable). J6 uses the footprint drawn for the LED ring board from the clone maker's drawing; J14's from its maker's drawing.
 
 ## 2. Flash first, before soldering the reader
 
@@ -55,94 +60,78 @@ J9: 1 MISO, 2 5V, 3 SCK, 4 MOSI, 5 RESET, 6 GND. Nano as ISP wiring and the 10uF
    arduino-cli upload -p <port> --fqbn arduino:avr:pro:cpu=16MHzatmega328 -P arduinoasisp Arduino/MagicBand_BarrelJack
    ```
 
-Do not raise `setBrightness` above 102: the PicoBlade header contacts are rated 1A.
+Do not raise `setBrightness` above 102 (input fuse, LED board heat).
 
 ## 2a. Load the chime over USB-C (J14)
+J14 faces out the back of the ornament, so this also works with the board installed, if the back shell is off or has an opening.
 1. Make the file: **MP3, mono, 64kbps**, 3 to 7 seconds (about 56KB at 7s), named `0001.mp3`. WAV also plays. The flash holds about 180KB.
 2. Unplug the 5V adapter. Connect J14 to a computer with a USB-C **data** cable (charge-only cables do nothing). A small drive appears. USB powers only the sound chip.
 3. If the computer asks to format it, accept (FAT, default size). Delete any audio already there, then copy **only this one file**. The firmware plays the first file in copy order, not by name.
-4. Eject the drive, then **unplug USB**. The chip ignores the board's play commands while USB is connected, so never leave it plugged in during use.
+4. Eject the drive, then **unplug USB**. The chip ignores the board's play commands while USB is connected.
 
-Untested on hardware. The drive behaviour is from the maker's manual (V2.02); it assumes the chips in stock carry the version with the built-in drive (A21).
+Hold the board while pushing the plug in or pulling it out. Untested on hardware. The drive behaviour is from the maker's manual (V2.02); it assumes the chips in stock carry the version with the built-in drive (A21).
 
 ## 2b. Test the bare board BEFORE soldering the reader and RF module
-Once the reader is on, the underside and the programming path are hard to get back to.
-1. No power: meter the power pigtail (center = pin 1 of J8, marked +5V on the back; the top has no J8 polarity marks), and check 5V to GND is not shorted.
+1. No power: meter the power pigtail (center = the J8 pin marked **+**), and check 5V to GND is not shorted.
 2. Regulated **5V** supply only, **meter it and reject anything above 5.2V**. The TVS trims spikes; a 9V or 12V adapter destroys parts. USB unplugged.
-3. Measure 3.3V between J2 pin 8 (3V3) and pin 6 (GND).
-4. Measure supply current with nothing lit. Note it for board #1; anything near or above 200mA with LEDs off is a fault (estimate, not measured).
+3. Measure 3.3V between J2 pin "3V3" and pin "GND".
+4. Measure supply current with nothing plugged into J6. Note it for board #1; anything near or above 200mA is a fault (estimate, not measured).
 5. Speaker plugged in: press and hold the switch for 1 second (or short J11's two holes that long). The chime plays.
 6. USB: unplug 5V, connect J14, the small drive appears (section 2a).
-7. Sound baud: the firmware sends the play command at both 115200 and 9600 because the maker's manuals disagree. To settle it, set `SOUND_BAUD` to `115200` and reflash: if it still plays keep that, otherwise use `9600`. Volume is left at the chip's stored setting (factory level unverified).
-8. **Board #1 only, fuse test:** with nothing else on J6, short J6 5V to GND (pins 1 and 2) briefly and confirm F1 trips with nothing overheating. F1 holds 1.5A and trips at 3A, so a 3A adapter may trip it slowly or not at all, and the PicoBlade contacts are only rated 1A: unplug within a few seconds, or at once if anything gets hot, and record what happened. Do this once, then let F1 cool and repeat step 3.
+7. Sound baud: the firmware sends the play command at both 115200 and 9600 because the maker's manuals disagree. To settle it, set `SOUND_BAUD` to `115200` and reflash: if it still plays keep that, otherwise use `9600`.
+8. LED board (section 4), after metering the cable.
+9. **Board #1 only, fuse test:** LED board unplugged, short J6 pins "5V" and "GND" briefly and confirm F1 trips with nothing overheating. F1 holds 1.5A and trips at 3A, so a 3A adapter may trip it slowly or not at all: unplug within a few seconds, or at once if anything gets hot, and record what happened. Then let F1 cool and repeat step 3.
 - **Never bypass or jumper D2 or D3**: they keep the sound chip within its voltage rating and keep board power out of the USB port.
 
-## 3. Solder J11, J3 and J2
-- J11: solder the switch wires straight into the two holes (1 switch, 2 GND) before the reader goes on. It has no plug on purpose.
-- **Speaker:** J13 (plug) is the normal choice. If your speaker's plug is doubtful (wrong pitch, loose, does not latch), solder the leads into J15 instead, before the reader, and trim them. **Never wire a switch into J15 or J13**: both are the amplifier output.
-- J3 (RF module), on the top side: pins go into holes marked 1 DATA, 3V3, GND (holes run top to bottom: EN, DATA, 3V3, GND). The module's antenna end points to the **top** edge ("ANT"). Match the module's printed pin names to the board, not the face it happens to show. The module's height and whether it stands or lies over are not recorded in the project files: check it clears the plugs and the shell before soldering.
-- J2: the reader piggybacks on the board, held by its own header pins. The reader sits on the back of the shell face; our board sits behind it.
-  - **Put the reader against the bottom (label) side of our board** ("READER THIS SIDE"). Its header goes on the J2 holes and the module extends inward over the board.
-  - Which module face: hold the module with its header on the left and SDA at the top. The face you are looking at goes toward our board. SDA goes in the square pad. Every name must match the labels on the back.
-  - Not on the top side: J8, J9 and the plugged pigtails are in the way.
-  - **Set the gap to about 5mm** before soldering (slide the header's plastic spacer; do not leave the reader sitting on a 2.5mm spacer). The reader's crystal is about 4mm tall (typical, measure yours).
-- Trim every tail on the underside (J3, J8, J9, J11, J14, J15) as short as the joint allows, and lay Kapton tape over them so the reader cannot touch one.
+## 3. Solder J11, J12, J3 and J2
+All of these go in from the top (back) side; their joints end up on the reader side. **Trim every tail to 2 mm or less**, or less where noted, before the reader goes on.
+- **J11 switch:** two wires, "SW" and "GND" (momentary, normally open). No plug on purpose.
+- **J12 spare pins** (D7, D10, RX, TX): holes take 22 AWG wire (1.0 mm). Leave empty unless used. RX/TX are the serial pins; TX also drives the sound chip.
+- **Speaker:** J13 (plug) is the normal choice. If the speaker's plug is doubtful, solder the leads into J15 instead. **Never wire a switch into J15 or J13**: both are the amplifier output.
+- **J3 (RF module):** pins go into the holes marked DATA, 3V3, GND (top to bottom: EN, DATA, 3V3, GND). The module's antenna pin reaches toward the **top** ("ANT"). Match the module's printed pin names to the board. The module's size and whether it stands or lies flat are not recorded in the project: check it clears the plugs (J13, J15) and the shell before soldering.
+- **J2 (reader):** the reader piggybacks on the board, held by its own header pins, outlines flush.
+  - **The reader goes against the side marked "READER THIS SIDE"**, its header through the J2 holes, "SDA" to pin 1.
+  - **Set the gap to about 5 mm** between the two PCBs before soldering (slide the header's plastic spacer). The reader's tallest part is about 3.4 mm in the model (top-left corner of our board); measure yours.
+  - Check no tail touches anything on the reader; lay Kapton tape over them.
 
-## 3a. Clearances and size
-Reader figures are from a 59.5 x 39mm MFRC522 drawing and photo (https://www.handsontec.com/dataspecs/RC522.pdf), not from your module. Part heights are typical, not measured. **Measure your module before ordering.**
+## 3a. Mechanical
+- The four stake-head clearances (two 5.5 mm holes near the right end, two 5.5 mm notches in the top and bottom edges) line up with the shell pins within 0.35 mm in the model. In the model the pins stop 3.5 mm short of our board, so nothing on our board is staked.
+- **Mounting:** the reader is heat-staked inside the front shell and the board hangs from the reader's pins only (8-pin header at one end; the far end is unsupported, about 55 mm away). **Hold the board while pushing any plug.** A spacer or a dab of hot glue at the right end is worth considering.
+- Depth from the shell's front face, in the model with a 5 mm gap: board back 12.1 mm, tallest fitted part (J9) 22.8 mm.
+- All plugs go in from behind. Plug bodies were modelled as assumed boxes and clear the front shell; the back shell, cable bends and the speaker are not in the model.
+- USB-C: cut a back-shell opening over J14, or load audio before closing.
 
-- With the reader on: about 63 x 47mm seen from the front (the board grew 3mm on the reader-header side). It overhangs the board by about 23mm on the right (front view) and 7mm at the bottom.
-- Under the reader, on our board's bottom side: no parts, only solder tails.
-
-| Tail or part | Sticks out | Lands under |
-|---|---|---|
-| J9 (ISP) | about 1.5mm | reader's small parts: trim flush, check nothing touches |
-| J8 (power) | about 2mm | bare middle of the antenna |
-| J3 (RF module) | depends on trim | antenna area: trim and insulate |
-| J11 switch wires, J15 if used | depends on trim | trim |
-| J14 (USB-C) shell tabs | about 1mm | just clear of the reader's edge |
-
-- **Plug all cables in before mounting.** Support the board from behind while pushing a plug: it has no screws and the reader pins would take the force.
-- **Mounting:** the reader is heat-staked inside the front shell and the board hangs from the reader's pins, with no other support (same as rev1). Hold the board while pushing plugs.
-- **Ornament design:** speaker pocket away from **both** antennas (reader loop and the RF module's). A rest under the board's far edge is optional.
-- Top side: plugs go in from above on J6, J8, J10 and J13. Allow about 12mm above the board for plugs and wire bends.
-- USB-C (J14) opens at the top edge, mouth about flush. The reader does not block it. Cut a shell opening, or load audio before closing the shell.
-- J9 is reachable from the top with the reader soldered on (see the reflashing risk in the plan).
-
-## 3b. Reader antenna over our copper (main range risk)
-As mounted above, the antenna loop (about 41 x 37mm) overlaps our board by about 18 x 31mm, roughly **38% of the loop**, and our board there has ground copper on both sides. Expect shorter read range; how much is unknown until board #1 is tested through the shell. In order of preference:
-
-1. **Test as is** at about 5mm gap. If cards read reliably through the shell, stop.
-2. **More gap** (6 to 8mm, the pins allow some; longer header pins beyond that).
-3. **Ferrite sheet** on our board's bottom side under the antenna, cut about 20 x 32mm, taped so it does not touch solder tails with any conductive face. Candidate (page not opened or checked, pick a 13.56MHz NFC sheet): https://www.amazon.com/dp/B0HPGVQ8S9
-4. **Flip the reader** to extend off the left edge (turn it over about its header line; pin names still match). The antenna then clears our copper by about 15mm. Cost: about 93mm total width, and the reader's parts then face the shell, adding about 4mm between antenna and card.
+## 3b. Reader antenna
+The antenna covers the right-hand 42 mm of the board (from about 12 mm on the header side of the reader's centre to the far end). Your foil test found only intermittent trouble with foil touching the reader, at 5 mm we expect it to work, **untested**. The board has no ground copper area there, only tracks. If range is poor on board #1: widen the gap (6 to 8 mm), or put a 13.56 MHz ferrite sheet on the reader side of our board.
 
 ## 4. Off-board parts and wiring
 | For | Part |
 |---|---|
 | J8 power | Pigtail https://www.amazon.com/dp/B0DFGZTGSC soldered to panel jack https://www.amazon.com/dp/B07FK6MMGH (center = +5V) |
-| J6 outer ring | Your 3-wire 1.25mm friction-fit pigtail (MX1.25 / PicoBlade, Molex 51021 style) |
-| J10 inner ring | Same family: **4-position** pigtail (3 wires used, position 4 empty). A 3-position plug does not locate in it |
+| J6 LED ring board | One XH 2.5 mm 4-pin cable, double-ended **flat (reversed)**, 20 cm (AliExpress 3256811394036204) |
 | J11 switch | Two wires soldered into the holes |
 | J13 speaker | Treedix 1W 8 ohm with 1.25mm 2-pin plug: https://a.co/d/01ND5jIR (plug pitch and fit to confirm on your samples). Doubtful plug: solder into J15 |
 
-Amazon pages have not been opened or checked. Wire colors vary: **meter every pigtail against the board labels before plugging it in.**
+Amazon pages have not been opened or checked.
 
-**Red wire check (do this before the LED strip is ever connected).** Board pin 1 (5V) is marked **R** on the top side next to J6 and J10. With the plug seated, the red wire must be at the R end, black second, yellow third. Which edge of your plug is circuit 1 could not be determined from the drawings or the photo. If red comes out at the far end, do not power it: move the red and yellow crimps to each other's positions in the plug housing. A mirrored plug puts 5V on the strip's data wire and the data pin on its power wire.
+**LED cable check (before the LED board is ever connected).**
 
-- J8: 1 +5V, 2 GND
-- J6: 1 5V, 2 GND, 3 data (D5)
-- J10: 1 5V, 2 GND, 3 data (D2), 4 unused
-- J11: 1 switch, 2 GND (momentary, normally open)
-- J13 / J15: speaker, either way round. Neither speaker wire may touch GND or 5V.
+| Main board J6 | LED board plug |
+|---|---|
+| 1 "5V" | 4 (5V) |
+| 2 "OUT" (D5) | 3 (outer data) |
+| 3 "MSE" (D2) | 2 (mouse data) |
+| 4 "GND" | 1 (GND) |
 
-Swap protection: the 4-position J10 plug cannot enter the 3-position J6. The reverse is **not** guaranteed: a 3- or 2-position plug may seat loosely, offset, in a wider header. Label the cables. The speaker goes only in J13: plugged into J6 or J10 it can land across 5V and be damaged.
+With both ends plugged in and no power, meter it: J6 "5V" must reach the LED board's "5V" backup hole, "GND" to "GND", "OUT" to "OUT", "MSE" to "MSE". A straight (non-reversed) cable puts 5V on the LED board's ground: **do not power it.** The clone plug's drawing does not mark pin 1, so the meter is the only proof.
+
+J8: pin 1 +5V, 2 GND. J13 / J15: speaker, either way round; neither wire may touch GND or 5V.
 
 ## 5. Assembled test
-Bare-board checks (2b) come first. Then, with reader and RF module soldered:
+Bare-board checks (2b) come first. Then, with reader, RF module and LED board:
 1. Scan a card and press the switch. Both should play the chime and run the same sequence.
-2. **Pair the outlet with the production firmware (untested on any board):** put the outlet in learn mode, then power-cycle the ornament and tap a card once. The first tap after power-up sends the ON code, about 2s after the tap (after the spin). Tap again to confirm OFF. The older `Arduino/RF_Pair_Lot2614` sketch is not part of the Rev2 procedure (flashing it would mean reflashing with the reader soldered on). If learn mode does not take, this is the step to revisit: the production sketch sends 5 repeats where the pair sketch sent 8.
-3. Check RF range **with the chime playing** (the amplifier runs while the outlet code is sent), card read range through the shell (3b), and that neither LED connector gets warm.
+2. **Pair the outlet with the production firmware (untested on any board):** put the outlet in learn mode, then power-cycle the ornament and tap a card once. The first tap after power-up sends the ON code, about 2s after the tap (after the spin). Tap again to confirm OFF. If learn mode does not take, this is the step to revisit: the production sketch sends 5 repeats where the old pair sketch sent 8.
+3. Check RF range **with the chime playing**, card read range through the shell (3b), ring direction and start point, and that no connector or the fuse gets warm.
 
 ## 6. Reflashing later
 ISP shares SPI with the reader. The reader inputs are divided down to 3.3V and its select line has a diode, so the programmer's 5V does not reach it, but whether the reader leaves MISO alone while held in reset is unverified. If ISP fails with the reader on, that is the first suspect.

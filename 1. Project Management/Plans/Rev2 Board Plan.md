@@ -142,3 +142,12 @@ Coordinator check 2026-12-25: rev1 (40x40, proven working, B.Cu ground pour) rea
 - 2026-12-26 @user: symmetrical LED board stakes (12, 6, 3, 9 o'clock), design the LED PCB now. Flat cable reversed, so LED board pin order is the mirror of the main board's (fix by soldering if wrong).
 - 2026-12-26 @claude: LED ring PCB designed, JLCPCB files in `PCB/MagicBand_LEDRing/` (not ordered, not built). Main board plug order: 1=5V, 2=outer data, 3=mouse data, 4=GND (flat cable reverses it). @user: check rotations in the JLCPCB preview and meter the cable.
 - 2026-12-26 @user foil test: only intermittent trouble with foil touching the reader. The main board may use the full reader footprint; no pour over the antenna area as insurance. Redesign released (change batch plus the 1-to-4 XH LED plug). Supersedes the earlier "full reader outline is ruled out".
+
+## 2026-12-26 redesign done (supersedes the 40x39.5 board and the earlier D-shape/40 mm options)
+- [x] @claude - Schematic: J6 + J10 to one XH 4-pin, vertical USB-C, J12 as 22 AWG holes, R16/R18 100R
+- [x] @claude - 39.12x60 layout with stake clearances, edge markers and labels; routed; DRC 0 unconnected, 0 parity, 13 library warnings; ERC 0 errors
+- [x] @claude - Fab files, renders, STEP/STL, stock check, shell/reader/LED-board clash check (none), build instructions rewritten
+- The "Front"/"Right" texts are gone. The reader header row is 0.8 mm off the board centre because the reader model's row is; holes follow the reader.
+- [ ] @user - Before ordering: measure the reader (build instructions section 0), check the JLCPCB placement preview, check the RF module fits
+- [ ] @user - Meter the XH cable before powering the LED board
+
