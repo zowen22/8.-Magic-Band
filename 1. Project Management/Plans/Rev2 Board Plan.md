@@ -104,3 +104,10 @@ Needs a USB serial chip (CH340C type), a USB hub or a data-line selector, USB po
 - With a 5mm gap: board back at 8.5mm and top at 10.1mm from the front face; farthest board point 43.3mm from the axis, wall there about 47mm. No clashes. Tallest part (J9 header) reaches 19.2mm. Staked pin heads must finish below 8.5mm.
 - Board overhangs the reader 8.2mm on one long side and 3.1mm past the header end (replaces the earlier 23mm/7mm estimate). Mating plugs not modelled.
 - J14 (right angle) cannot take a plug once installed: about 14mm to the wall. Option: vertical USB-C, e.g. C3151748 (6.5mm) or C3151749 (10mm), datasheet/stock/footprint not checked; needs placement, reroute, checks.
+
+## Next change batch (collecting; @user said hold the redesign until the list is complete)
+
+- J14: vertical USB-C, so the chime can be loaded with the board installed.
+- J2: center the reader pin row on the board along the row's axis (now 7.25mm off toward the bottom edge in board_top view). @user to confirm that is the axis meant.
+- Silk: remove the "Front" / "Right" texts.
+- Do not order the current Rev2 files.
