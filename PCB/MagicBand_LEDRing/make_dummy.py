@@ -48,6 +48,7 @@ while len(pins)<4 and len(cand):
     d=np.min([np.linalg.norm(cand-p,axis=1) for p in pins],axis=0);k=d.argmax()
     if d[k]<15: break
     pins.append(cand[k])
+pins=[np.array([128.0,p[1]]) if p[1]-128>30 else p for p in pins]
 holes=shapely.union_all([Point(p).buffer(1.55,quad_segs=24) for p in pins])
 b=board.difference(holes)
 def extr(poly,z,h):
@@ -70,18 +71,9 @@ def box(c,a,l,w):
     return Polygon([c+u*l/2+n*w/2,c-u*l/2+n*w/2,c-u*l/2-n*w/2,c+u*l/2-n*w/2])
 keep=shapely.union_all([allled.buffer(0.8),holes.buffer(1.5)])
 area=board.difference(keep).difference(reader.buffer(1.0))
-best=None
-for x in np.arange(92,164,0.5):
-    for y in np.arange(92,164,0.5):
-        c=np.array([x,y])
-        if not area.contains(Point(c)): continue
-        for a in np.radians(np.arange(0,180,15)):
-            r=box(c,a,10,5)
-            if area.contains(r):
-                m=min(r.distance(keep),3)+min(r.distance(reader),8)+min(r.distance(board.exterior),3)
-                if best is None or m>best[0]: best=(m,r,c,a)
-con=best[1] if best else None
-print("connector at rel axis",None if con is None else (np.round(best[2]-C,1).tolist(),round(np.degrees(best[3])),"gap to reader",round(con.distance(reader),1)))
+ys=[y for y in np.arange(10,36,0.25) if area.contains(box(C+[0,y],0,10,5))]
+y=(min(ys)+max(ys))/2;con=box(C+[0,y],0,10,5);assert area.contains(con)
+print("connector at 12 oclock, rel axis",[0,round(float(y),2)],"range",min(ys),max(ys),"gap to reader",round(con.distance(reader),1))
 parts=extr(b,2.0,0.8)+[m for r in leds for m in extr(r,2.75,1.75)]
 if con is not None: parts+=extr(con,2.75,6.05)
 print("open parts",[i for i,m in enumerate(parts) if not m.is_watertight])
