@@ -124,3 +124,10 @@ Requested batch: board = reader outline (39.12x60), antenna area left empty, ver
 - J2 at reader coordinates: row y=-28.14, pin 1 x=-9.69 (2.54mm pitch centred on the model's row; the model is drawn at 2.50mm, check the real module).
 
 Coordinator check 2026-12-25: rev1 (40x40, proven working, B.Cu ground pour) reaches reader y about +7.9, slightly more than current Rev2 (+6.9). So that much antenna overlap is known to work. Options for @user: (A) D-shaped board extending past the header end, no overlap; (B, recommended) reader width 39.1mm by about 40mm, same overlap as rev1, header centred (parts fit not yet proven with 4 clearance holes); full reader outline is ruled out.
+
+## 2026-12-25 shell optimization notes
+
+- CORRECTION to the shell fit check: it put the reader back at 2 mm from the front face, but the 5.5 mm mouse-outline wall crosses the reader footprint, so the reader most likely rests on that wall at 5.5 mm (leaves 1.4 mm of stake pin above it). Board and parts then sit 3.5 mm further back (tallest about 23 mm of 55). Recheck wall clearance in the redesign. @user to confirm on a real unit.
+- Idea: lengthen two or four stake pins with a 5 mm sleeve so they also hold our board (takes USB plug force off the header pins).
+- Idea: LED ring PCB to replace the outer strip. Must be a split ring (a closed copper loop around the antenna would hurt reading). Mouse outline sits over the antenna, so keep a strip there.
+- Waiting: photo of LEDs installed, to see where both strips sit.
