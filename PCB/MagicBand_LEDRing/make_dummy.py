@@ -63,7 +63,7 @@ def extr(poly,z,h):
         V,inv=np.unique(np.round(V,5),axis=0,return_inverse=True)
         m=trimesh.creation.extrude_triangulation(V,inv.reshape(-1,3),h);m.apply_translation([0,0,z]);out.append(m)
     return out
-# CONNECTOR: JST PH 4-pin (about 10 x 5 x 6 mm) clear of reader, LEDs and holes
+# CONNECTOR: XH 4-pin SMD (about 12.5 x 8 x 7 mm with pads) clear of reader, LEDs and holes
 ang=np.radians(-75);M=np.array([[np.cos(ang),-np.sin(ang)],[np.sin(ang),np.cos(ang)]])
 reader=Polygon([C+M@np.array(q) for q in [(-19.56,-30),(19.56,-30),(19.56,30),(-19.56,30)]])
 def box(c,a,l,w):
@@ -71,11 +71,25 @@ def box(c,a,l,w):
     return Polygon([c+u*l/2+n*w/2,c-u*l/2+n*w/2,c-u*l/2-n*w/2,c+u*l/2-n*w/2])
 keep=shapely.union_all([allled.buffer(0.8),holes.buffer(1.5)])
 area=board.difference(keep).difference(reader.buffer(1.0))
-ys=[y for y in np.arange(10,36,0.25) if area.contains(box(C+[0,y],0,10,5))]
-y=(min(ys)+max(ys))/2;con=box(C+[0,y],0,10,5);assert area.contains(con)
+ys=[y for y in np.arange(10,36,0.25) if area.contains(box(C+[0,y],0,12.5,8))]
+y=(min(ys)+max(ys))/2;con=box(C+[0,y],0,12.5,8);assert area.contains(con)
 print("connector at 12 oclock, rel axis",[0,round(float(y),2)],"range",min(ys),max(ys),"gap to reader",round(con.distance(reader),1))
+# BACKUP HOLES: 4 plated holes, 2.54 pitch, to solder wires if a cable is wired wrong
+room=board.difference(shapely.union_all([allled.buffer(0.6),holes.buffer(1.0),con.buffer(0.8),reader.buffer(0.5)])).buffer(-0.3)
+best=None
+for x in np.arange(92,164,0.5):
+    for y in np.arange(92,164,0.5):
+        c=np.array([x,y])
+        for a in np.radians(np.arange(0,180,15)):
+            d=np.linalg.norm(c-np.array(con.centroid.coords[0]))
+            if best and d>=best[0]: continue
+            if room.contains(box(c,a,9.8,2.2)): best=(d,c,a)
+u=np.array([np.cos(best[2]),np.sin(best[2])])
+jp=[best[1]+u*2.54*k for k in (-1.5,-0.5,0.5,1.5)]
+b=b.difference(shapely.union_all([Point(p).buffer(0.5,quad_segs=12) for p in jp]))
+print("backup holes rel axis",[np.round(p-C,2).tolist() for p in jp])
 parts=extr(b,2.0,0.8)+[m for r in leds for m in extr(r,2.75,1.75)]
-if con is not None: parts+=extr(con,2.75,6.05)
+if con is not None: parts+=extr(con,2.75,7.05)
 print("open parts",[i for i,m in enumerate(parts) if not m.is_watertight])
 mesh=trimesh.util.concatenate(parts)
 try:
@@ -92,7 +106,8 @@ for g in ([b] if b.geom_type=="Polygon" else b.geoms):
     for h in g.interiors: ax.fill(*h.xy,color="white")
 for i,r in enumerate(leds): ax.fill(*r.exterior.xy,color="#ffb300" if i<38 else "#29b6f6")
 if con is not None: ax.fill(*con.exterior.xy,color="#e53935")
+for q in jp: ax.add_patch(plt.Circle(q,0.8,color="white",zorder=5))
 ax.plot(*reader.exterior.xy,color="k",lw=1)
 ax.plot(*wall.exterior.xy,"k--",lw=.8);ax.add_patch(plt.Circle(C,Ri,fill=False,ls="--"))
-ax.set_aspect("equal");ax.axis("off");ax.set_title("LED board dummy, seen from inside the ornament\nyellow: 38 outer, blue: 34 mouse, red: plug, black box: reader, dashed: clear walls")
+ax.set_aspect("equal");ax.axis("off");ax.set_title("LED board dummy, seen from inside the ornament\nyellow: 38 outer, blue: 34 mouse, red: XH plug, small dots: backup holes, black box: reader, dashed: clear walls")
 plt.tight_layout();plt.savefig(OUT+"/LED_board_dummy.png",dpi=110)
