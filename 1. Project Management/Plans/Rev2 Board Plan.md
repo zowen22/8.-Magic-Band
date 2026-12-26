@@ -131,3 +131,4 @@ Coordinator check 2026-12-25: rev1 (40x40, proven working, B.Cu ground pour) rea
 - Idea: lengthen two or four stake pins with a 5 mm sleeve so they also hold our board (takes USB plug force off the header pins).
 - Idea: LED ring PCB to replace the outer strip. Must be a split ring (a closed copper loop around the antenna would hurt reading). Mouse outline sits over the antenna, so keep a strip there.
 - Waiting: photo of LEDs installed, to see where both strips sit.
+- LED strip cost (@user 2026-12-25): $43.99 per 5 m (16.4 ft), 160 LED/m, about $0.055 per LED; outer 38 = $2.09, both strips $3.96. Outer ring PCB estimate $4.20-5.40 at 50+ units, $7.90-9.80 at 5. Lengthened stake pins rejected by @user (too weak).
