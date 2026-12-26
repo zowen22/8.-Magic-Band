@@ -33,6 +33,8 @@ Both chains run **clockwise seen from the LED side**, which is **counter-clockwi
 
 Colour order GRB, 12 mA per channel: about 2.6 A full white, 1.0 A at the firmware's 40% cap. Calculated board drop (5V + GND): 91 mV full white, 37 mV at 40% (copper only; cable and connector not included).
 
+**To test fit, print `PRINT_ME_LED_board_fit.stl`** (exported from the final board, flat side down). `LED_board_dummy.stl` is the older concept.
+
 ## Mechanical
 
 - Five 3.1 mm unplated holes. Four take new stake pins at (0, 35.3), (0, -35.3), (-34.8, 0), (34.8, 0), with no parts or exposed copper under a 4.6 mm head.
