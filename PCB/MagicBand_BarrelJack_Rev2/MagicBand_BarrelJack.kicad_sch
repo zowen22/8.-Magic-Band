@@ -5162,139 +5162,13 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x03")
-		(at 250 100 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "b40f69e2-9b79-4149-aa5a-6e0ba3c4657d")
-		(property "Reference" "J6"
-			(at 250 94 0)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Value" "LED_OUTER_RING_3P"
-			(at 250 96.5 0)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "LCSC" "C293633"
-			(at 250 100 0)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-		(property "Footprint" "Connector_Molex:Molex_PicoBlade_53398-0371_1x03-1MP_P1.25mm_Vertical"
-			(at 250 100 0)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-		(property "Datasheet" ""
-			(at 250 100 0)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-		(pin "1" (uuid "0b2469e6-4111-42ff-bd03-ddeae7deee60"))
-		(pin "2" (uuid "e4120dc0-e534-46a9-b4d2-c6ec705c1bae"))
-		(pin "3" (uuid "f792f224-8b0b-41fe-ad86-737838787823"))
-		(instances
-			(project "MagicBand_BarrelJack"
-				(path "/bcfef247-dfd6-4ae3-b42f-2bc22ccfcf8a"
-					(reference "J6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 244.92 97.46) (xy 247.46 97.46))
-		(stroke (width 0) (type default))
-		(uuid "14414e9c-7ab9-4c2c-9395-8e49edf35c9e")
-	)
-	(global_label "LED1_OUT"
-		(shape passive)
-		(at 250.0 102.54 0)
-		(fields_autoplaced yes)
-		(effects (font (size 1.27 1.27)) (justify left))
-		(uuid "766e62ce-15d9-4ea0-bbb9-4a460fb69e0c")
-	)
-	(wire
-		(pts (xy 244.92 100.0) (xy 255.08 100.0))
-		(stroke (width 0) (type default))
-		(uuid "38a51a65-e396-45fe-974e-4ecfb8c07028")
-	)
-	(symbol
-		(lib_id "power:+5V")
-		(at 247.46 97.46 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "7ccecfd9-b930-410b-aee4-b54548690335")
-		(property "Reference" "#PWR7cce"
-			(at 247.46 93.96 0)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-		(property "Value" "+5V"
-			(at 247.46 99.96 0)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Footprint" ""
-			(at 247.46 97.46 0)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-		(property "Datasheet" ""
-			(at 247.46 97.46 0)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-		(pin "1" (uuid "94b93a17-74f4-4e87-88e1-54fed7c4abe8"))
-		(instances
-			(project "MagicBand_BarrelJack"
-				(path "/bcfef247-dfd6-4ae3-b42f-2bc22ccfcf8a"
-					(reference "#PWR7cce")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts (xy 244.92 102.54) (xy 250.0 102.54))
-		(stroke (width 0) (type default))
-		(uuid "2294abb4-a9ee-489d-a946-42ca1864619e")
-	)
-		(symbol
-		(lib_id "power:GND")
-		(at 255.08 100 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "ae7321b0-04bb-4572-a9bc-206da6c4ae31")
-		(property "Reference" "#PWRJ6G1"
-			(at 255.08 96.5 0)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-		(property "Value" "GND"
-			(at 255.08 102.5 0)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Footprint" ""
-			(at 255.08 100 0)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-		(property "Datasheet" ""
-			(at 255.08 100 0)
-			(effects (font (size 1.27 1.27)) (hide yes))
-		)
-		(pin "1" (uuid "5dab99e0-fba3-4d34-9bc4-b676b3babf5f"))
-		(instances
-			(project "MagicBand_BarrelJack"
-				(path "/bcfef247-dfd6-4ae3-b42f-2bc22ccfcf8a"
-					(reference "#PWRJ6G1")
-					(unit 1)
-				)
-			)
-		)
-	)
+	
+	
+	
+	
+	
+	
+		
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
 		(at 250 130 0)
@@ -6122,19 +5996,19 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "0c7ae901-a06a-465b-96f2-6336626926c0")
-		(property "Reference" "J10"
+		(property "Reference" "J6"
 			(at 335.28 93.98 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Value" "LED_INNER_RING_4P"
+		(property "Value" "LED_BOARD_XH4"
 			(at 335.28 96.52 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "LCSC" "C17617036"
+		(property "LCSC" "C3029469"
 			(at 335.28 101.6 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
-		(property "Footprint" "Connector_Molex:Molex_PicoBlade_53398-0471_1x04-1MP_P1.25mm_Vertical"
+		(property "Footprint" "MagicBand:XH_4P_SMD_Vertical_C3029469"
 			(at 335.28 101.6 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6149,7 +6023,7 @@
 		(instances
 			(project "MagicBand_BarrelJack"
 				(path "/bcfef247-dfd6-4ae3-b42f-2bc22ccfcf8a"
-					(reference "J10")
+					(reference "J6")
 					(unit 1)
 				)
 			)
@@ -6202,7 +6076,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 325.12 101.6 0)
+		(at 325.12 106.68 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6210,7 +6084,7 @@
 		(dnp no)
 		(uuid "7f5e4569-10c2-4752-8678-e391babe8d78")
 		(property "Reference" "#PWRJ102"
-			(at 325.12 93.98 0)
+			(at 325.12 106.68 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Value" "GND"
@@ -6218,11 +6092,11 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Footprint" ""
-			(at 325.12 101.6 0)
+			(at 325.12 106.68 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(property "Datasheet" ""
-			(at 325.12 101.6 0)
+			(at 325.12 106.68 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
 		(pin "1" (uuid "c4dc3d2e-1a37-42e6-97a5-98cde915de1d"))
@@ -6247,7 +6121,7 @@
 		(effects (font (size 1.27 1.27)) (justify right))
 		(uuid "17518971-d71b-4f64-96ea-0468a1537f3a")
 	)
-	(no_connect (at 330.2 106.68) (uuid "19bd1e7e-be62-4890-96ff-6eff7099cdc5"))
+	
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
 		(at 335.28 127 0)
@@ -6349,11 +6223,11 @@
 			(at 335.28 144.78 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Value" "SPARE_PADS_1x04"
+		(property "Value" "SPARE_HOLES_1x04"
 			(at 335.28 147.32 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "MagicBand:SparePads_1x04_P1.27mm_SMD"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical"
 			(at 335.28 152.4 0)
 			(effects (font (size 1.27 1.27)) (hide yes))
 		)
@@ -6972,9 +6846,9 @@
 	(symbol (lib_id "MagicBand:USB_C_16P") (at 39.37 204.47 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3e321090-5a4c-5f21-9f92-9d166ca6ade8")
 		(property "Reference" "J14" (at 39.37 189.23 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "USB_C_AUDIO_LOAD" (at 39.37 191.77 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12" (at 39.37 204.47 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "MagicBand:USB_C_Receptacle_SHOUHAN_TYPE-C-16PLT-H6.5_Vertical" (at 39.37 204.47 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 39.37 204.47 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "LCSC" "C165948" (at 39.37 204.47 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C3151748" (at 39.37 204.47 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "A1" (uuid "66f49401-ac08-5541-852f-0a355533a929"))
 		(pin "A4" (uuid "e6a356b2-77e2-5a26-8f45-eb5ccad0d261"))
 		(pin "A5" (uuid "2ae1604c-80eb-5be5-8083-4efa04da0d20"))
@@ -7176,10 +7050,10 @@
 	(global_label "TX_DATA" (shape passive) (at 49.53 274.32 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "bac2cbc9-b44f-5400-bddf-e75877fe5d41"))
 	(symbol (lib_id "Device:R") (at 74.93 270.51 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "17f3d417-265e-5314-bba5-ff12f1ab23fd")
 		(property "Reference" "R16" (at 74.93 260.35 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "330R" (at 74.93 262.89 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "100R" (at 74.93 262.89 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 74.93 270.51 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 74.93 270.51 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "LCSC" "C23138" (at 74.93 270.51 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C22775" (at 74.93 270.51 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "65e41910-0969-5bd0-b46d-dcba42f6adb0"))
 		(pin "2" (uuid "c8e189c7-28f0-5e7e-a65e-3a229332e674"))
 		(instances (project "MagicBand_BarrelJack" (path "/bcfef247-dfd6-4ae3-b42f-2bc22ccfcf8a" (reference "R16") (unit 1))))
@@ -7200,10 +7074,10 @@
 	(global_label "GND" (shape passive) (at 100.33 274.32 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "43050276-4505-5b5b-9843-e7eea4513e62"))
 	(symbol (lib_id "Device:R") (at 124.46 270.51 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4c0a6242-e521-5363-a86e-fcd9c420c9c8")
 		(property "Reference" "R18" (at 124.46 260.35 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "330R" (at 124.46 262.89 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "100R" (at 124.46 262.89 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 124.46 270.51 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 124.46 270.51 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "LCSC" "C23138" (at 124.46 270.51 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C22775" (at 124.46 270.51 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "aedd23e3-c4b1-5427-a39e-d0c1b5a7a8cf"))
 		(pin "2" (uuid "59e705ec-5259-5cd9-b95e-ca488507d5c4"))
 		(instances (project "MagicBand_BarrelJack" (path "/bcfef247-dfd6-4ae3-b42f-2bc22ccfcf8a" (reference "R18") (unit 1))))
@@ -7236,6 +7110,8 @@
 	(global_label "SW_IN" (shape passive) (at 175.26 274.32 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid "025c0b5b-df0e-54d3-add0-0b56cbaa21fc"))
 	(global_label "PWR_RAW" (shape passive) (at 242.00 130.00 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "dbb0f8f9-e9fa-5e40-878a-5996a7504a9c"))
 	(global_label "PWR_FUSED" (shape passive) (at 242.00 182.54 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "23e874fb-0688-5d60-8cc3-93adcc5b8dd8"))
+	(global_label "LED1_OUT" (shape passive) (at 325.12 101.6 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "7050bfb6-aaa9-5680-a464-f3eb664b30de"))
+	(wire (pts (xy 325.12 106.68) (xy 330.2 106.68)) (stroke (width 0) (type default)) (uuid "b8899228-4c12-5996-bc12-aed181e2e654"))
 	(sheet_instances
 		(path "/"
 			(page "1")
