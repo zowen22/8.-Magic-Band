@@ -26,7 +26,7 @@ Order, assembly and test: `1. Project Management/Build Instructions - Mk2 Barrel
 
 - **39.12 x 60 mm**, the RC522 reader's outline; 2 layers, **1.6 mm**, SMD on the side away from the reader.
 - Reader header J2 on the left edge at the reader's own pin positions (the model's row is 0.8 mm off the reader centre). No stake cutouts (removed 2026-12-26: the reader is staked before this board goes on).
-- Layout: parts in rows and columns by function, all silk text horizontal and clear of pads. Top right corner: `art/pirate_head.json` (from the user's artwork file) on the top silk, about 9.8 x 11.6 mm, no parts under it. To make room J8 moved 0.6 mm and J13/J15 about 1.2 mm toward the header end.
+- Layout: parts in rows and columns by function, all silk text horizontal and clear of pads. Top right corner: `art/pirate_head.json` (from the user's artwork file) on the top silk, about 9.8 x 11.6 mm, no parts under it. Moved toward the header end: J8 0.6 mm, J9 0.8 mm, J13 1.2 mm, J15 1.6 mm.
 - Antenna area (right of x = 18 mm from the left edge): no copper pour; ground there is a track tree.
 - J6: one XH 4-pin (C3029469) to the LED ring board: 1 +5V (after F1 and Q1), 2 outer data (D5), 3 mouse data (D2), 4 GND. R16/R18 are 100R (source termination; the LED board already has 330R per line).
 - J14: vertical USB-C (C3151748). Its maker recommends a 0.8 mm board; on 1.6 mm the shell legs end inside the holes (paste openings added, check the joints). No clearly better part was found by name in a quick JLCPCB search; datasheets of alternatives were not compared.
