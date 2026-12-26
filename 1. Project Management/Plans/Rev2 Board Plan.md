@@ -97,3 +97,10 @@ Maker datasheets, most as hosted by LCSC, against the pads in the .kicad_pcb. "V
 ## Later revision idea: one USB-C port for code and chime (reviewed 2026-12-25, not for Rev2)
 
 Needs a USB serial chip (CH340C type), a USB hub or a data-line selector, USB power to the ATmega, a bootloader (one ISP touch per new board still required) and a new review and test batch. PD1 (TX) is shared with the sound chip. Only worth it if finished units need reflashing often.
+
+## Shell fit check 2026-12-25 (user's reader STEP + "Front Shell Assembly For Claude.3mf" in OneDrive)
+
+- Reader holes match the four heat-stake pins within 0.35mm; reader sits centred on the shell axis, header end toward D/C pins.
+- With a 5mm gap: board back at 8.5mm and top at 10.1mm from the front face; farthest board point 43.3mm from the axis, wall there about 47mm. No clashes. Tallest part (J9 header) reaches 19.2mm. Staked pin heads must finish below 8.5mm.
+- Board overhangs the reader 8.2mm on one long side and 3.1mm past the header end (replaces the earlier 23mm/7mm estimate). Mating plugs not modelled.
+- J14 (right angle) cannot take a plug once installed: about 14mm to the wall. Option: vertical USB-C, e.g. C3151748 (6.5mm) or C3151749 (10mm), datasheet/stock/footprint not checked; needs placement, reroute, checks.
