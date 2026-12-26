@@ -82,4 +82,4 @@ text("MagicBand Mk2", 34.0, 27.8, F)
 text("READER THIS SIDE", 30.0, 20.0, Bk, 1.2)
 text("MagicBand Mk2", 30.0, 23.0, Bk, 1.0)
 
-art(here / "art" / "pirate_head.json", 49.6, 0.45, 0.955)
+art(here / "art" / "pirate_head.json", 49.3, 1.6, 1.0)
