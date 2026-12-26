@@ -1,0 +1,76 @@
+import sys,pickle;sys.path.append(sys.argv[1]+"/lib")
+import numpy as np,trimesh,shapely,matplotlib;matplotlib.use("Agg");import matplotlib.pyplot as plt
+from shapely.geometry import Polygon,Point,MultiPoint
+S,OUT=sys.argv[1],sys.argv[2]
+P=pickle.load(open(S+"/data/shell.pkl","rb"));C=np.array([128.,128.])
+def loops(name,z):
+    n,g,v,f=[p for p in P if p[1]==name][0]
+    s=trimesh.Trimesh(v,f,process=False).section(plane_origin=[0,0,z],plane_normal=[0,0,1])
+    return [Polygon(l[:,:2]) for l in s.discrete]
+wall=max(loops("2",1.0),key=lambda p:p.area)          # outer edge of clear mouse wall
+ringin=min(loops("6",1.0),key=lambda p:p.area)         # inner edge of clear outer ring
+Ri=np.linalg.norm(np.array(ringin.exterior.coords)-C,axis=1).min()
+GAP=0.3; R=Ri-GAP
+disc=Point(C).buffer(R,quad_segs=64); cut=wall.buffer(GAP,join_style="mitre")
+board=disc.difference(cut)
+def rect(c,t):  # 4 long along t, 2 deep
+    t=t/np.linalg.norm(t);n=np.array([-t[1],t[0]])
+    return Polygon([c+2*t+n,c-2*t+n,c-2*t-n,c+2*t-n])
+outer=[]
+rc=np.sqrt(R**2-4)-1
+for i in range(38):
+    a=2*np.pi*(i+0.5)/38;u=np.array([np.cos(a),np.sin(a)]);outer.append(rect(C+rc*u,np.array([-u[1],u[0]])))
+path=cut.buffer(1.0).exterior;L=path.length;inner=[];moved=0
+for i in range(34):
+    s=(i+0.5)*L/34
+    p=np.array(path.interpolate(s).coords[0]);t=np.array(path.interpolate(s+1).coords[0])-np.array(path.interpolate(s-1).coords[0])
+    r=rect(p,t);n=np.array([-t[1],t[0]])/np.linalg.norm(t)
+    q=np.array(cut.exterior.interpolate(cut.exterior.project(Point(p))).coords[0]);away=(p-q)/np.linalg.norm(p-q)
+    k=0
+    while r.intersection(cut).area>0.01 and k<40: p=p+0.05*away;r=rect(p,t);k+=1
+    moved+=k>0;inner.append(r)
+leds=outer+inner
+ov=[(i,j) for i in range(len(leds)) for j in range(i) if leds[i].intersection(leds[j]).area>0.01]
+pinA=np.array([153.51,121.84]);pins=[pinA]
+allled=shapely.union_all(leds)
+free=board.difference(allled.buffer(0.4)).buffer(-0.2)
+xs=np.arange(88,168,0.25);X,Y=np.meshgrid(xs,xs);pts=shapely.points(X.ravel(),Y.ravel())
+free_b=board.buffer(-2.2).difference(allled.buffer(1.6))  # 3.1 hole plus stake head
+cand=np.c_[X.ravel(),Y.ravel()][shapely.contains(free_b,pts)]
+print("stake candidates",len(cand))
+while len(pins)<4 and len(cand):
+    d=np.min([np.linalg.norm(cand-p,axis=1) for p in pins],axis=0);k=d.argmax()
+    if d[k]<15: break
+    pins.append(cand[k])
+holes=shapely.union_all([Point(p).buffer(1.55,quad_segs=24) for p in pins])
+b=board.difference(holes)
+def extr(poly,z,h):
+    polys=list(poly.geoms) if poly.geom_type=="MultiPolygon" else [poly]
+    out=[]
+    for pl in polys:
+        tris=shapely.constrained_delaunay_triangles(pl)
+        V=np.vstack([np.array(t.exterior.coords)[:3] for t in tris.geoms])
+        for i in range(0,len(V),3):
+            a,c,d=V[i:i+3]
+            if (c-a)[0]*(d-a)[1]-(c-a)[1]*(d-a)[0]<0: V[i+1],V[i+2]=d.copy(),c.copy()
+        V,inv=np.unique(np.round(V,5),axis=0,return_inverse=True)
+        m=trimesh.creation.extrude_triangulation(V,inv.reshape(-1,3),h);m.apply_translation([0,0,z]);out.append(m)
+    return out
+parts=extr(b,2.0,0.8)+[m for r in leds for m in extr(r,2.79,1.71)]
+mesh=trimesh.util.concatenate(parts)
+try:
+    u=trimesh.boolean.union(parts);mesh=u
+except Exception as e: print("no union:",type(e).__name__)
+mesh.export(OUT+"/LED_board_dummy.stl")
+print("R",round(R,2),"wall ring inner",round(float(Ri),2),"parts",b.geom_type,"inner path",round(L,1),"pitch",round(L/34,2),"outer pitch",round(2*np.pi*rc/38,2))
+print("moved",moved,"led overlaps",ov,"led area off board",[i for i,r in enumerate(leds) if r.difference(board).area>0.05])
+print("min web width",round(float(Point(C).distance(Point(C))+min(R-np.linalg.norm(np.array(c)-C) for c in cut.exterior.coords)),2))
+print("pins rel axis",[np.round(p-C,2).tolist() for p in pins])
+fig,ax=plt.subplots(figsize=(9,9))
+for g in ([b] if b.geom_type=="Polygon" else b.geoms):
+    ax.fill(*g.exterior.xy,color="#2e7d32")
+    for h in g.interiors: ax.fill(*h.xy,color="white")
+for i,r in enumerate(leds): ax.fill(*r.exterior.xy,color="#ffb300" if i<38 else "#29b6f6")
+ax.plot(*wall.exterior.xy,"k--",lw=.8);ax.add_patch(plt.Circle(C,Ri,fill=False,ls="--"))
+ax.set_aspect("equal");ax.axis("off");ax.set_title("LED board dummy, seen from inside the ornament\nyellow: 38 outer, blue: 34 mouse, dashed: clear walls")
+plt.tight_layout();plt.savefig(OUT+"/LED_board_dummy.png",dpi=110)
