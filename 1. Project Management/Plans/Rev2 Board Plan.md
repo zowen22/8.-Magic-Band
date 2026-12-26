@@ -111,3 +111,14 @@ Needs a USB serial chip (CH340C type), a USB hub or a data-line selector, USB po
 - J2: center the reader pin row on the board along the row's axis (now 7.25mm off toward the bottom edge in board_top view). @user to confirm that is the axis meant.
 - Silk: remove the "Front" / "Right" texts.
 - Do not order the current Rev2 files.
+
+## Reader-outline redesign: stopped, does not fit (2026-12-25)
+
+Requested batch: board = reader outline (39.12x60), antenna area left empty, vertical USB-C, J12 as 22AWG holes, silk relabel, four stake-head holes. **Board, schematic and fab files are unchanged.** Still do not order them.
+
+- Antenna: the loop copper starts about 12mm toward the header from the reader's centre (18mm in from the header-end edge) and runs to the far end, full width. Basis: photo in https://www.handsontec.com/dataspecs/RC522.pdf; its cap column and lower holes match the user's STEP. Not measured on the user's module.
+- Usable strip: 39x18mm, about 550mm2 per side after the header and stake holes. Parts need about 1260mm2 (courtyards plus far-side pins): over 100% even with assembly on both sides. With J9 replaced by small pads, about 100%. Not routable.
+- The current 40x39.5 board covers about 19mm of the loop's length (close to half), so it is a real read-range risk.
+- Option (recommended, needs @user OK): D-shaped board. Nothing past the antenna line; the header end widens to about 80x30mm toward the shell wall. About 1850mm2, all parts on top. By area and a shell-mesh radius check only, not placed or routed. Shell wall 46mm radius, ribs from 40.7mm end 8.0mm from the front (board back is at 8.5).
+- Ready to use: `MagicBand.pretty/USB_C_Receptacle_SHOUHAN_TYPE-C-16PLT-H6.5_Vertical.kicad_mod` (C3151748, 47k in JLCPCB stock that day). Maker recommends a 0.8mm board; on 1.6mm the shell pins do not come through.
+- J2 at reader coordinates: row y=-28.14, pin 1 x=-9.69 (2.54mm pitch centred on the model's row; the model is drawn at 2.50mm, check the real module).
