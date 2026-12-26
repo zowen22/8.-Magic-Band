@@ -22,13 +22,19 @@ for i in range(38):
     a=2*np.pi*(i+0.5)/38;u=np.array([np.cos(a),np.sin(a)]);outer.append(rect(C+rc*u,np.array([-u[1],u[0]])))
 path=cut.buffer(1.0).exterior;L=path.length;inner=[];moved=0
 for i in range(34):
-    s=(i+0.5)*L/34
-    p=np.array(path.interpolate(s).coords[0]);t=np.array(path.interpolate(s+1).coords[0])-np.array(path.interpolate(s-1).coords[0])
-    r=rect(p,t);n=np.array([-t[1],t[0]])/np.linalg.norm(t)
-    q=np.array(cut.exterior.interpolate(cut.exterior.project(Point(p))).coords[0]);away=(p-q)/np.linalg.norm(p-q)
-    k=0
-    while r.intersection(cut).area>0.01 and k<40: p=p+0.05*away;r=rect(p,t);k+=1
-    moved+=k>0;inner.append(r)
+    best=None
+    for ds in sorted(np.arange(-1.5,1.51,0.1),key=abs):
+        s=(i+0.5)*L/34+ds
+        p=np.array(path.interpolate(s).coords[0]);tg=np.array(path.interpolate(s+1.5).coords[0])-np.array(path.interpolate(s-1.5).coords[0])
+        n=np.array([-tg[1],tg[0]])/np.linalg.norm(tg)
+        q=np.array(cut.exterior.interpolate(cut.exterior.project(Point(p))).coords[0]);away=(p-q)/np.linalg.norm(p-q)
+        for k in np.arange(0,1.51,0.05):
+            r=rect(p+k*away,tg)
+            if r.difference(board).area<0.01 and all(r.intersection(o).area<0.01 for o in inner+outer):
+                cost=abs(ds)+k
+                if best is None or cost<best[0]: best=(cost,r)
+                break
+    moved+=best[0]>0.05;inner.append(best[1])
 leds=outer+inner
 ov=[(i,j) for i in range(len(leds)) for j in range(i) if leds[i].intersection(leds[j]).area>0.01]
 pinA=np.array([153.51,121.84]);pins=[pinA]
@@ -56,7 +62,8 @@ def extr(poly,z,h):
         V,inv=np.unique(np.round(V,5),axis=0,return_inverse=True)
         m=trimesh.creation.extrude_triangulation(V,inv.reshape(-1,3),h);m.apply_translation([0,0,z]);out.append(m)
     return out
-parts=extr(b,2.0,0.8)+[m for r in leds for m in extr(r,2.79,1.71)]
+parts=extr(b,2.0,0.8)+[m for r in leds for m in extr(r,2.75,1.75)]
+print("open parts",[i for i,m in enumerate(parts) if not m.is_watertight])
 mesh=trimesh.util.concatenate(parts)
 try:
     u=trimesh.boolean.union(parts);mesh=u
