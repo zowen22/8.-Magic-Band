@@ -1,0 +1,5 @@
+*.rpt
+netlist.net
+*.kicad_prl
+*-backups/
+__pycache__/
