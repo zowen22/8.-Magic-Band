@@ -11,7 +11,7 @@ One board between the shell's outer circle and the mouse outline: 38 side-emitti
 
 ## Plug and cable
 
-| Pin | This board | Main board (to be designed) |
+| Pin | This board | Main board J6 |
 |---|---|---|
 | 1 | GND | 5V |
 | 2 | Mouse data | Outer data |
