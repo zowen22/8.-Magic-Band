@@ -53,18 +53,18 @@ text("BOARD", 21.9, 5.5, F)
 text("J6 LED BOARD", 33.0, 11.8, Bk)
 
 # J8 power in: pin 1 = +5V
-text("+", 48.75, PIN("J8", "1")[1], F, 1.0)
-text("-", 48.75, PIN("J8", "2")[1], F, 1.0)
+text("+", 41.1, PIN("J8", "1")[1], F, 0.8)
+text("-", 41.1, PIN("J8", "2")[1], F, 0.8)
 text("J8 5V", 45.6, 9.75, F)
 text("+5V", 46.4, PIN("J8", "1")[1], Bk, just="L")
 text("GND", 46.4, PIN("J8", "2")[1], Bk, just="L")
 text("J8 5V DC ONLY", 44.6, 11.0, Bk)
 
 # speaker
-text("J13 SPK", 51.3, 13.1, F)
-text("J15 SPKR", 51.1, 29.0, F)
-text("J13 SPEAKER 8R", 53.0, 16.0, Bk, just="R")
-text("J15 SPEAKER 8R", 53.0, 23.7, Bk, just="R")
+text("J13 SPK", 51.3, 16.6, F)
+text("J15 SPKR", 51.1, 32.5, F)
+text("J13 SPEAKER 8R", 53.0, 19.5, Bk, just="R")
+text("J15 SPEAKER 8R", 53.0, 26.6, Bk, just="R")
 
 # J3 RF transmitter module: names in one column left of the pads
 for n, s in (("4", "EN"), ("1", "DATA"), ("2", "3V3"), ("3", "GND")):
@@ -72,8 +72,8 @@ for n, s in (("4", "EN"), ("1", "DATA"), ("2", "3V3"), ("3", "GND")):
     text(s, 56.75, y, F, just="R")
     text(s, 56.75, y, Bk, just="R")
 for side in (F, Bk):
-    text("ANT", 57.8, 12.8, side)
-    text("J3 RF", 57.4, 24.4, side)
+    text("ANT", 57.8, 16.3, side)
+    text("J3 RF", 57.4, 27.9, side)
 
 text("J14 USB", 51.0, 35.25, F, just="L")
 text("J14 AUDIO LOAD", 43.6, 28.0, Bk)
@@ -82,7 +82,7 @@ text("MagicBand Mk2", 34.0, 27.8, F)
 text("READER THIS SIDE", 30.0, 20.0, Bk, 1.2)
 text("MagicBand Mk2", 30.0, 23.0, Bk, 1.0)
 
-art(here / "art" / "pirate_head.json", 49.9, 1.9, 0.9)
-text("YO HO YO HO", 54.6, 1.0, F, 0.9, width=0.75)
-text("A PIRATE'S LIFE", 54.6, 10.45, F, 0.9, width=0.7)
-text("FOR ME", 54.6, 11.8, F, 0.9, width=0.75)
+art(here / "art" / "pirate_head.json", 48.1, 1.9, 1.11)
+text("YO HO YO HO", 53.9, 1.0, F, 0.9, width=0.75)
+text("A PIRATE'S LIFE", 53.9, 12.4, F, 0.9, width=0.7)
+text("FOR ME", 53.9, 13.75, F, 0.9, width=0.75)

@@ -156,8 +156,8 @@ mid("C12", 46.2, 17.6, 90)
 mid("C13", 35.6, 19.4)
 mid("U4", 32.8, 23.4)
 mid("U3", 42.75, 23.4, 90)
-mid("J13", 51.1, 19.0, 90)
-mid("J15", 51.1, 26.4, 90)
+mid("J13", 51.1, 22.5, 90)
+mid("J15", 51.1, 29.9, 90)
 # USB: connector, ESD array on its axis, CC resistors either side, D3 over R21
 at("J14", 43.625, 35.25)
 mid("U5", 43.625, 30.15, 90)
@@ -166,7 +166,7 @@ mid("R7", 49.55, 35.25, 90)
 mid("D3", 37.3, 30.2)
 mid("R21", 37.3, 32.4)
 # RF transmitter on the right end; pin 1 = DATA, EN above it, antenna pin above that
-at("J3", 57.8, 17.0)
+at("J3", 57.8, 20.5)
 # hand-soldered holes along the bottom edge; J9 ISP
 mid("J12", 6.4, 37.0, 90)
 mid("J11", 4.0, 31.9, 90)
@@ -216,7 +216,7 @@ def keepout(name, x0, y0, x1, y1):
     b.Add(z)
 
 
-keepout("RF antenna pin", 57.8 - 2.0, 17.0 - 7.54, W, 17.0 - 3.94)
+keepout("RF antenna pin", 57.8 - 2.0, 20.5 - 7.54, W, 20.5 - 3.94)
 
 
 # ---- silk ----
