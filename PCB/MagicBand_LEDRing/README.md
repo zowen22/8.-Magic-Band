@@ -37,9 +37,17 @@ Colour order GRB, 12 mA per channel: about 2.6 A full white, 1.0 A at the firmwa
 
 ## Mechanical
 
-- Five 3.1 mm unplated holes. Four take new stake pins at (0, 35.3), (0, -35.3), (-34.8, 0), (34.8, 0), with no parts or exposed copper under a 4.6 mm head.
+- Five 3.3 mm unplated holes (footprint names still say 3.1mm). Four take new stake pins at (0, 35.3), (0, -35.3), (-34.8, 0), (34.8, 0), with no parts or exposed copper under a 4.6 mm head.
 - The fifth, at (25.5, -6.2), passes one of the **reader's** existing stake pins. Nothing is staked on this board there. **Do not trim that pin.**
 - Changes from the printed dummy: plug moved to y = 27.0 (the real connector body is 15 mm wide, the dummy assumed 12.5), backup holes moved to x = -9.3, three mouse LEDs near the reader pin slid up to 1.4 mm.
+
+## Looser fit (2026-12-27, after the printed dummy fit well but tight)
+
+- Outer edge in 0.18 mm (gap to the clear ring 0.48), mouse cutout out 0.1 mm (gap 0.40), holes 3.1 -> 3.3 mm.
+- Edited in place, not regenerated: a full re-route would not converge with the trimmed edge. A few copper points moved (max 0.08 mm), D49/D50 moved under 0.05 mm, DO10 and DO29 re-routed. **`design.py` + `route_board.py` do not reproduce this board**; edit the .kicad_pcb.
+- Board edge-clearance rule lowered from 0.3 to 0.2 mm (JLCPCB's routed-edge minimum).
+- Unchanged: trace widths, no pours, plug position, heights (LED tops 4.8 mm from the face, reader board at 5.5 mm).
+- DRC with parity (all severities): 0. verify.py and check_shell.py pass.
 
 ## Checks (2026-12-26)
 

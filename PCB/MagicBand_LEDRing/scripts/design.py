@@ -665,7 +665,7 @@ pro = {
     "meta": {"filename": f"{NAME}.kicad_pro", "version": 3},
     "board": {"design_settings": {"rules": {
         "min_clearance": 0.15, "min_track_width": 0.15, "min_via_diameter": 0.45, "min_through_hole_diameter": 0.3,
-        "min_copper_edge_clearance": 0.3, "min_hole_clearance": 0.2, "min_hole_to_hole": 0.25, "min_via_annular_width": 0.1}}},
+        "min_copper_edge_clearance": 0.2, "min_hole_clearance": 0.2, "min_hole_to_hole": 0.25, "min_via_annular_width": 0.1}}},
     "net_settings": {"meta": {"version": 4}, "classes": [netclass("Default", 0.2, priority=2147483647), netclass("Power", 0.4, priority=0)],
                      "netclass_patterns": [{"netclass": "Power", "pattern": "+5V"}, {"netclass": "Power", "pattern": "GND"}]},
 }

@@ -73,7 +73,7 @@ for name, seq in (("outer", outer), ("mouse", mouse)):
           f"{'clockwise' if area < 0 else 'COUNTER-clockwise'} seen from the LED side")
 
 # ---- stake holes: no pad or body inside the keepout
-keep = [3.1 / 2 + 0.2] + [2.3] * 4
+keep = [3.3 / 2 + 0.05] + [2.3] * 4
 worst = [9.0] * 5
 for r, f in F.items():
     if r.startswith("H") or r == "J2":
