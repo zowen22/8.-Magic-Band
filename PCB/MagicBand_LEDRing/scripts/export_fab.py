@@ -36,8 +36,8 @@ assert all(lcsc.get(r["Ref"]) in PARTS for r in rows), [r["Ref"] for r in rows i
 with open(here / f"{name}_CPL.csv", "w", newline="") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
-    for r in rows:      # KiCad rotations, except J1 turned 180 (XH socket, seen on the JLCPCB preview); others unchecked
-        w.writerow([r["Ref"], f'{float(r["PosX"]):.4f}mm', f'{float(r["PosY"]):.4f}mm', "Top", round((float(r["Rot"]) + (180 if r["Ref"] == "J1" else 0)) % 360, 2)])
+    for r in rows:      # KiCad rotations; J1 and the LEDs turned 180: JLCPCB's footprints (part pages, C3029469 and C52941387) are drawn that way round
+        w.writerow([r["Ref"], f'{float(r["PosX"]):.4f}mm', f'{float(r["PosY"]):.4f}mm', "Top", round((float(r["Rot"]) + (180 if r["Ref"] == "J1" or r["Ref"].startswith("D") else 0)) % 360, 2)])
 with open(here / f"{name}_BOM.csv", "w", newline="") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(["Comment", "Designator", "Footprint", "JLCPCB Part #"])

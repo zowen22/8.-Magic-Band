@@ -6,7 +6,7 @@ One board between the shell's outer circle and the mouse outline: 38 side-emitti
 
 - Files: `MagicBand_LEDRing_Gerbers.zip`, `MagicBand_LEDRing_BOM.csv`, `MagicBand_LEDRing_CPL.csv`.
 - Options: 2 layers, **0.8 mm**, **black** solder mask, vias tented, assembly top side only. These are chosen on the order page, not set by the files.
-- **Check every rotation in the placement preview.** CPL rotations are KiCad's and have not been checked against JLCPCB's part models. For an LED, the lens must face away from the board centre on the outer ring and into the cutout on the mouse ring; pin 1 (DIN) is at the right-hand end seen from above with the lens pointing up. A wrong LED rotation ruins the board.
+- **Check every rotation in the placement preview.** 2026-12-27: all 72 LEDs were 180 degrees off (JLCPCB draws C52941387 with pin 1 at the left and the lens down at 0); fixed in the CPL, as J1 already was. The preview draws no lens for this LED, so confirm on JLCPCB's placement drawing. For an LED, the lens must face away from the board centre on the outer ring and into the cutout on the mouse ring; pin 1 (DIN) is at the right-hand end seen from above with the lens pointing up. A wrong LED rotation ruins the board.
 - LEDs are MSL 5a: bake / dry-pack per JLCPCB's prompt; rework needs a 70-75 C, 24 h bake first.
 
 ## Plug and cable
