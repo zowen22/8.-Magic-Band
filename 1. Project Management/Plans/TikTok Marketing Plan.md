@@ -1,9 +1,9 @@
 # TikTok Marketing Plan
 
-Status: draft, 2026-12-28. Listing not posted: TikTok Shop needs sign-in.
+Status: draft, 2026-12-28. Listing not posted: TikTok Shop store not yet approved.
 
 ## Steps
-- [ ] @user sign in to TikTok Shop Seller Center (CAE Chrome). If no seller account exists, register it (ID, tax and bank details are yours to enter)
+- [ ] @user finish the TikTok Shop application (store "CAE.3D" not approved: photo ID and proof of address needed)
 - [ ] @claude build the listing as a draft from the text and photos below
 - [ ] @user approve the listing, then publish
 - [ ] @user film 5 short clips
