@@ -7,7 +7,7 @@ Status: draft, 2026-12-28. Listing not posted: TikTok Shop store not yet approve
 - [ ] @claude build the listing as a draft from the text and photos below
 - [ ] @user approve the listing, then publish
 - [ ] @user film 5 short clips
-- [ ] @claude write captions and a posting calendar
+- [x] @claude write captions and a posting calendar
 
 ## Plan
 - **Season:** ornament demand peaks Oct to mid Dec. Dec 29 to Sep: build audience, test videos. Sep: restock. Oct: push.
@@ -28,3 +28,19 @@ Status: draft, 2026-12-28. Listing not posted: TikTok Shop store not yet approve
 - **Brand names:** "Disney", "MagicBand" and "Mickey" are Disney trademarks. Listing with them, or the mouse shape, can get it removed and strike the shop. The draft avoids the names.
 - **Electrical:** use a UL-listed adapter and outlet; TikTok may ask for documents.
 - **Fees:** referral fee reported at 6%, one source says 8% since Aug 2026. Check Seller Center.
+
+## Captions (brand names left out on purpose)
+1. "Tap. Tree on. That's it." #christmasdecor #handmade
+2. "I got tired of crawling behind the tree, so I built this." #diy #christmas
+3. "Which light colour would you pick?" #christmastree #smallbusiness
+4. "Watch an ornament go from printer to tree." #3dprinting #maker
+5. "We designed our own circuit board for this ornament." #electronics #smallbusiness
+6. "Kids can't stop tapping it." (only with real footage) #christmasmagic
+
+## Posting calendar, first 4 weeks
+| Week | Mon | Wed | Fri |
+|---|---|---|---|
+| 1 | Caption 1 | Caption 4 | Caption 3 |
+| 2 | Caption 2 | Caption 5 | Customer photo |
+| 3 | Caption 1, new angle | Behind the scenes | Caption 3, results |
+| 4 | Best performer remade | Caption 4, longer cut | Q and A from comments |
