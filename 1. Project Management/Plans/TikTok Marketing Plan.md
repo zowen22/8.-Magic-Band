@@ -3,7 +3,8 @@
 Status: draft, 2026-12-28. Listing not posted: TikTok Shop store not yet approved.
 
 ## Steps
-- [ ] @user finish TikTok Shop application step 2 (license photo, number, expiry, address proof), then steps 3 and 4 (step 1 done 2026-12-28)
+- [x] TikTok Shop application submitted and ID verified 2026-12-28; under review, 1 to 3 business days, result by email
+- [ ] @claude after approval: build the listing draft for @user OK before publishing
 - [ ] @claude build the listing as a draft from the text and photos below
 - [ ] @user approve the listing, then publish
 - [ ] @user film 5 short clips
