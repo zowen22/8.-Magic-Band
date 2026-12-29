@@ -3,7 +3,7 @@
 Status: draft, 2026-12-28. Listing not posted: TikTok Shop store not yet approved.
 
 ## Steps
-- [ ] @user finish the TikTok Shop application (store "CAE.3D" not approved: photo ID and proof of address needed)
+- [ ] @user finish TikTok Shop application step 2 (license photo, number, expiry, address proof), then steps 3 and 4 (step 1 done 2026-12-28)
 - [ ] @claude build the listing as a draft from the text and photos below
 - [ ] @user approve the listing, then publish
 - [ ] @user film 5 short clips
