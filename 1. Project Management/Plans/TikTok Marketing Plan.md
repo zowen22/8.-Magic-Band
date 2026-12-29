@@ -1,0 +1,30 @@
+# TikTok Marketing Plan
+
+Status: draft, 2026-12-28. Listing not posted: TikTok Shop needs sign-in.
+
+## Steps
+- [ ] @user sign in to TikTok Shop Seller Center (CAE Chrome). If no seller account exists, register it (ID, tax and bank details are yours to enter)
+- [ ] @claude build the listing as a draft from the text and photos below
+- [ ] @user approve the listing, then publish
+- [ ] @user film 5 short clips
+- [ ] @claude write captions and a posting calendar
+
+## Plan
+- **Season:** ornament demand peaks Oct to mid Dec. Dec 29 to Sep: build audience, test videos. Sep: restock. Oct: push.
+- **Posting:** 3 a week now, daily Oct to Dec.
+- **Video ideas:** tap the band, tree lights up (the hook, first 2 seconds); light colour reveal; printing and assembly time-lapse; new circuit board build; customer trees.
+- **Creators:** from Sep, send samples to 5 to 10 small Christmas/park-fan creators, 10 to 15% affiliate commission.
+- **Ads:** none until a video does well on its own, then boost it with a small budget.
+- **Measure:** views, watch-through, product clicks, sales per video.
+
+## Listing draft
+- **Title:** Light-Up Tap Ornament: Turns Your Christmas Tree On and Off, Handmade
+- **Price:** $199.99
+- **Variations:** ornament colour (white, grey, others you offer); light colour (green, blue, pink, rainbow)
+- **Description:** Tap your wristband on the ornament and your tree lights turn on or off. Handmade, 3D printed, with coloured light rings. Includes ornament, power adapter and remote outlet.
+- **Photos:** OneDrive `Documents/1. 3D Printing/Disney Magic Band/Etsy Listing Pics` (IMG_7029 to 7033). No video found there.
+
+## Risks
+- **Brand names:** "Disney", "MagicBand" and "Mickey" are Disney trademarks. Listing with them, or the mouse shape, can get it removed and strike the shop. The draft avoids the names.
+- **Electrical:** use a UL-listed adapter and outlet; TikTok may ask for documents.
+- **Fees:** referral fee reported at 6%, one source says 8% since Aug 2026. Check Seller Center.
