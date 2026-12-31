@@ -47,3 +47,5 @@ Status: draft, 2026-12-28. Listing not posted: TikTok Shop store not yet approve
 | 4 | Best performer remade | Caption 4, longer cut | Q and A from comments |
 
 - 2026-12-30: application rejected for shop name "cae.3d". @claude resubmitted as "CAE3D" with @user approval; under review (1 to 3 business days).
+
+- 2026-12-31: TikTok Shop approved (CAE3D). Next: @claude build ornament listing draft; needs packed weight and box size from @user. An old F150 vent light draft (synced from Shopify) exists, left as is.
