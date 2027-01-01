@@ -67,7 +67,7 @@ form .row{position:sticky;bottom:0;background:var(--bg);padding:10px 0}
 <tbody id="list"></tbody></table></div>
 <h2>Tracked, not deducted</h2>
 <div class="scroll"><table><tbody id="extra"></tbody></table></div>
-<p class="dim"><b>Available</b> = on hand + on order − committed. <b>Ornaments left</b> is how many more ornaments that part alone covers. <b>Committed</b> is parts for ornaments waiting when you counted, plus Etsy sales since. A part shows <b>Order</b> when available falls below its reorder point: 7 days of use at the recent sales rate. Per ornament: 72 LEDs of strip, two JST cables and about 145 g of filament in its colour, not counting print waste. Etsy cancellations are not detected. Until you count, only activity from Dec 24, 2026 is included.</p>
+<p class="dim"><b>Available</b> = on hand + on order − committed. <b>Ornaments left</b> is how many more ornaments that part alone covers. <b>Committed</b> is parts for ornaments waiting when you counted, plus Etsy sales since. A part shows <b>Order</b> only when you are short for ornaments already sold. No future sales are forecast. Per ornament: 72 LEDs of strip, two JST cables and about 145 g of filament in its colour, not counting print waste. Etsy cancellations are not detected. Until you count, only activity from Dec 24, 2026 is included.</p>
 <details><summary>Purchases that match no part</summary><div class="dim" id="other"></div></details>
 </main>
 <script type="module">
@@ -95,7 +95,6 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 let buys=[],sales={},state=null,db=null,mcp=null,loaded=false,dbReady=false,busy=false;
 
-const LEAD_DAYS=7;
 const rows={},HEAD=['Total','On hand','On order','Committed','Available','Ornaments left'];
 for(const [id,name,,,per] of P){
   const tr=el('tr'),first=el('td'),tag=el('div','tag');
@@ -164,10 +163,6 @@ function compute(){
 function render(){
   if(!loaded)return;
   const {c,have,coming,other,sold}=compute();
-  // sales rate over the last 30 days, or since Dec 24 if shorter
-  const since=Math.max(Date.parse('2026-12-24'),Date.now()-30*864e5),days=Math.max(1,(Date.now()-since)/864e5);
-  const recent={...NONE};
-  for(const s of Object.values(sales))if(Date.parse(s.ts)>=since){recent.n+=s.qty;recent.white+=s.white;recent.gray+=s.gray}
   let can=Infinity,limit='',lowCount=0;
   const order=[];
   for(const [id,name,match,pack,per] of P){
@@ -176,12 +171,12 @@ function render(){
     if(per)vals.push(Math.max(0,Math.floor(avail/per+1e-9)));
     vals.slice(0,r.cells.length).forEach((v,i)=>r.cells[i].textContent=v);
     if(!per)continue;
-    const point=per*usage(id,0,0,recent)/days*LEAD_DAYS,low=avail<point-1e-9;
+    const low=avail<-1e-9;
     r.tag.replaceChildren();
     if(low){
       lowCount++;
-      const need=Math.ceil(point-avail-1e-9),size=typeof pack==='number'?pack:1;
-      r.tag.append((avail<0?'Short '+round(-avail)+'. ':'')+'Order '+(size>1?Math.ceil(need/size)+' × '+size+'-pack':need));
+      const need=Math.ceil(-avail-1e-9),size=typeof pack==='number'?pack:1;
+      r.tag.append('Short '+round(-avail)+'. Order '+(size>1?Math.ceil(need/size)+' × '+size+'-pack':need));
       const pid=buys.flatMap(p=>p.items||[]).find(i=>match.test(i.description||''))?.retailer_product_id;
       if(/^[A-Z0-9]{10}$/.test(pid||'')){const a=el('a',null,'Amazon');a.href='https://www.amazon.com/dp/'+pid;a.target='_blank';a.rel='noopener';r.tag.append(a)}
     }
