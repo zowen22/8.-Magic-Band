@@ -7,9 +7,9 @@
 <meta name="claude:search" content="A parts inventory page that counts supplies from the viewer's own purchase history and shows how many ornaments can still be built. The viewer can enter counts and record builds.">
 <style>
 /* one column list, summary first */
-:root{--bg:#f4f6f5;--card:#fff;--ink:#17211d;--dim:#5b6b64;--line:#d9e0dd;--accent:#1d6b4f;--low:#b3452c;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111614;--card:#19211e;--ink:#e6eeea;--dim:#93a49d;--line:#2b3632;--accent:#5fc49c;--low:#f08b70;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#111614;--card:#19211e;--ink:#e6eeea;--dim:#93a49d;--line:#2b3632;--accent:#5fc49c;--low:#f08b70;color-scheme:dark}
+:root{--bg:#f4f6f5;--card:#fff;--ink:#17211d;--dim:#5b6b64;--line:#d9e0dd;--accent:#1d6b4f;--low:#b3452c;--neck:#fdeeb5;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111614;--card:#19211e;--ink:#e6eeea;--dim:#93a49d;--line:#2b3632;--accent:#5fc49c;--low:#f08b70;--neck:#4a3b12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111614;--card:#19211e;--ink:#e6eeea;--dim:#93a49d;--line:#2b3632;--accent:#5fc49c;--low:#f08b70;--neck:#4a3b12;color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
 main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
 h1{font-size:1.1rem;margin:0}
@@ -28,6 +28,8 @@ td:last-child{padding-right:12px;font-weight:700}
 .tag a{color:inherit;margin-left:8px}
 tr.low{box-shadow:inset 3px 0 var(--low)}
 tr.low td:last-child{color:var(--low)}
+tr.neck{background:var(--neck)}
+.neck .tag::before{content:'BOTTLENECK';display:block;color:var(--ink);letter-spacing:.04em}
 @media (max-width:560px){
   thead{display:none}
   table,tbody{display:block}
@@ -186,6 +188,9 @@ function render(){
     const n=Math.max(0,Math.floor(avail/per));
     if(avail/per<can){can=avail/per;limit=name}
   }
+  // every part tied for the fewest ornaments is the bottleneck
+  const fewest=Math.max(0,Math.floor(can+1e-9));
+  for(const [id,,,,per] of P)if(per){const r=rows[id];r.tr.classList.toggle('neck',id!=='grey'&&Math.max(0,Math.floor(Number(r.cells[5].textContent)))===fewest)}
   order.sort((a,b)=>a[0]-b[0]).forEach(x=>$('list').append(x[1]));
   $('can').textContent=Math.max(0,Math.floor(can));
   $('can').classList.toggle('low',can<1);
