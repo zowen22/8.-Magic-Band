@@ -30,7 +30,13 @@ td:last-child{padding-right:12px;font-weight:700}
 td.zero{opacity:.45}
 details{margin-top:16px}
 summary{cursor:pointer}
-#limit{white-space:pre-line}
+.meta{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:10px;text-align:right}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+header .row{justify-content:flex-end}
+#orders{display:flex;gap:18px;margin:0}
+#orders div{display:flex;flex-direction:column-reverse}
+#orders dt{font-size:.7rem;color:var(--dim)}
+#orders dd{margin:0;font-size:1.3rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
 .chip{display:inline-block;min-width:2.1em;padding:3px 6px;border-radius:6px;text-align:center;line-height:1.2;background:color-mix(in srgb,var(--low) var(--tint,0%),transparent)}
 .chip.neck{background:var(--low);color:var(--card)}
 @media (max-width:560px){
@@ -59,14 +65,17 @@ form .row{position:sticky;bottom:0;background:var(--bg);padding:10px 0}
 </head>
 <body>
 <main>
+<header>
 <h1>Ornament stock</h1>
+<div class="meta">
+<div class="row"><span class="dim" id="status" role="status">Loading…</span><button id="refresh">Refresh</button></div>
+<dl id="orders"></dl>
+</div>
+</header>
 <div class="big" id="can">–</div>
-<div class="dim" id="limit">ornaments you can still build</div>
-<p class="dim" id="status" role="status" style="margin:8px 0 0">Loading…</p>
-<div class="dim" id="orders"></div>
+<div class="dim" id="limit">more ornaments you can sell</div>
 <div class="row" style="margin-top:12px">
 <button class="primary" id="count">Enter on-hand counts</button>
-<button id="refresh">Refresh</button>
 </div>
 <form id="base" hidden></form>
 <div class="scroll"><table>
@@ -170,8 +179,7 @@ function compute(){
 function render(){
   if(!loaded)return;
   const {c,have,coming,other,sold}=compute();
-  let can=Infinity,limit='',lowCount=0;
-  const limits=[];
+  let can=Infinity;
   const order=[];
   for(const [id,name,match,pack,per] of P){
     const on=have[id],oo=coming[id]||0,com=per*usage(id,c.owed,c.owedGray||0,sold),avail=on+oo-com,r=rows[id];
@@ -182,7 +190,6 @@ function render(){
     const low=avail<-1e-9;
     r.tag.replaceChildren();
     if(low){
-      lowCount++;
       const need=Math.ceil(-avail-1e-9),size=typeof pack==='number'?pack:1;
       r.tag.append('Short '+round(-avail)+'. Order '+(size>1?Math.ceil(need/size)+' × '+size+'-pack':need));
       const pid=buys.flatMap(p=>p.items||[]).find(i=>match.test(i.description||''))?.retailer_product_id;
@@ -191,8 +198,7 @@ function render(){
     order.push([avail/per,r.tr]);
     if(id==='grey')continue; // only limits gray ornaments
     const n=Math.max(0,Math.floor(avail/per));
-    limits.push([n,name]);
-    if(avail/per<can){can=avail/per;limit=name}
+    can=Math.min(can,avail/per);
   }
   // one hue on the ornaments-left column: solid for the bottleneck, fading as supply grows
   const left=order.map(([v,tr])=>[Math.max(0,Math.floor(v+1e-9)),tr]);
@@ -206,9 +212,10 @@ function render(){
   order.sort((a,b)=>a[0]-b[0]).forEach(x=>$('list').append(x[1]));
   $('can').textContent=Math.max(0,Math.floor(can));
   $('can').classList.toggle('low',can<1);
-  const min=Math.max(0,Math.floor(can+1e-9)),tied=limits.filter(x=>x[0]===min).length,next=Math.min(...limits.filter(x=>x[0]>min).map(x=>x[0]));
-  $('limit').textContent='more ornaments you can sell\nLimited by '+limit+(tied>1?' +'+(tied-1)+' more':'')+(next<Infinity?'. Next lowest: '+limits.find(x=>x[0]===next)[1]+' ('+next+').':'.')+(lowCount?'\n'+lowCount+(lowCount>1?' parts are':' part is')+' short: order now.':'');
-  $('orders').textContent=(state?c.owed+' waiting at count time. ':'')+'Sold since '+(state?c.date:'Dec 24')+': '+sold.n+' ('+sold.white+' white, '+sold.gray+' gray'+(sold.other?', '+sold.other+' other':'')+').';
+  // sales: week from Monday, last 30 days, everything in the sale emails
+  const monday=new Date();monday.setHours(0,0,0,0);monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
+  const count=from=>Object.values(sales).reduce((n,s)=>n+(Date.parse(s.ts)>=from?s.qty:0),0);
+  $('orders').replaceChildren(...[['sold this week',+monday],['last 30 days',Date.now()-30*864e5],['all time',0]].map(([label,from])=>{const d=el('div');d.append(el('dt',null,label),el('dd',null,count(from)));return d}));
   $('other').replaceChildren(...other.map(t=>el('div',null,t)));
 }
 
@@ -241,7 +248,7 @@ function parseSale(msg){
 async function readSales(){
   let token;
   for(let i=0;i<20;i++){
-    const input={query:'from:transaction@etsy.com subject:"made a sale" after:2026/12/23',pageSize:50};if(token)input.pageToken=token;
+    const input={query:'from:transaction@etsy.com subject:"made a sale"',pageSize:50};if(token)input.pageToken=token;
     const d=data(await mcp.callTool('Gmail','search_threads',input));
     for(const th of d.threads||[]){
       const key=th.messages?.[0]?.subject?.match(/Order #(\d+)/)?.[1]||th.id;
