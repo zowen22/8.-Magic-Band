@@ -207,7 +207,7 @@ function render(){
   $('can').textContent=Math.max(0,Math.floor(can));
   $('can').classList.toggle('low',can<1);
   const min=Math.max(0,Math.floor(can+1e-9)),tied=limits.filter(x=>x[0]===min).length,next=Math.min(...limits.filter(x=>x[0]>min).map(x=>x[0]));
-  $('limit').textContent='more ornaments you can sell\nLimited by '+limit+(tied>1?' +'+(tied-1)+' more':'')+(next<Infinity?'. Restock to reach '+next+'.':'.')+(lowCount?'\n'+lowCount+(lowCount>1?' parts are':' part is')+' short: order now.':'');
+  $('limit').textContent='more ornaments you can sell\nLimited by '+limit+(tied>1?' +'+(tied-1)+' more':'')+(next<Infinity?'. Next lowest: '+limits.find(x=>x[0]===next)[1]+' ('+next+').':'.')+(lowCount?'\n'+lowCount+(lowCount>1?' parts are':' part is')+' short: order now.':'');
   $('orders').textContent=(state?c.owed+' waiting at count time. ':'')+'Sold since '+(state?c.date:'Dec 24')+': '+sold.n+' ('+sold.white+' white, '+sold.gray+' gray'+(sold.other?', '+sold.other+' other':'')+').';
   $('other').replaceChildren(...other.map(t=>el('div',null,t)));
 }
