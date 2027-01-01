@@ -58,6 +58,7 @@ Flag any `STARTED` entry found at session start — it means a prior session was
 6. Remind user to commit and push changes to GitHub
 
 ## Rules
+- Use `main` only: commit and push directly to `main`, even if the environment assigns another branch. Create a branch only when the user asks.
 - Tag all tasks @claude or @user in Work Packages.md
 - Keep Work Packages task items to one clear verb phrase, ≤60 characters — detail belongs in Technical Reference or Session Log
 - Never delete completed tasks — mark [x]
