@@ -7,9 +7,9 @@
 <meta name="claude:search" content="A parts inventory page that counts supplies from the viewer's own purchase history and shows how many ornaments can still be built. The viewer can enter counts and record builds.">
 <style>
 /* one column list, summary first */
-:root{--bg:#f4f6f5;--card:#fff;--ink:#17211d;--dim:#5b6b64;--line:#d9e0dd;--accent:#1d6b4f;--low:#b3452c;--neck:#fdeeb5;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111614;--card:#19211e;--ink:#e6eeea;--dim:#93a49d;--line:#2b3632;--accent:#5fc49c;--low:#f08b70;--neck:#4a3b12;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#111614;--card:#19211e;--ink:#e6eeea;--dim:#93a49d;--line:#2b3632;--accent:#5fc49c;--low:#f08b70;--neck:#4a3b12;color-scheme:dark}
+:root{--bg:#f4f6f5;--card:#fff;--ink:#17211d;--dim:#5b6b64;--line:#d9e0dd;--accent:#1d6b4f;--low:#b3452c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111614;--card:#19211e;--ink:#e6eeea;--dim:#93a49d;--line:#2b3632;--accent:#5fc49c;--low:#f08b70;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111614;--card:#19211e;--ink:#e6eeea;--dim:#93a49d;--line:#2b3632;--accent:#5fc49c;--low:#f08b70;color-scheme:dark}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
 main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
 h1{font-size:1.1rem;margin:0}
@@ -26,20 +26,25 @@ td:last-child{padding-right:12px;font-weight:700}
 #list td:last-child{font-size:1.3rem}
 .tag{font-size:.8rem;font-weight:600;color:var(--low)}
 .tag a{color:inherit;margin-left:8px}
-tr.low{box-shadow:inset 3px 0 var(--low)}
-tr.low td:last-child{color:var(--low)}
-tr.neck{background:var(--neck)}
-.neck .tag::before{content:'BOTTLENECK';display:block;color:var(--ink);letter-spacing:.04em}
+#list td:nth-child(n+2):nth-child(-n+5){color:var(--dim)}
+td.zero{opacity:.45}
+details{margin-top:16px}
+summary{cursor:pointer}
+#limit{white-space:pre-line}
+.chip{display:inline-block;min-width:2.1em;padding:3px 6px;border-radius:6px;text-align:center;line-height:1.2;background:color-mix(in srgb,var(--low) var(--tint,0%),transparent)}
+.chip.neck{background:var(--low);color:var(--card)}
 @media (max-width:560px){
   thead{display:none}
   table,tbody{display:block}
-  tr{display:grid;grid-template-columns:repeat(3,1fr) auto;grid-template-areas:"name name name left";padding:10px 12px;border-top:1px solid var(--line);column-gap:8px}
+  tr{display:flex;flex-wrap:wrap;column-gap:12px;position:relative;padding:10px 12px;border-top:1px solid var(--line)}
   tr:first-child{border-top:0}
+  #list tr{padding-right:72px}
   th,td,td:first-child,td:last-child{border:0;padding:0;text-align:left}
-  td:first-child{grid-area:name}
-  td:not(:first-child)::before{content:attr(data-l);display:block;font-size:.7rem;color:var(--dim);font-weight:400}
-  td:not(:first-child){margin-top:6px}
-  #list td:last-child{grid-area:left;grid-row:1/span 3;text-align:right;align-self:center;margin:0;font-size:1.8rem;line-height:1.1}
+  td:first-child{flex-basis:100%}
+  td:not(:first-child){font-size:.8rem}
+  td:not(:first-child)::before{content:attr(data-l) ' ';color:var(--dim);font-weight:400}
+  #list td:last-child{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:1.5rem}
+  #list td:last-child::before{content:none}
 }
 input,button{font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:6px 10px}
 input{width:5.5em}
@@ -57,7 +62,7 @@ form .row{position:sticky;bottom:0;background:var(--bg);padding:10px 0}
 <h1>Ornament stock</h1>
 <div class="big" id="can">–</div>
 <div class="dim" id="limit">ornaments you can still build</div>
-<p class="dim" id="status" role="status">Loading…</p>
+<p class="dim" id="status" role="status" style="margin:8px 0 0">Loading…</p>
 <div class="dim" id="orders"></div>
 <div class="row" style="margin-top:12px">
 <button class="primary" id="count">Enter on-hand counts</button>
@@ -68,8 +73,8 @@ form .row{position:sticky;bottom:0;background:var(--bg);padding:10px 0}
 <thead><tr><th scope="col">Part</th><th scope="col">Total</th><th scope="col">On hand</th><th scope="col">On order</th><th scope="col">Committed</th><th scope="col">Available</th><th scope="col">Ornaments left</th></tr></thead>
 <tbody id="list"></tbody></table></div>
 <h2>Tracked, not deducted</h2>
-<div class="scroll"><table><tbody id="extra"></tbody></table></div>
-<p class="dim"><b>Available</b> = on hand + on order − committed. <b>Ornaments left</b> is how many more ornaments that part alone covers. <b>Committed</b> is parts for ornaments waiting when you counted, plus Etsy sales since. A part shows <b>Order</b> only when you are short for ornaments already sold. No future sales are forecast. Per ornament: 72 LEDs of strip, two JST cables and about 145 g of filament in its colour, not counting print waste. Etsy cancellations are not detected. Until you count, only activity from Dec 24, 2026 is included.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Part</th><th scope="col">Total</th><th scope="col">On hand</th><th scope="col">On order</th></tr></thead><tbody id="extra"></tbody></table></div>
+<details><summary>How this is calculated</summary><p class="dim"><b>Available</b> = on hand + on order − committed. <b>Ornaments left</b> is how many more ornaments that part alone covers. <b>Committed</b> is parts for ornaments waiting when you counted, plus Etsy sales since. A part shows <b>Order</b> only when you are short for ornaments already sold. No future sales are forecast. Per ornament: 72 LEDs of strip, two JST cables and about 145 g of filament in its colour, not counting print waste. Etsy cancellations are not detected. Until you count, only activity from Dec 24, 2026 is included.</p></details>
 <details><summary>Purchases that match no part</summary><div class="dim" id="other"></div></details>
 </main>
 <script type="module">
@@ -84,12 +89,12 @@ const P=[
 ['box','Shipping boxes 6x6x6',/shipping boxes 6x6x6/i,30,1],
 ['eye','Eye bolts M4',/M4.*eye bolt/i,12,1],
 ['strip','LED strip rolls',/WS2812B LED strip/i,1,72/800],
-['cable','JST 3-pin cables (single)',/JST PH 2\.0mm 3 pin/i,20,2],
+['cable','JST 3-pin cables',/JST PH 2\.0mm 3 pin/i,20,2],
 ['speaker','Speakers',/speaker 1 ?watt 8 ?ohm/i,4,0],
-['white','White filament, SUNLU matte (rolls)',/sunlu matte.*white/i,d=>/4 ?packs?/i.test(d)?4:1,.136],
-['grey','Grey filament, SUNLU matte (rolls)',/sunlu matte.*gr[ae]y/i,d=>/4 ?packs?/i.test(d)?4:1,.136],
-['clear','Clear filament (1 kg rolls)',/(clear|transparent).*(filament|PLA|PETG)|(PLA|PETG).*(clear|transparent)/i,1,.0091],
-['cold','Cold white filament, eSUN 2 kg',/esun.*cold white/i,1,0],
+['white','White filament (rolls)',/sunlu matte.*white/i,d=>/4 ?packs?/i.test(d)?4:1,.136],
+['grey','Gray filament (rolls)',/sunlu matte.*gr[ae]y/i,d=>/4 ?packs?/i.test(d)?4:1,.136],
+['clear','Clear filament (rolls)',/(clear|transparent).*(filament|PLA|PETG)|(PLA|PETG).*(clear|transparent)/i,1,.0091],
+['cold','Cold white filament',/esun.*cold white/i,1,0],
 ['glue','Acrylic cement',/weld.?on 16/i,1,0]];
 const START='2026-12-23';
 const $=id=>document.getElementById(id);
@@ -166,12 +171,13 @@ function render(){
   if(!loaded)return;
   const {c,have,coming,other,sold}=compute();
   let can=Infinity,limit='',lowCount=0;
+  const limits=[];
   const order=[];
   for(const [id,name,match,pack,per] of P){
     const on=have[id],oo=coming[id]||0,com=per*usage(id,c.owed,c.owedGray||0,sold),avail=on+oo-com,r=rows[id];
     const vals=[on+oo,on,oo,com,avail].map(round);
     if(per)vals.push(Math.max(0,Math.floor(avail/per+1e-9)));
-    vals.slice(0,r.cells.length).forEach((v,i)=>r.cells[i].textContent=v);
+    vals.slice(0,r.cells.length).forEach((v,i)=>{const td=r.cells[i];if(i===5)td.replaceChildren(el('span','chip',v));else{td.textContent=v;td.classList.toggle('zero',v===0&&i<4)}});
     if(!per)continue;
     const low=avail<-1e-9;
     r.tag.replaceChildren();
@@ -182,19 +188,26 @@ function render(){
       const pid=buys.flatMap(p=>p.items||[]).find(i=>match.test(i.description||''))?.retailer_product_id;
       if(/^[A-Z0-9]{10}$/.test(pid||'')){const a=el('a',null,'Amazon');a.href='https://www.amazon.com/dp/'+pid;a.target='_blank';a.rel='noopener';r.tag.append(a)}
     }
-    r.tr.classList.toggle('low',low);
     order.push([avail/per,r.tr]);
     if(id==='grey')continue; // only limits gray ornaments
     const n=Math.max(0,Math.floor(avail/per));
+    limits.push([n,name]);
     if(avail/per<can){can=avail/per;limit=name}
   }
-  // every part tied for the fewest ornaments is the bottleneck
-  const fewest=Math.max(0,Math.floor(can+1e-9));
-  for(const [id,,,,per] of P)if(per){const r=rows[id];r.tr.classList.toggle('neck',id!=='grey'&&Math.max(0,Math.floor(Number(r.cells[5].textContent)))===fewest)}
+  // one hue on the ornaments-left column: solid for the bottleneck, fading as supply grows
+  const left=order.map(([v,tr])=>[Math.max(0,Math.floor(v+1e-9)),tr]);
+  const steps=[...new Set(left.map(x=>x[0]))].sort((a,b)=>a-b),fewest=Math.max(0,Math.floor(can+1e-9));
+  for(const [n,tr] of left){
+    const chip=tr.lastElementChild.firstChild,rank=steps.indexOf(n),neck=n<=fewest;
+    chip.classList.toggle('neck',neck);
+    chip.style.setProperty('--tint',Math.round(45*(1-rank/Math.max(1,steps.length-1)))+'%');
+    chip.title=neck?'Bottleneck: this part limits how many you can sell':'';
+  }
   order.sort((a,b)=>a[0]-b[0]).forEach(x=>$('list').append(x[1]));
   $('can').textContent=Math.max(0,Math.floor(can));
   $('can').classList.toggle('low',can<1);
-  $('limit').textContent='more ornaments you can sell. Lowest part: '+limit+'. '+(lowCount?lowCount+' parts to order.':'Nothing to order.');
+  const min=Math.max(0,Math.floor(can+1e-9)),tied=limits.filter(x=>x[0]===min).length,next=Math.min(...limits.filter(x=>x[0]>min).map(x=>x[0]));
+  $('limit').textContent='more ornaments you can sell\nLimited by '+limit+(tied>1?' +'+(tied-1)+' more':'')+(next<Infinity?'. Restock to reach '+next+'.':'.')+(lowCount?'\n'+lowCount+(lowCount>1?' parts are':' part is')+' short: order now.':'');
   $('orders').textContent=(state?c.owed+' waiting at count time. ':'')+'Sold since '+(state?c.date:'Dec 24')+': '+sold.n+' ('+sold.white+' white, '+sold.gray+' gray'+(sold.other?', '+sold.other+' other':'')+').';
   $('other').replaceChildren(...other.map(t=>el('div',null,t)));
 }
@@ -249,7 +262,7 @@ async function load(){
   $('status').textContent='Reading Amazon orders and Etsy sales…';
   try{await readBuys();loaded=true;render()}catch(e){errs.push('Amazon orders ('+(e.message||e.code)+'): check Subtotal is connected')}
   try{await readSales();render()}catch(e){errs.push('Etsy sale emails ('+(e.message||e.code)+'): check Gmail is connected')}
-  $('status').textContent=errs.length?'Could not read '+errs.join('; ')+'. Numbers may be wrong.':'Updated '+new Date().toLocaleString();
+  $('status').textContent=errs.length?'Could not read '+errs.join('; ')+'. Numbers may be wrong.':'Updated '+new Date().toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
   busy=false;
 }
 $('refresh').onclick=load;
