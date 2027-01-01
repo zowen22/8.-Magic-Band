@@ -31,13 +31,13 @@ tr.low td:last-child{color:var(--low)}
 @media (max-width:560px){
   thead{display:none}
   table,tbody{display:block}
-  tr{display:grid;grid-template-columns:repeat(4,1fr) auto;grid-template-areas:"name name name name avail";padding:10px 12px;border-top:1px solid var(--line);column-gap:8px}
+  tr{display:grid;grid-template-columns:repeat(3,1fr) auto;grid-template-areas:"name name name left";padding:10px 12px;border-top:1px solid var(--line);column-gap:8px}
   tr:first-child{border-top:0}
   th,td,td:first-child,td:last-child{border:0;padding:0;text-align:left}
   td:first-child{grid-area:name}
   td:not(:first-child)::before{content:attr(data-l);display:block;font-size:.7rem;color:var(--dim);font-weight:400}
   td:not(:first-child){margin-top:6px}
-  #list td:last-child{grid-area:avail;grid-row:1/span 2;text-align:right;align-self:center;margin:0;font-size:1.8rem;line-height:1.1}
+  #list td:last-child{grid-area:left;grid-row:1/span 3;text-align:right;align-self:center;margin:0;font-size:1.8rem;line-height:1.1}
 }
 input,button{font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:6px 10px}
 input{width:5.5em}
@@ -63,11 +63,11 @@ form .row{position:sticky;bottom:0;background:var(--bg);padding:10px 0}
 </div>
 <form id="base" hidden></form>
 <div class="scroll"><table>
-<thead><tr><th scope="col">Part</th><th scope="col">Total</th><th scope="col">On hand</th><th scope="col">On order</th><th scope="col">Committed</th><th scope="col">Available</th></tr></thead>
+<thead><tr><th scope="col">Part</th><th scope="col">Total</th><th scope="col">On hand</th><th scope="col">On order</th><th scope="col">Committed</th><th scope="col">Available</th><th scope="col">Ornaments left</th></tr></thead>
 <tbody id="list"></tbody></table></div>
 <h2>Tracked, not deducted</h2>
 <div class="scroll"><table><tbody id="extra"></tbody></table></div>
-<p class="dim"><b>Available</b> = on hand + on order − committed. <b>Committed</b> is parts for ornaments waiting when you counted, plus Etsy sales since. A part shows <b>Order</b> when available falls below its reorder point: 7 days of use at the recent sales rate. Per ornament: 72 LEDs of strip, two JST cables and about 145 g of filament in its colour, not counting print waste. Etsy cancellations are not detected. Until you count, only activity from Dec 24, 2026 is included.</p>
+<p class="dim"><b>Available</b> = on hand + on order − committed. <b>Ornaments left</b> is how many more ornaments that part alone covers. <b>Committed</b> is parts for ornaments waiting when you counted, plus Etsy sales since. A part shows <b>Order</b> when available falls below its reorder point: 7 days of use at the recent sales rate. Per ornament: 72 LEDs of strip, two JST cables and about 145 g of filament in its colour, not counting print waste. Etsy cancellations are not detected. Until you count, only activity from Dec 24, 2026 is included.</p>
 <details><summary>Purchases that match no part</summary><div class="dim" id="other"></div></details>
 </main>
 <script type="module">
@@ -96,11 +96,11 @@ const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOStr
 let buys=[],sales={},state=null,db=null,mcp=null,loaded=false,dbReady=false,busy=false;
 
 const LEAD_DAYS=7;
-const rows={},HEAD=['Total','On hand','On order','Committed','Available'];
+const rows={},HEAD=['Total','On hand','On order','Committed','Available','Ornaments left'];
 for(const [id,name,,,per] of P){
   const tr=el('tr'),first=el('td'),tag=el('div','tag');
   first.append(el('div',null,name),tag);
-  const cells=HEAD.slice(0,per?5:3).map(l=>{const td=el('td');td.dataset.l=l;return td});
+  const cells=HEAD.slice(0,per?6:3).map(l=>{const td=el('td');td.dataset.l=l;return td});
   tr.append(first,...cells);$(per?'list':'extra').append(tr);
   rows[id]={tr,tag,cells};
 }
@@ -172,7 +172,9 @@ function render(){
   const order=[];
   for(const [id,name,match,pack,per] of P){
     const on=have[id],oo=coming[id]||0,com=per*usage(id,c.owed,c.owedGray||0,sold),avail=on+oo-com,r=rows[id];
-    [on+oo,on,oo,com,avail].map(round).slice(0,r.cells.length).forEach((v,i)=>r.cells[i].textContent=v);
+    const vals=[on+oo,on,oo,com,avail].map(round);
+    if(per)vals.push(Math.max(0,Math.floor(avail/per+1e-9)));
+    vals.slice(0,r.cells.length).forEach((v,i)=>r.cells[i].textContent=v);
     if(!per)continue;
     const point=per*usage(id,0,0,recent)/days*LEAD_DAYS,low=avail<point-1e-9;
     r.tag.replaceChildren();
