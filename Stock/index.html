@@ -72,11 +72,12 @@ form .row{position:sticky;bottom:0;background:var(--bg);padding:10px 0}
 </main>
 <script type="module">
 // id, name, match, units per purchased item, used per ornament
+const packOf=(d,n)=>+(d.match(/(\d+)[\s-]*(?:pack|pcs)/i)||[])[1]||n;
 const P=[
-['adapter','5V power adapters',/alitove.*5V/i,5,1],
+['adapter','5V power adapters',/alitove.*5V|arkare 5V(?!.*type c)/i,d=>packOf(d,5),1],
 ['outlet','Remote outlets',/treewell.*outlet/i,3,1],
 ['rfid','RFID reader kits',/RC522/i,12,1],
-['tx','RF transmitter sets',/433\s*mhz.*transmitter/i,5,1],
+['tx','RF transmitter sets',/433\s*mhz.*transmitter/i,d=>packOf(d,5),1],
 ['jack','Barrel jacks',/pre-wired.*DC (power )?jack/i,6,1],
 ['box','Shipping boxes 6x6x6',/shipping boxes 6x6x6/i,30,1],
 ['eye','Eye bolts M4',/M4.*eye bolt/i,12,1],
