@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ornament stock</title>
+<meta name="claude:search" content="A parts inventory page that counts supplies from the viewer's own purchase history and shows how many ornaments can still be built. The viewer can enter counts and record builds.">
+<style>
+/* one column list, summary first */
+:root{--bg:#f4f6f5;--card:#fff;--ink:#17211d;--dim:#5b6b64;--line:#d9e0dd;--accent:#1d6b4f;--low:#b3452c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111614;--card:#19211e;--ink:#e6eeea;--dim:#93a49d;--line:#2b3632;--accent:#5fc49c;--low:#f08b70;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111614;--card:#19211e;--ink:#e6eeea;--dim:#93a49d;--line:#2b3632;--accent:#5fc49c;--low:#f08b70;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.1rem;margin:0}
+.big{font-size:3rem;font-weight:700;color:var(--accent);line-height:1.1;font-variant-numeric:tabular-nums}
+.dim{color:var(--dim);font-size:.85rem}
+#status{min-height:1.4em}
+h2{font-size:.95rem;margin:24px 0 0}
+.scroll{margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px;text-align:right;border-top:1px solid var(--line)}
+thead th{border-top:0;font-size:.75rem;color:var(--dim);font-weight:600}
+th:first-child,td:first-child{text-align:left;padding-left:12px}
+td:last-child{padding-right:12px;font-weight:700}
+#list td:last-child{font-size:1.3rem}
+.tag{font-size:.8rem;font-weight:600;color:var(--low)}
+.tag a{color:inherit;margin-left:8px}
+tr.low{box-shadow:inset 3px 0 var(--low)}
+tr.low td:last-child{color:var(--low)}
+@media (max-width:560px){
+  thead{display:none}
+  table,tbody{display:block}
+  tr{display:grid;grid-template-columns:repeat(4,1fr) auto;grid-template-areas:"name name name name avail";padding:10px 12px;border-top:1px solid var(--line);column-gap:8px}
+  tr:first-child{border-top:0}
+  th,td,td:first-child,td:last-child{border:0;padding:0;text-align:left}
+  td:first-child{grid-area:name}
+  td:not(:first-child)::before{content:attr(data-l);display:block;font-size:.7rem;color:var(--dim);font-weight:400}
+  td:not(:first-child){margin-top:6px}
+  #list td:last-child{grid-area:avail;grid-row:1/span 2;text-align:right;align-self:center;margin:0;font-size:1.8rem;line-height:1.1}
+}
+input,button{font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:6px 10px}
+input{width:5.5em}
+button{cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.field{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 0}
+form .row{position:sticky;bottom:0;background:var(--bg);padding:10px 0}
+.big.low{color:var(--low)}
+</style>
+</head>
+<body>
+<main>
+<h1>Ornament stock</h1>
+<div class="big" id="can">–</div>
+<div class="dim" id="limit">ornaments you can still build</div>
+<p class="dim" id="status" role="status">Loading…</p>
+<div class="dim" id="orders"></div>
+<div class="row" style="margin-top:12px">
+<button class="primary" id="count">Enter on-hand counts</button>
+<button id="refresh">Refresh</button>
+</div>
+<form id="base" hidden></form>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Part</th><th scope="col">Total</th><th scope="col">On hand</th><th scope="col">On order</th><th scope="col">Committed</th><th scope="col">Available</th></tr></thead>
+<tbody id="list"></tbody></table></div>
+<h2>Tracked, not deducted</h2>
+<div class="scroll"><table><tbody id="extra"></tbody></table></div>
+<p class="dim"><b>Available</b> = on hand + on order − committed. <b>Committed</b> is parts for ornaments waiting when you counted, plus Etsy sales since. A part shows <b>Order</b> when available falls below its reorder point: 7 days of use at the recent sales rate. Per ornament: 72 LEDs of strip, two JST cables and about 145 g of filament in its colour, not counting print waste. Etsy cancellations are not detected. Until you count, only activity from Dec 24, 2026 is included.</p>
+<details><summary>Purchases that match no part</summary><div class="dim" id="other"></div></details>
+</main>
+<script type="module">
+// id, name, match, units per purchased item, used per ornament
+const P=[
+['adapter','5V power adapters',/alitove.*5V/i,5,1],
+['outlet','Remote outlets',/treewell.*outlet/i,3,1],
+['rfid','RFID reader kits',/RC522/i,12,1],
+['tx','RF transmitter sets',/433\s*mhz.*transmitter/i,5,1],
+['jack','Barrel jacks',/pre-wired.*DC (power )?jack/i,6,1],
+['box','Shipping boxes 6x6x6',/shipping boxes 6x6x6/i,30,1],
+['eye','Eye bolts M4',/M4.*eye bolt/i,12,1],
+['strip','LED strip rolls',/WS2812B LED strip/i,1,72/800],
+['cable','JST 3-pin cables (single)',/JST PH 2\.0mm 3 pin/i,20,2],
+['speaker','Speakers',/speaker 1 ?watt 8 ?ohm/i,4,0],
+['white','White filament, SUNLU matte (rolls)',/sunlu matte.*white/i,d=>/4 ?packs?/i.test(d)?4:1,.145],
+['grey','Grey filament, SUNLU matte (rolls)',/sunlu matte.*gr[ae]y/i,d=>/4 ?packs?/i.test(d)?4:1,.145],
+['cold','Cold white filament, eSUN 2 kg',/esun.*cold white/i,1,0],
+['glue','Acrylic cement',/weld.?on 16/i,1,0]];
+const START='2026-12-23';
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+let buys=[],sales={},state=null,db=null,mcp=null,loaded=false,dbReady=false,busy=false;
+
+const LEAD_DAYS=7;
+const rows={},HEAD=['Total','On hand','On order','Committed','Available'];
+for(const [id,name,,,per] of P){
+  const tr=el('tr'),first=el('td'),tag=el('div','tag');
+  first.append(el('div',null,name),tag);
+  const cells=HEAD.slice(0,per?5:3).map(l=>{const td=el('td');td.dataset.l=l;return td});
+  tr.append(first,...cells);$(per?'list':'extra').append(tr);
+  rows[id]={tr,tag,cells};
+}
+// ornaments that use a part: filament only counts its own colour
+const usage=(id,o,g,s)=>id==='white'?o-g+s.white:id==='grey'?g+s.gray:o+s.n;
+const round=v=>Math.round(v*10)/10;
+const NONE={n:0,white:0,gray:0};
+const cur=()=>state||{date:START,ts:'2026-12-24T00:00:00Z',owed:0,owedGray:0,counts:{}};
+
+// on-hand estimate after removing parts for ornaments built since the last count
+function keep(id,x,owed,gray){
+  const per=P.find(p=>p[0]===id)[4],before=usage(id,x.c.owed,x.c.owedGray||0,x.sold);
+  const built=owed===null?0:Math.max(0,before-usage(id,owed,gray,NONE));
+  return round(Math.max(0,x.have[id]-per*built));
+}
+const showForm=open=>{$('base').hidden=!open;$('count').hidden=open};
+$('count').onclick=()=>{
+  if(!loaded){$('status').textContent='Wait for the Amazon orders to load before counting.';return}
+  const f=$('base'),x=compute();f.replaceChildren();
+  const field=(id,label,hint)=>{const l=el('label','field'),i=el('input');i.type='number';i.min=0;i.step='any';i.id=id;i.inputMode='numeric';if(hint!=null)i.placeholder=hint;l.append(el('span',null,label),i);f.append(l);return i};
+  f.append(el('p','dim','Count what is on the shelf. A blank part keeps the estimate shown in grey.'));
+  const owed=field('owed','Ornaments sold, not built yet');owed.required=true;
+  const gray=field('owedGray','…of those, gray',0);
+  for(const [id,name] of P)field('c-'+id,name);
+  // the grey estimate is exactly what a blank field saves
+  const hint=()=>{for(const [id] of P)$('c-'+id).placeholder=keep(id,x,owed.value===''?null:+owed.value,+gray.value)};
+  owed.oninput=gray.oninput=hint;hint();
+  const row=el('div','row'),cancel=el('button',null,'Cancel');cancel.type='button';cancel.onclick=()=>showForm(false);
+  row.append(el('button','primary','Save counts'),cancel);f.append(row);
+  showForm(true);
+};
+$('base').onsubmit=async e=>{
+  e.preventDefault();
+  if(!db||!dbReady||!loaded){$('status').textContent='Saving is not available yet.';return}
+  const now=new Date(),counts={},owed=+$('owed').value,x=compute(),owedGray=+$('owedGray').value;
+  for(const [id] of P){const v=$('c-'+id).value;counts[id]=v===''?keep(id,x,owed,owedGray):+v}
+  try{await db.doc('stock/state').set({date:today(),ts:now.toISOString(),owed,owedGray,counts,arrived:buys.filter(p=>p.status==='completed').map(p=>p.purchase_id)});showForm(false);$('status').textContent='Counts saved.'}
+  catch(x){$('status').textContent='Could not save: '+(x.message||x.code)}
+};
+
+// have = on the shelf before any use; used = ornaments needing parts
+function compute(){
+  const c=cur(),have={},coming={},other=[];
+  for(const [id] of P)have[id]=c.counts[id]||0;
+  for(const pur of buys){
+    if(/cancel|return|refund/i.test(pur.status||''))continue;
+    for(const it of pur.items||[]){
+      const d=it.description||'',m=P.find(p=>p[2].test(d));
+      if(!m){other.push(pur.date+'  '+d.slice(0,90));continue}
+      const [id,,,pack]=m;
+      const q=Number(it.quantity||1)*(typeof pack==='function'?pack(d):pack);
+      // orders already delivered at count time are inside the count
+      if(pur.status!=='completed')coming[id]=(coming[id]||0)+q;else if(!(c.arrived||[]).includes(pur.purchase_id))have[id]+=q
+    }
+  }
+  const sold={n:0,white:0,gray:0,other:0};
+  for(const s of Object.values(sales))if(s.ts>c.ts){sold.n+=s.qty;sold.white+=s.white;sold.gray+=s.gray;sold.other+=s.qty-s.white-s.gray}
+  return {c,have,coming,other,sold};
+}
+
+function render(){
+  if(!loaded)return;
+  const {c,have,coming,other,sold}=compute();
+  // sales rate over the last 30 days, or since Dec 24 if shorter
+  const since=Math.max(Date.parse('2026-12-24'),Date.now()-30*864e5),days=Math.max(1,(Date.now()-since)/864e5);
+  const recent={...NONE};
+  for(const s of Object.values(sales))if(Date.parse(s.ts)>=since){recent.n+=s.qty;recent.white+=s.white;recent.gray+=s.gray}
+  let can=Infinity,limit='',lowCount=0;
+  const order=[];
+  for(const [id,name,match,pack,per] of P){
+    const on=have[id],oo=coming[id]||0,com=per*usage(id,c.owed,c.owedGray||0,sold),avail=on+oo-com,r=rows[id];
+    [on+oo,on,oo,com,avail].map(round).slice(0,r.cells.length).forEach((v,i)=>r.cells[i].textContent=v);
+    if(!per)continue;
+    const point=per*usage(id,0,0,recent)/days*LEAD_DAYS,low=avail<point-1e-9;
+    r.tag.replaceChildren();
+    if(low){
+      lowCount++;
+      const need=Math.ceil(point-avail-1e-9),size=typeof pack==='number'?pack:1;
+      r.tag.append((avail<0?'Short '+round(-avail)+'. ':'')+'Order '+(size>1?Math.ceil(need/size)+' × '+size+'-pack':need));
+      const pid=buys.flatMap(p=>p.items||[]).find(i=>match.test(i.description||''))?.retailer_product_id;
+      if(/^[A-Z0-9]{10}$/.test(pid||'')){const a=el('a',null,'Amazon');a.href='https://www.amazon.com/dp/'+pid;a.target='_blank';a.rel='noopener';r.tag.append(a)}
+    }
+    r.tr.classList.toggle('low',low);
+    order.push([avail/per,r.tr]);
+    if(id==='grey')continue; // only limits gray ornaments
+    const n=Math.max(0,Math.floor(avail/per));
+    if(avail/per<can){can=avail/per;limit=name}
+  }
+  order.sort((a,b)=>a[0]-b[0]).forEach(x=>$('list').append(x[1]));
+  $('can').textContent=Math.max(0,Math.floor(can));
+  $('can').classList.toggle('low',can<1);
+  $('limit').textContent='more ornaments you can sell. Lowest part: '+limit+'. '+(lowCount?lowCount+' parts to order.':'Nothing to order.');
+  $('orders').textContent=(state?c.owed+' waiting at count time. ':'')+'Sold since '+(state?c.date:'Dec 24')+': '+sold.n+' ('+sold.white+' white, '+sold.gray+' gray'+(sold.other?', '+sold.other+' other':'')+').';
+  $('other').replaceChildren(...other.map(t=>el('div',null,t)));
+}
+
+const data=r=>typeof r.payload==='string'?JSON.parse(r.payload):r.payload;
+
+async function readBuys(){
+  const all=[];let after=null;
+  for(let i=0;i<20;i++){
+    const input={start:'2026-12-24',limit:100};if(after)input.starting_after=after;
+    const d=data(await mcp.callTool('Subtotal: For Shoppers','get_purchases',input));
+    if(!d||!Array.isArray(d.purchases))throw new Error('Unexpected reply from Subtotal');
+    all.push(...d.purchases);
+    if(!d.has_more||!d.purchases.length)break;
+    after=d.purchases.at(-1).purchase_id;
+  }
+  buys=all;
+}
+
+// Only quantity and colour are stored. No buyer details.
+function parseSale(msg){
+  const out={ts:new Date(msg.date).toISOString(),qty:0,white:0,gray:0};
+  for(const b of (msg.plaintextBody||'').split('Transaction ID:').slice(1)){
+    if(!/^Item:.*ornament/mi.test(b))continue;
+    const q=+(b.match(/^Quantity:\s*(\d+)/m)?.[1]||1),col=b.match(/^Ornament Color:\s*(.+)$/mi)?.[1]||'';
+    out.qty+=q;if(/white/i.test(col))out.white+=q;else if(/gr[ae]y/i.test(col))out.gray+=q;
+  }
+  return out;
+}
+
+async function readSales(){
+  let token;
+  for(let i=0;i<20;i++){
+    const input={query:'from:transaction@etsy.com subject:"made a sale" after:2026/12/23',pageSize:50};if(token)input.pageToken=token;
+    const d=data(await mcp.callTool('Gmail','search_threads',input));
+    for(const th of d.threads||[]){
+      const key=th.messages?.[0]?.subject?.match(/Order #(\d+)/)?.[1]||th.id;
+      if(sales[key])continue;
+      const full=data(await mcp.callTool('Gmail','get_thread',{threadId:th.id}));
+      if(!full?.messages?.length)throw new Error('Could not read a sale email');
+      sales[key]=parseSale(full.messages[0]);
+      if(db)await db.doc('sales/'+key).set(sales[key]);
+    }
+    token=d.nextPageToken;if(!token)break;
+  }
+}
+
+async function load(){
+  if(!mcp){$('status').textContent='Data loads only when you open this page signed in to Claude.';return}
+  if(busy)return;busy=true;
+  const errs=[];
+  $('status').textContent='Reading Amazon orders and Etsy sales…';
+  try{await readBuys();loaded=true;render()}catch(e){errs.push('Amazon orders ('+(e.message||e.code)+'): check Subtotal is connected')}
+  try{await readSales();render()}catch(e){errs.push('Etsy sale emails ('+(e.message||e.code)+'): check Gmail is connected')}
+  $('status').textContent=errs.length?'Could not read '+errs.join('; ')+'. Numbers may be wrong.':'Updated '+new Date().toLocaleString();
+  busy=false;
+}
+$('refresh').onclick=load;
+
+const use=async n=>window.claude?await window.claude.use(n):null;
+(async()=>{
+  db=await use('db');
+  if(db){
+    try{(await db.collection('sales').limit(1000).get()).docs.forEach(x=>sales[x.id]=x.data())}catch(e){}
+    db.doc('stock/state').onSnapshot(s=>{state=s.exists?s.data():null;dbReady=true;render()},e=>{$('status').textContent='Could not read saved counts: '+e.message});
+  }
+  mcp=await use('mcp');load();
+})();
+setInterval(()=>{if(mcp)load()},12*3600e3);
+</script>
+</body>
+</html>
