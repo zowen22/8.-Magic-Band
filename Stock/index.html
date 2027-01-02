@@ -238,7 +238,7 @@ async function readBuys(){
 function parseSale(msg){
   const out={ts:new Date(msg.date).toISOString(),qty:0,white:0,gray:0};
   for(const b of (msg.plaintextBody||'').split('Transaction ID:').slice(1)){
-    if(!/^Item:.*ornament/mi.test(b))continue;
+    if(!/^Item:.*(magic ?band|touch ?point)/mi.test(b))continue; // other ornament listings don't count
     const q=+(b.match(/^Quantity:\s*(\d+)/m)?.[1]||1),col=b.match(/^Ornament Color:\s*(.+)$/mi)?.[1]||'';
     out.qty+=q;if(/white/i.test(col))out.white+=q;else if(/gr[ae]y/i.test(col))out.gray+=q;
   }
